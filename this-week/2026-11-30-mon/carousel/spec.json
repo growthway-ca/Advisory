@@ -1,0 +1,20 @@
+{
+  "slug": "2026-11-30-ontario-teachers-carousel",
+  "slides": [
+    { "type": "title", "kicker": "Ontario teachers on AI", "text": "What [[441 teachers]] told researchers about AI", "sub": "Swipe for the numbers, and what they asked for." },
+    { "type": "gap", "kicker": "The gap", "title": "Students moved first",
+      "bars": [ { "label": "See students using AI for schoolwork", "value": 90.7, "display": "90.7%" },
+                { "label": "Rate their own AI skills advanced or expert", "value": 15.9, "display": "15.9%" } ],
+      "gapLabel": "THE GAP", "source": "Brock University survey (2025), via The Conversation, Nov. 26, 2026" },
+    { "type": "quote", "text": "I think trying to ban the use of GenAI in schools is pointless — it is here to stay.", "name": "An Ontario secondary teacher", "role": "Brock University survey" },
+    { "type": "quote", "text": "AI is NOT needed in education. Students already rely too much on technology.", "name": "Another Ontario secondary teacher", "role": "Brock University survey" },
+    { "type": "notes", "title": "What teachers asked for", "notes": [
+      { "text": "56% strongly agree: time to work AI into teaching", "hot": true },
+      "43% strongly agree: training"
+    ], "source": "Brock University survey via The Conversation" },
+    { "type": "point", "lead": "Our take:", "text": "Phone bans are cheap. [[Teacher time]] isn't." },
+    { "type": "outro" }
+  ],
+  "caption": "What 441 Ontario secondary teachers told Brock University researchers about AI 👇\n\n90.7% know of students using generative AI for schoolwork. Only 15.9% rate their own AI skills as advanced or expert.\n\nThey don't agree on the answer. One teacher: \"I think trying to ban the use of GenAI in schools is pointless — it is here to stay.\" Another: \"AI is NOT needed in education. Students already rely too much on technology.\"\n\nBut they agree on what they need: 56% strongly agree teachers need time to work AI into their teaching, and 43% strongly agree they need training.\n\nOur take: phone bans are cheap. Teacher time isn't. If your board is writing AI rules, ask where the PD time is in the budget.\n\nTeachers: does this match your school? 👇\n\nSource: Sunaina Sharma and Rahul Kumar, Brock University, via The Conversation (Nov. 26, 2026).",
+  "hashtags": ["#AIinEducation", "#OntarioEducation", "#Teachers", "#OSSTF", "#CanadianEducation", "#Growthway"]
+}
