@@ -1,0 +1,96 @@
+{
+  "slug": "2026-12-01-quebec-school-violence",
+  "titleB": "83% of it happened in [[elementary school]]",
+  "kickerB": "Quebec school violence",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Quebec schools, 2025–26",
+      "text": "[[178,614]] violent incidents in one school year",
+      "sub": "And where they happened is the real story.",
+      "seconds": 4.5
+    },
+    {
+      "type": "fineprint",
+      "doc": "Quebec Education Department data, via The Canadian Press, Nov. 30, 2026",
+      "quote": "83.3 per cent of the reported incidents occurred in preschools and elementary schools",
+      "note": "Not high school. Mostly kindergarten to Grade 6.",
+      "source": "The Canadian Press via Global News, Nov. 30, 2026",
+      "seconds": 9
+    },
+    {
+      "type": "stat",
+      "kicker": "Why it matters",
+      "value": 2681,
+      "label": "schools reported, 88.4% of all of Quebec's schools",
+      "source": "Quebec Education Department via The Canadian Press",
+      "seconds": 6.5
+    },
+    {
+      "type": "notes",
+      "title": "What Quebec says it will do",
+      "seconds": 9,
+      "notes": [
+        "Stronger codes of conduct",
+        "More support for school staff",
+        {
+          "text": "Earlier screening for behaviour and mental health",
+          "hot": true
+        },
+        "A survey of how violence affects students and staff"
+      ],
+      "source": "The Canadian Press via Global News, Nov. 30, 2026"
+    },
+    {
+      "type": "notes",
+      "title": "The context",
+      "seconds": 7.5,
+      "notes": [
+        "Quebec already banned cellphones in schools (previous government)",
+        {
+          "text": "The new government links behaviour issues to screen time",
+          "hot": true
+        },
+        "Province-wide education consultations come in the new year"
+      ],
+      "source": "The Canadian Press; CBC News, Nov. 30–Dec. 1, 2026"
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "A code of conduct won't reach a six-year-old. [[Early support]] will.",
+      "seconds": 6
+    },
+    {
+      "type": "point",
+      "lead": "And for every province:",
+      "text": "If the youngest classrooms are the hardest, that's where the [[staff]] should go.",
+      "seconds": 6.5
+    },
+    {
+      "type": "notes",
+      "title": "Ask your school this week",
+      "seconds": 8.5,
+      "notes": [
+        "How are incidents tracked and shared with parents?",
+        {
+          "text": "What support is there for K–3 behaviour?",
+          "hot": true
+        },
+        "Who helps teachers when a class is struggling?"
+      ]
+    },
+    {
+      "type": "outro"
+    }
+  ],
+  "caption": "Quebec's Education Department reported 178,614 incidents of violence in public and private schools in 2025–2026, according to data released Monday (The Canadian Press).\n\nThe detail that matters most: \"83.3 per cent of the reported incidents occurred in preschools and elementary schools.\" The data came from 2,681 schools, 88.4% of all schools in the province.\n\nThe government says it will strengthen codes of conduct, support school staff, broaden early screening for behavioural and mental health issues, and survey how violence is affecting students and staff. Minister Joël Arseneau plans to meet partners in April.\n\nContext: the previous government already banned cellphones in schools, and the new PQ government \"believes there is a link between these issues and screentime.\" Broad consultations on education come in the new year.\n\nOur take: a code of conduct won't reach a six-year-old. Early support will. If the youngest classrooms are the hardest, that's where the staff should go, in Quebec and everywhere else.\n\nParents and teachers, ask your school: How are incidents tracked and shared with parents? What support is there for K–3 behaviour? Who helps teachers when a class is struggling? 👇\n\nSource: The Canadian Press via Global News (Nov. 30, 2026).",
+  "hashtags": [
+    "#Quebec",
+    "#SchoolViolence",
+    "#ElementarySchool",
+    "#Teachers",
+    "#CanadianEducation",
+    "#Growthway"
+  ]
+}
