@@ -6,7 +6,9 @@
     "reel:nordic": "node reels/nordic-fix/build.mjs",
     "reel:growthway": "node reels/growthway/build.mjs",
     "reel:parreira": "node reels/parreira/build.mjs",
-    "carousel:growthway": "node reels/growthway/carousel.mjs"
+    "carousel:growthway": "node reels/growthway/carousel.mjs",
+    "reel:pitchn": "node reels/pitchn/build.mjs",
+    "carousel:pitchn": "node reels/pitchn/carousel.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.8",
