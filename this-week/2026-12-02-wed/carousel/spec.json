@@ -1,0 +1,75 @@
+{
+  "slug": "2026-12-02-google-school-ai-carousel",
+  "slides": [
+    {
+      "type": "title",
+      "kicker": "Google in schools",
+      "text": "Your school's choice: [[AI, or no Search]]",
+      "sub": "Swipe: what Google changed, and what to ask."
+    },
+    {
+      "type": "search",
+      "query": "can my kid's school turn off Google's AI?",
+      "results": [
+        {
+          "label": "Google, Nov. 3",
+          "text": "Gemini and Search \"entirely off for K-12 student accounts\" until administrators \"explicitly turn them on.\"",
+          "source": "blog.google"
+        },
+        {
+          "label": "The catch",
+          "text": "If a school doesn't opt in, students \"will not have access to search.\"",
+          "source": "Google's Chris Phillips, via TechCrunch"
+        }
+      ]
+    },
+    {
+      "type": "notes",
+      "kicker": "Why it matters",
+      "title": "Not everyone likes the deal",
+      "notes": [
+        {
+          "text": "540+ Google workers asked for Search without the AI answers",
+          "hot": true
+        },
+        "Google says it gives schools \"more choice, not less\"",
+        "Google will share more specifics with schools \"in the coming months\""
+      ],
+      "source": "iPhone in Canada (Bloomberg); TechCrunch; Google"
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "\"AI or no Search\" is a false choice. Schools need [[Search without the AI answers]]"
+    },
+    {
+      "type": "point",
+      "lead": "And either way:",
+      "text": "Turning AI off isn't a plan. [[Teaching kids to use it well]] is."
+    },
+    {
+      "type": "notes",
+      "title": "Ask your school this month",
+      "notes": [
+        "Has our board decided whether to turn Gemini on?",
+        {
+          "text": "Will students keep Google Search?",
+          "hot": true
+        },
+        "How will parents be told?"
+      ]
+    },
+    {
+      "type": "outro"
+    }
+  ],
+  "caption": "Your school is about to make a choice about Google's AI.\n\nOn Nov. 3, Google said Gemini, Gemini Notebook, Gemini in Classroom and Google Search will be \"entirely off for K-12 student accounts\" until school administrators \"explicitly turn them on.\" The catch, per Google's Chris Phillips (via TechCrunch): if a school doesn't opt in, students \"will not have access to search.\" Google says it gives schools \"more choice, not less\" and will share specifics \"in the coming months.\"\n\nWhy it matters: more than 540 Google employees and contractors have asked the company to let schools \"keep Google Search, but turn off the AI answers.\" And the Canadian Teachers' Federation has warned that Canada's national AI literacy push puts \"adoption before safety.\"\n\nOur take: \"AI or no Search\" is a false choice. Schools need Search without the AI answers. And either way, turning AI off isn't a plan: teaching kids to use it well is.\n\nAsk your school this month: Has our board decided whether to turn Gemini on? Will students keep Google Search? How will parents be told? 👇\n\nSources: Google (Nov. 3, 2026); TechCrunch (Nov. 4); iPhone in Canada citing Bloomberg (Nov. 20); The Conversation (Nov. 17).",
+  "hashtags": [
+    "#AIinEducation",
+    "#GoogleForEducation",
+    "#Gemini",
+    "#Parents",
+    "#CanadianEducation",
+    "#Growthway"
+  ]
+}
