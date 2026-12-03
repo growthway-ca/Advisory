@@ -1,0 +1,29 @@
+{
+  "slug": "2026-12-03-qualicum-ai-plan",
+  "title": "Who's missing from your school's AI plan?",
+  "caption": "A B.C. school district just wrote its AI plan. Its first goal is a stronger voice for students. The input came from staff, not students.\n\nQualicum School District on Vancouver Island added AI goals to its education technology plan this fall. Copilot may come to Grade 9 and up, once the district has a process to decide, and parents can opt out. But the consulting group that helped Island districts \"gathered input from staff, but not students\" (Victoria News, Dec. 2). Board chair Brian Nikula's case for planning at all: \"to not have a plan means we will go with any plan.\"\n\nWhy it matters: students are already using AI, often without guidance. Ontario's directors of education say students and staff are using it \"in the absence of guidance,\" and in a Leger survey for the Fraser Institute, about 63 per cent of Grade 6–12 teachers said they'd had no training on teaching students to use AI well.\n\nOur take: an AI plan for students should be written with students. They know how AI really gets used for homework, and they'll spot the rules that won't work. The fix is cheap: put two students on the committee.\n\nAsk your school this month: Who helped write our AI plan? Were students asked? Can parents read it? 👇\n\nSources: Victoria News (Dec. 2, 2026); Council of Ontario Directors of Education, via The Conversation (Nov. 17); The Canadian Press (Sept. 4).\n\n#AIinEducation #StudentVoice #BCEd #Parents #CanadianEducation #Growthway",
+  "scenes": [
+    { "type": "title", "kicker": "AI in schools", "text": "Who's missing from your school's [[AI plan?]]", "sub": "One B.C. district's plan, and the question to ask yours.", "seconds": 5 },
+    { "type": "notes", "kicker": "What happened", "title": "Qualicum's new AI plan", "seconds": 9.5, "notes": [
+      "Goal 1: deeper learning and a stronger voice for students",
+      "Copilot for Grade 9 and up, once there's a process to decide",
+      { "text": "Input gathered from staff, but [[not students]]", "hot": true }
+    ], "source": "Victoria News, Dec. 2, 2026" },
+    { "type": "quote", "text": "…to not have a plan means we will go with any plan", "name": "Brian Nikula", "role": "Board chair, Qualicum School District, via Victoria News", "seconds": 6 },
+    { "type": "stat", "kicker": "Why it matters", "value": 63, "prefix": "~", "suffix": "%", "label": "of Grade 6–12 teachers: no training on teaching students to use AI", "source": "Leger for the Fraser Institute, via The Canadian Press", "seconds": 6.5 },
+    { "type": "notes", "kicker": "Why students belong in the room", "title": "They're already using it", "seconds": 9.5, "notes": [
+      { "text": "Students and staff use AI \"in the absence of guidance\"", "hot": true },
+      "Students know how AI really gets used for homework",
+      "They'll spot the rules that won't work"
+    ], "source": "Council of Ontario Directors of Education, via The Conversation" },
+    { "type": "point", "lead": "Our take:", "text": "An AI plan for students should be written [[with students]]", "seconds": 6 },
+    { "type": "point", "lead": "The fix is cheap:", "text": "Put [[two students]] on the AI committee", "seconds": 5.5 },
+    { "type": "notes", "title": "Ask your school this month", "seconds": 8.5, "notes": [
+      "Who helped write our AI plan?",
+      { "text": "Were students asked?", "hot": true },
+      "Can parents read it?"
+    ] },
+    { "type": "outro" }
+  ],
+  "titleB": "An AI plan for students, [[without students]]"
+}
