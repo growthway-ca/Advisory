@@ -1,0 +1,26 @@
+{
+  "slug": "2026-12-03-receipt-checklist",
+  "titleB": "Your donation receipt might be [[missing a line]]",
+  "kickerB": "Small charities",
+  "scenes": [
+    { "type": "title", "kicker": "For treasurers and EDs", "text": "Year-end receipts: [[13 must-haves]]", "sub": "Receipt season starts now.", "seconds": 4.5 },
+    { "type": "thread", "with": "Board treasurer", "status": "volunteer", "seconds": 15, "messages": [
+      { "from": "them", "text": "Gifts are coming in. Is a thank-you letter with the amount enough?" },
+      { "from": "us", "text": "Not as an official receipt. CRA lists 13 must-haves for a cash gift." },
+      { "from": "them", "text": "13?! Like what?" },
+      { "from": "us", "text": "A unique serial number, your CRA number, the donor's full name and address, a signature." }
+    ], "source": "Canada Revenue Agency, \"What information must be on an official donation receipt\"" },
+    { "type": "stat", "kicker": "Why it matters", "value": 13, "label": "things CRA says every official receipt for a cash gift must have", "source": "Canada Revenue Agency", "seconds": 5.5 },
+    { "type": "quote", "text": "The information on an official donation receipt must be readable and not easily altered.", "name": "Canada Revenue Agency", "role": "Official donation receipt rules", "seconds": 6 },
+    { "type": "point", "lead": "Easy to miss:", "text": "Where it was issued, CRA's web address and the donor's [[middle initial]]", "seconds": 6.5 },
+    { "type": "point", "lead": "Our take:", "text": "A receipt is a thank-you too. Send it with a photo of [[what the gift paid for]]", "seconds": 6.5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before the year-end rush", "seconds": 10, "notes": [
+      "Check last year's receipt against CRA's list",
+      "Make sure CRA's web address is on it",
+      { "text": "Decide who signs, and book the time now", "hot": true }
+    ], "source": "Canada Revenue Agency" },
+    { "type": "outro" }
+  ],
+  "caption": "Year-end receipts: 13 must-haves.\n\nGifts pick up in December, and so do receipts. The Canada Revenue Agency lists 13 things an official donation receipt for a cash gift must have, including a statement that it's an official receipt for income tax purposes, a unique serial number, your CRA registration number, the donor's full name (including middle initial) and address, the eligible amount of the gift, the signature of someone authorized by the charity, and the name and website address of the CRA. CRA also says the information \"must be readable and not easily altered.\"\n\nWhy it matters: a thank-you letter with an amount on it isn't an official receipt. Easy to miss: the donor's middle initial, where the receipt was issued, and CRA's web address (canada.ca/charities-giving). Our take: a receipt is a thank-you too. Send it with a photo of what the gift paid for.\n\nThis week: check last year's receipt against CRA's list, make sure CRA's web address is on it, and decide who signs and book the time now.\n\nSources: Canada Revenue Agency, \"What information must be on an official donation receipt from a registered charity?\" and \"Issuing complete and accurate donation receipts\" (canada.ca).",
+  "hashtags": ["#CharityCanada", "#Nonprofit", "#NonprofitLeadership", "#SimcoeCounty", "#GiveLocal"]
+}

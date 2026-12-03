@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Thu, Dec 3
+
+🎬 [reel.mp4](2026-12-03-thu/reel/reel.mp4) · [folder](2026-12-03-thu/reel) · 🅱️ [variant B](2026-12-03-thu/reel-b/reel.mp4)
+
+<img src="2026-12-03-thu/reel/cover.png" width="200">
+
+**Year-end donation receipts: CRA's 13 must-haves.** Kind: tip. Format: `thread` (a volunteer board treasurer asks). A/B trial pair: A "Year-end receipts: 13 must-haves", B "Your donation receipt might be missing a line". Score 8/10: useful this week 2, local 1 (federal rule that applies to every Simcoe charity), fresh 2 (year-end receipt season), sourced rule 2, tension 1 (a thank-you letter isn't a receipt). Sources: [CRA, "What information must be on an official donation receipt from a registered charity?"](https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/operating-a-registered-charity/issuing-receipts/what-information-must-on-official-donation-receipt-a-registered-charity.html) for the 13-item cash-gift list (counted from the page), the middle initial, the place of issue, CRA's name and web address, and the quote "must be readable and not easily altered"; [CRA, "Issuing complete and accurate donation receipts"](https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/checklists-charities/issuing-complete-accurate-donation-receipts.html) (the same checklist). Caveat: both pages show 2018-11-02 as their only date, and canada.ca refused curl, so they were read through a fetch agent. Left out: anything on Dec. 31 timing or the gift-date vs. receipt-date rule, because neither page says it.
+
+---
+
 ## Wed, Dec 2
 
 🎬 [reel.mp4](2026-12-02-wed/reel/reel.mp4) · [folder](2026-12-02-wed/reel) · 🅱️ [variant B](2026-12-02-wed/reel-b/reel.mp4)
