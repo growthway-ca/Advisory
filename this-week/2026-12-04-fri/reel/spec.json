@@ -1,0 +1,28 @@
+{
+  "slug": "2026-12-04-week-roundup",
+  "title": "This week in AI & schools (Dec. 4)",
+  "caption": "This week in AI & schools: three decisions landed on schools, and one free resource is coming. 🗓️\n\nMon., Nov. 30: Quebec reported 178,614 violent incidents in its schools in 2025–26, and 83.3 per cent were in preschool and elementary. The province plans stronger codes of conduct and more support for staff (The Canadian Press).\n\nStill open: Google says Gemini and Search will be off for K-12 student accounts until administrators turn them on. If a school doesn't opt in, students \"will not have access to search\" (Google; TechCrunch).\n\nWed., Dec. 2: B.C.'s Qualicum School District added AI goals to its ed-tech plan; the input came \"from staff, but not students\" (Victoria News).\n\nNext week, Dec. 7–11: Hour of AI Week, with free classroom resources from Ampere and Canada Learning Code.\n\nWhy it matters: each of these decisions lands on schools, often without the support to carry it out. Only four provinces have formal AI guidelines for educators (Canadian Affairs), so most boards are writing their own rules.\n\nOur take: rules are cheap. Support is what changes classrooms: training, time, and students in the room.\n\nBefore the break: ask what your school's AI plan says, ask if students had a say, and try one Hour of AI activity. 👇 What did your school decide this week?\n\nSources: The Canadian Press via Global News (Nov. 30); Google (Nov. 3); TechCrunch (Nov. 4); Victoria News (Dec. 2); Ampere and Canada Learning Code via Newswire (Nov. 25); Canadian Affairs (Nov. 2).\n\n#AIinEducation #ThisWeekInEd #CanadianEducation #Teachers #Parents #Growthway",
+  "scenes": [
+    { "type": "title", "kicker": "Friday roundup", "text": "This week in [[AI & schools]]", "sub": "Three decisions, and one free thing to try.", "seconds": 4.5 },
+    { "type": "timeline", "title": "The week", "step": 1.9, "seconds": 13.5, "events": [
+      { "when": "Nov 30", "text": "Quebec: [[178,614]] violent incidents in schools last year" },
+      { "when": "Still open", "text": "Google: turn AI on, or students [[lose Search]]" },
+      { "when": "Dec 2", "text": "A B.C. district's AI plan: input from staff, [[not students]]" },
+      { "when": "Dec 7–11", "text": "Hour of AI Week: free classroom resources", "next": true }
+    ], "source": "The Canadian Press; Google; Victoria News; Ampere and Canada Learning Code" },
+    { "type": "stat", "kicker": "Why it matters", "value": 83, "suffix": "%", "label": "of Quebec's reported school violence was in preschool and elementary", "source": "The Canadian Press via Global News, Nov. 30", "seconds": 6.5 },
+    { "type": "notes", "kicker": "The pattern", "title": "Every decision lands on schools", "seconds": 9.5, "notes": [
+      "Quebec: tougher codes of conduct planned",
+      "Google: schools must choose, AI or no Search",
+      { "text": "Only 4 provinces have formal AI guidelines for educators", "hot": true }
+    ], "source": "The Canadian Press; Google; Canadian Affairs (Nov. 2)" },
+    { "type": "point", "lead": "Our take:", "text": "Rules are cheap. [[Support]] is what changes classrooms", "seconds": 6 },
+    { "type": "point", "lead": "Support means:", "text": "Training, time, and [[students in the room]]", "seconds": 5.5 },
+    { "type": "notes", "title": "Before the break", "seconds": 8.5, "notes": [
+      "Ask what your school's AI plan says",
+      { "text": "Ask if students had a say", "hot": true },
+      "Try one Hour of AI activity, Dec. 7–11"
+    ] },
+    { "type": "outro" }
+  ]
+}
