@@ -1,0 +1,24 @@
+{
+  "slug": "2026-12-04-onn-squeeze",
+  "titleB": "Costs up for 84%. Revenue up for [[just 44%]]",
+  "kickerB": "Ontario nonprofits",
+  "scenes": [
+    { "type": "title", "kicker": "For EDs and boards", "text": "Busier this year. [[Not richer]]", "sub": "What 741 Ontario nonprofits told ONN this year.", "seconds": 4.5 },
+    { "type": "mythfact", "myth": "If you can't keep up with demand, it's just your group", "verdict": "Not at all", "fact": "77% of Ontario nonprofits report more demand, and 60% can only somewhat meet it.", "source": "Ontario Nonprofit Network, 2026 State of the Sector survey", "seconds": 13 },
+    { "type": "gap", "kicker": "Why it matters", "title": "Ontario nonprofits reporting an increase in…", "seconds": 8,
+      "bars": [ { "label": "Expenses", "value": 84, "display": "84%" },
+                { "label": "Revenue", "value": 44, "display": "44%" } ],
+      "gapLabel": "THE SQUEEZE", "source": "Ontario Nonprofit Network, 2026 State of the Sector (741 groups, May–July 2026)" },
+    { "type": "quote", "text": "The greatest impact to our bottom line has been the lack of increases to our operating funding through the provincial and federal governments.", "name": "An Ontario nonprofit", "role": "ONN 2026 State of the Sector survey", "seconds": 8 },
+    { "type": "stat", "kicker": "Why it matters", "value": 31, "suffix": "%", "label": "of Ontario nonprofits have no reserve fund to fall back on", "source": "Ontario Nonprofit Network, 2026 State of the Sector survey", "seconds": 6 },
+    { "type": "point", "lead": "Our take:", "text": "When money is flat, [[small, specific asks]] get finished. Big vague appeals don't", "seconds": 6.5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before the year closes", "seconds": 10.5, "notes": [
+      "Put your demand and cost numbers in front of your board",
+      { "text": "Price one need to the dollar and ask for it", "hot": true },
+      "Send your MPP ONN's letter, with your own numbers"
+    ], "source": "Ontario Nonprofit Network" },
+    { "type": "outro" }
+  ],
+  "caption": "Busier this year. Not richer.\n\n741 Ontario nonprofits, charities and grassroots groups answered the Ontario Nonprofit Network's 2026 State of the Sector survey (May 1 to July 13, 2026). 77% report an increase in demand for services, and 60% say they can only somewhat meet it. 84% report increases in expenses, while 44% report revenue increases. Just under a third (31%) have no reserve fund. One respondent: \"The greatest impact to our bottom line has been the lack of increases to our operating funding through the provincial and federal governments.\"\n\nWhy it matters: ONN says demand is slowing but still at a high level, and expenses are outpacing revenue. Our take: when money is flat, small, specific asks get finished. Big vague appeals don't.\n\nThis week: put your demand and cost numbers in front of your board, price one need to the dollar and ask for it, and send your MPP ONN's letter with your own numbers.\n\nSources: Ontario Nonprofit Network, \"2026 Survey results\" and policy report \"Ontario's nonprofits: Focused on preparedness during uncertainty\" (Oct. 15, 2026); ONN news release via EIN Presswire (Oct. 15, 2026).",
+  "hashtags": ["#Nonprofit", "#NonprofitLeadership", "#CharityCanada", "#SimcoeCounty", "#Barrie"]
+}
