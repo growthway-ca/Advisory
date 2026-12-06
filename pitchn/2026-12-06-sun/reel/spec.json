@@ -1,0 +1,24 @@
+{
+  "slug": "2026-12-06-t3010-deadline",
+  "scenes": [
+    { "type": "title", "kicker": "Dec. 31 year-end? Treasurers", "text": "Your T3010 is due [[June 30]]", "sub": "Miss it and you can lose your charity status.", "seconds": 4.5 },
+    { "type": "timeline", "title": "After a Dec. 31 year-end", "seconds": 14.5, "events": [
+      { "when": "Dec. 31", "text": "Your fiscal year closes" },
+      { "when": "June 30", "text": "T3010 due, six months after year-end", "next": true },
+      { "when": "If you miss it", "text": "CRA sends a notice. You have 90 days to file" },
+      { "when": "Then", "text": "Registration revoked. No more official receipts" }
+    ], "source": "Canada Revenue Agency, \"When to file\" and \"Types of revocation\"" },
+    { "type": "quote", "text": "Failure to file is the most common reason for revocation.", "name": "Canada Revenue Agency", "role": "Types of revocation", "seconds": 5 },
+    { "type": "stat", "kicker": "Why it matters", "value": 1219, "label": "of 2,076 revocations in 2025–26 were for failure to file", "source": "B.I.G. Charity Law Group, from CRA's Report on the Charities Program 2025–26", "seconds": 6.5 },
+    { "type": "point", "lead": "And:", "text": "A revoked charity must give its assets to another charity or pay a [[revocation tax]]", "seconds": 6.5 },
+    { "type": "point", "lead": "Our take:", "text": "Give the T3010 [[one named owner]] and a date in May", "seconds": 5.5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before the holidays", "seconds": 11, "notes": [
+      "Check your fiscal year-end and due date",
+      { "text": "Name one person who files it", "hot": true },
+      "Set up My Business Account to file online"
+    ], "source": "Canada Revenue Agency" },
+    { "type": "outro" }
+  ],
+  "caption": "Dec. 31 year-end? Your T3010 is due June 30.\n\nThe Canada Revenue Agency says a registered charity must file a complete T3010 \"no later than six months after the end of your fiscal period.\" For a Dec. 31, 2026 year-end, that's June 30, 2027. If CRA hasn't received it by the deadline, it sends a notice and you have 90 days to file. If you don't, registration is revoked: you can no longer issue official donation receipts, and you must give your remaining assets to an eligible donee or pay a revocation tax equal to their full value.\n\nWhy it matters: CRA says \"Failure to file is the most common reason for revocation.\" B.I.G. Charity Law Group, citing CRA's Report on the Charities Program, counts 1,219 of 2,076 revocations in 2025–26 as failure to file. Our take: give the T3010 one named owner and a date in May.\n\nThis week: check your fiscal year-end and due date, name one person who files it, and set up My Business Account to file online (CRA encourages filing through MyBA).\n\nSources: Canada Revenue Agency, \"When to file – Filing a Registered Charity Information Return (T3010)\" and \"Types of revocation\" (canada.ca); B.I.G. Charity Law Group, \"Canadian Charity Registration and Revocation Statistics 2026\" (Oct. 2026).",
+  "hashtags": ["#CharityCanada", "#Nonprofit", "#NonprofitLeadership", "#SimcoeCounty", "#Barrie"]
+}
