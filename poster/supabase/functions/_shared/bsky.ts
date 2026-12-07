@@ -51,25 +51,38 @@ const meta = (html: string, prop: string) =>
   ?? html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${prop}["']`, "i"))?.[1];
 const unent = (s = "") => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
-// A link card for the first URL in the post (Bluesky doesn't build one itself). Best effort: no card on any failure.
+// A link card for the first URL in the post (Bluesky doesn't build one itself). First Bluesky's own card service
+// (what the Bluesky app uses), then the page itself. A bot-check page ("Just a moment...") gets no card. Best effort.
+const BOT_PAGE = /^(just a moment|attention required|access denied|please wait|checking your browser|verifying|one moment|security check|403|404|error)/i;
 async function linkCard(s: Session, text: string) {
   const url = text.match(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/)?.[0];
   if (!url) return undefined;
   try {
-    const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; GrowthwayPoster/1.0)" }, signal: AbortSignal.timeout(6000) });
-    const html = (await res.text()).slice(0, 400_000);
-    const title = unent(meta(html, "og:title") ?? html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? url).trim().slice(0, 300);
-    const description = unent(meta(html, "og:description") ?? meta(html, "description") ?? "").trim().slice(0, 1000);
-    const external: Record<string, unknown> = { uri: url, title, description };
-    const img = meta(html, "og:image");
+    let title = "", description = "", img = "";
+    try {
+      const c = await fetch(`https://cardyb.bsky.app/v1/extract?url=${encodeURIComponent(url)}`, { signal: AbortSignal.timeout(6000) }).then((r) => r.json());
+      if (!c.error) { title = c.title ?? ""; description = c.description ?? ""; img = c.image ?? ""; }
+    } catch { /* fall through to the page itself */ }
+    if (!title || BOT_PAGE.test(title.trim())) {
+      const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; GrowthwayPoster/1.0)" }, signal: AbortSignal.timeout(6000) });
+      if (!res.ok) return undefined;
+      const html = (await res.text()).slice(0, 400_000);
+      title = unent(meta(html, "og:title") ?? html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? "").trim();
+      description = unent(meta(html, "og:description") ?? meta(html, "description") ?? "").trim();
+      img = meta(html, "og:image") ? unent(meta(html, "og:image")) : "";
+    }
+    if (!title || BOT_PAGE.test(title.trim())) return undefined;
+    const external: Record<string, unknown> = { uri: url, title: title.slice(0, 300), description: description.slice(0, 1000) };
     if (img) {
-      const ir = await fetch(new URL(unent(img), url), { signal: AbortSignal.timeout(6000) });
-      const bytes = new Uint8Array(await ir.arrayBuffer());
-      const type = ir.headers.get("content-type") ?? "image/jpeg";
-      if (ir.ok && bytes.length < 950_000 && type.startsWith("image/")) {
-        const up = await xrpc(s.pds, "com.atproto.repo.uploadBlob", { jwt: s.jwt, raw: bytes, type });
-        external.thumb = up.blob;
-      }
+      try {
+        const ir = await fetch(new URL(img, url), { signal: AbortSignal.timeout(6000) });
+        const bytes = new Uint8Array(await ir.arrayBuffer());
+        const type = ir.headers.get("content-type") ?? "image/jpeg";
+        if (ir.ok && bytes.length < 950_000 && type.startsWith("image/")) {
+          const up = await xrpc(s.pds, "com.atproto.repo.uploadBlob", { jwt: s.jwt, raw: bytes, type });
+          external.thumb = up.blob;
+        }
+      } catch { /* card without a picture */ }
     }
     return { $type: "app.bsky.embed.external", external };
   } catch {

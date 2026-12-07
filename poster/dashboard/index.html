@@ -130,9 +130,28 @@
   .mini .thumb img, .mini .thumb video { width:100%; height:100%; object-fit:cover; display:block; }
   .mini .thumb .over { position:absolute; inset:auto 8px 8px 8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
   .mini .thumb .top { position:absolute; top:8px; left:8px; right:8px; display:flex; justify-content:space-between; gap:6px; }
-  .mini .thumb.textpost { background:linear-gradient(160deg,#1185fe,#0a5bc4); color:#fff; }
-  .mini .thumb.textpost p { position:absolute; inset:40px 14px 40px; margin:0; font-size:14px; line-height:1.4; font-weight:600; overflow:hidden; display:-webkit-box; -webkit-line-clamp:8; -webkit-box-orient:vertical; white-space:pre-line; }
-  .bskybox { border-radius:16px; padding:16px 18px; background:linear-gradient(160deg,#1185fe,#0a5bc4); color:#fff; font-size:17px; line-height:1.45; white-space:pre-line; margin-bottom:12px; }
+  /* Bluesky post preview, styled like the app's dark theme */
+  .bsk { background:#161e27; color:#f1f3f5; padding:12px 14px 10px; font:15px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; text-align:left; border-radius:16px; }
+  .bsk .hd { display:flex; gap:10px; align-items:flex-start; }
+  .bsk .av { width:38px; height:38px; border-radius:50%; background:#2e3c4e; flex:none; overflow:hidden; display:grid; place-items:center; font-weight:700; color:#f1f3f5; }
+  .bsk .av img { width:100%; height:100%; object-fit:cover; display:block; }
+  .bsk .main { min-width:0; flex:1; }
+  .bsk .nm { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
+  .bsk .nm b { color:#f1f3f5; font-weight:700; } .bsk .nm span { color:#8b98a5; }
+  .bsk .rp { color:#8b98a5; font-size:13px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bsk .tx { white-space:pre-wrap; word-break:break-word; margin-top:3px; }
+  .bsk .tx .l { color:#208bfe; }
+  .bsk .lcard { border:1px solid #2e3c4e; background:transparent; box-shadow:none; border-radius:12px; padding:9px 11px; margin-top:9px; color:#8b98a5; font-size:13px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .bsk .acts { display:flex; justify-content:space-between; color:#8b98a5; margin-top:10px; max-width:300px; }
+  .bsk .acts svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .mini .bskmini { position:relative; background:#161e27; padding-top:40px; }
+  .mini .bskmini .bsk { border-radius:0; font-size:13.5px; padding:6px 12px 10px; }
+  .mini .bskmini .bsk .av { width:30px; height:30px; }
+  .mini .bskmini .bsk .nm { font-size:12.5px; }
+  .mini .bskmini .bsk .tx { display:-webkit-box; -webkit-line-clamp:9; -webkit-box-orient:vertical; overflow:hidden; }
+  .mini .bskmini .bsk .acts { margin-top:8px; }
+  .mini .bskmini .bsk .acts svg { width:15px; height:15px; }
+  .mini .bskmini .top { position:absolute; top:8px; left:8px; right:8px; display:flex; gap:6px; flex-wrap:wrap; }
   .chip { white-space:nowrap; display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700;
     background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:var(--ink); border:1px solid rgba(255,255,255,.6); }
   .chip.dark { background:rgba(8,31,21,.55); color:#fff; border-color:rgba(255,255,255,.15); }
@@ -309,6 +328,12 @@ async function boot() {
   const { data } = await sb.from("ig_accounts").select("id,handle,label,platform,token_secret,api_host,ig_user_id,active,last_error,default_location_id,default_trial,best_hours,data_access_expires").order("label");
   accounts = data ?? [];
   if (filt && !accounts.some((a) => a.id === filt)) filt = "";
+  await Promise.all(accounts.filter((a) => a.platform === "bluesky").map(async (a) => {
+    try {
+      const r = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=${encodeURIComponent(a.handle)}`, { signal: AbortSignal.timeout(4000) });
+      const j = await r.json(); a.avatar = j.avatar ?? null; a.display_name = j.displayName || null;
+    } catch {}
+  }));
   const f = $("#acctf"); f.hidden = accounts.length < 2;
   f.innerHTML = `<option value="">All accounts</option>` + accounts.map((a) => `<option value="${a.id}" ${a.id === filt ? "selected" : ""}>@${esc(a.handle)}${a.platform === "bluesky" ? " · Bluesky" : ""}</option>`).join("");
   f.onchange = () => { filt = f.value; try { localStorage.setItem("acctf", filt); } catch {} render(); };
@@ -356,6 +381,24 @@ const LOGO = {
   instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg>`,
   bluesky: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1185fe"/><path fill="#fff" d="M7.6 6.6c1.6 1.2 3.4 3.7 4.4 5 1-1.3 2.8-3.8 4.4-5 1.2-.9 3.1-1.6 3.1.6 0 .4-.3 3.7-.4 4.2-.5 1.8-2.3 2.2-3.9 2 2.8.5 3.5 2 2 3.6-2.9 3-4.2-.8-4.5-1.7l-.7-1.7-.7 1.7c-.3.9-1.6 4.7-4.5 1.7-1.5-1.6-.8-3.1 2-3.6-1.6.2-3.4-.2-3.9-2-.1-.5-.4-3.8-.4-4.2 0-2.2 1.9-1.5 3.1-.6z"/></svg>`,
 };
+const bskIcons = ['<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>', '<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>', '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', '<path d="M6 3h12v18l-6-4-6 4z"/>'];
+// Shortens a link the way Bluesky shows it: no scheme, about 25 characters, then an ellipsis.
+const shortLink = (u) => { const t = u.replace(/^https?:\/\/(www\.)?/, ""); return t.length > 22 ? t.slice(0, 20) + "…" : t; };
+function bskText(t) {
+  return esc(t).replace(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/g, (u) => `<span class="l">${esc(shortLink(u.replace(/&amp;/g, "&")))}</span>`)
+    .replace(/(^|\s)(#[\p{L}\p{N}_]*\p{L}[\p{L}\p{N}_]*)/gu, '$1<span class="l">$2</span>');
+}
+function bskPreview(p, text = p.caption ?? "") {
+  const a = acct(p.account_id);
+  const link = (text.match(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/) ?? [])[0];
+  const when = p.status === "approved" && p.scheduled_for ? shortTime(p.scheduled_for) : "now";
+  return `<div class="bsk"><div class="hd"><div class="av">${a.avatar ? `<img src="${esc(a.avatar)}" alt="" loading="lazy">` : esc((a.display_name ?? a.label ?? a.handle ?? "?").slice(0, 1).toUpperCase())}</div>
+    <div class="main"><div class="nm"><b>${esc(a.display_name ?? a.label ?? a.handle)}</b> <span>@${esc(a.handle)} · ${esc(when)}</span></div>
+    ${p.reply_to ? `<div class="rp">↳ Reply to @${esc(p.reply_context?.author ?? "")}</div>` : ""}
+    <div class="tx">${bskText(text)}</div>
+    ${link ? `<div class="lcard">🔗 ${esc(new URL(link).host.replace(/^www\./, ""))}</div>` : ""}
+    <div class="acts">${bskIcons.map((d) => `<svg viewBox="0 0 24 24">${d}</svg>`).join("")}</div></div></div></div>`;
+}
 const platOf = (p) => acct(p.account_id).platform === "bluesky" ? "bluesky" : "instagram";
 const STATUS_LABEL = { pending: "Needs review", approved: "Scheduled", publishing: "Posting", failed: "Failed" };
 async function renderQueue() {
@@ -367,7 +410,7 @@ async function renderQueue() {
   const n = (st) => inPlat.filter((p) => p.status === st).length;
   const shown = inPlat.filter((p) => queueFilter === "all" || p.status === queueFilter);
   el.innerHTML = `<div class="pagehead"><div><h1>Queue</h1><div class="muted">Nothing posts until you approve it. Scheduled posts go out within 15 minutes of their time.</div></div><span class="sp"></span><button class="ghost" id="runpub">Run posting check</button></div>
-    <div class="plat">${["instagram", "bluesky"].map((k) => `<button data-plat="${k}" class="${platf === k ? "on" : platf ? "off" : ""}" aria-pressed="${platf === k}">${LOGO[k]}${k === "bluesky" ? "Bluesky" : "Instagram"} <em>${byPlat(k)}</em></button>`).join("")}</div>
+    <div class="plat">${["instagram", "bluesky"].map((k) => `<button data-plat="${k}" title="${k === "bluesky" ? "Bluesky" : "Instagram"}" aria-label="${k === "bluesky" ? "Bluesky" : "Instagram"}" class="${platf === k ? "on" : platf ? "off" : ""}" aria-pressed="${platf === k}">${LOGO[k]}<em>${byPlat(k)}</em></button>`).join("")}</div>
     <div class="stats">${[["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<div class="stat glass"><b>${n(k)}</b><span>${t}</span></div>`).join("")}</div>
     <div class="seg glass">${[["all", `All ${inPlat.length}`], ["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<button data-qf="${k}" class="${queueFilter === k ? "on" : ""}">${t}</button>`).join("")}</div>
     ${shown.length ? `<div class="grid">${shown.map(miniPost).join("")}</div>` : `<div class="card empty muted">${filt ? `Nothing here for @${esc(acct(filt).handle)}.` : "Nothing here."} New posts land in the queue as they're made.</div>`}`;
@@ -380,9 +423,9 @@ function miniPost(p) {
   const img = thumbOf(p);
   const when = p.status === "approved" && p.scheduled_for ? shortTime(p.scheduled_for) : `Added ${shortTime(p.created_at)}`;
   return `<button class="mini" id="m-${p.id}" aria-label="${esc(p.title ?? "Post")}">
-    <div class="thumb${p.kind === "text" ? " textpost" : ""}">${p.kind === "text" ? `<p>${p.reply_to ? `↪ @${esc(p.reply_context?.author ?? "")}\n` : ""}${esc(p.caption)}</p>` : img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
+    ${p.kind === "text" ? `<div class="bskmini"><div class="top"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span>${p.category ? `<span class="chip dark">${esc(p.category)}</span>` : ""}</div>${bskPreview(p)}</div>` : `<div class="thumb">${img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
       <div class="top"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span>${p.variant ? `<span class="chip dark">A/B · ${esc(p.variant)}</span>` : ""}</div>
-      <div class="over">${p.kind === "text" ? `<span class="chip">${p.reply_to ? "Reply" : esc(netName(acct(p.account_id))) + " post"}</span>${p.category ? `<span class="chip">${esc(p.category)}</span>` : ""}` : p.kind === "carousel" ? `<span class="chip">Carousel · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>
+      <div class="over">${p.kind === "carousel" ? `<span class="chip">Carousel · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>`}
     <div class="body"><div class="t">${esc(p.title ?? "Untitled")}</div><div class="m">@${esc(acct(p.account_id).handle ?? "")} · ${when}</div>${p.error ? `<div class="m err">Needs attention</div>` : ""}</div></button>`;
 }
 function postCard(p) {
@@ -396,6 +439,7 @@ function postCard(p) {
       <h2 style="font-size:20px;margin:8px 0 2px">${esc(p.title ?? "Untitled reel")}</h2>
       <p class="mono muted">${esc(p.source ?? "")} · added ${fmt(p.created_at)}</p>
       <div class="row" style="margin-top:0">${p.kind === "carousel" ? '<span class="tagx">carousel</span>' : ""}${p.format ? `<span class="tagx">${esc(p.format)}</span>` : ""}${p.variant ? `<span class="tagx">A/B test · variant ${esc(p.variant)}</span>` : ""}</div>
+      ${p.kind === "text" ? `<div data-bsprev style="margin:10px 0">${bskPreview(p)}</div>` : ""}
       ${p.reply_to ? `<div class="replyctx">Replying to <b>@${esc(p.reply_context?.author ?? "")}</b>${p.reply_context?.likes != null ? ` · ♥ ${nfmt(p.reply_context.likes)}` : ""}<br>${esc((p.reply_context?.text ?? "").slice(0, 400))}${p.reply_context?.url ? `<br><a href="${esc(p.reply_context.url)}" target="_blank" rel="noopener">Open the post</a>` : ""}</div>` : ""}
       <textarea data-f="caption" ${editable ? "" : "disabled"}>${esc(p.caption)}</textarea>
       ${p.kind === "text" ? `<div class="muted"><span data-count>${graphemes(p.caption)}</span>/300 characters · links and #hashtags become clickable, and the first link gets a preview card</div>`
@@ -427,7 +471,10 @@ function wirePost(p) {
   const loc = root.querySelector('[data-f="loc"]'), trial = root.querySelector('[data-f="trial"]');
   const text = p.kind === "text";
   const extra = () => (text ? {} : { location_id: loc.value || null, trial: trial.value || null });
-  cap.oninput = () => root.querySelector("[data-count]").textContent = text ? graphemes(cap.value) : cap.value.length;
+  cap.oninput = () => {
+    root.querySelector("[data-count]").textContent = text ? graphemes(cap.value) : cap.value.length;
+    const pv = root.querySelector("[data-bsprev]"); if (pv) pv.innerHTML = bskPreview(p, cap.value);
+  };
   const upd = async (patch, msg) => {
     const { error } = await sb.from("posts").update(patch).eq("id", p.id);
     if (error) toast(error.message); else { toast(msg); closeSheet(); renderQueue(); }
