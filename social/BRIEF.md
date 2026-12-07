@@ -118,18 +118,28 @@ Growthway or X drafts. Skip the section on a day with nothing worth 7+.
 Every story gets all three text drafts (Matt · Bluesky, Matt · X, Growthway · X), even one you suggest holding. Give two takes for Matt on the top pick (one sharper, one more measured) so there's a real choice. Never invent
 numbers or quotes; every figure in a draft must appear in a source you opened. Canadian spelling.
 
-**Queue Matt's Bluesky drafts for approval** (once @mattparreira.bsky.social is connected in the poster's Accounts tab).
-For each Matt · Bluesky draft in today's brief (both takes on the top pick, and each politics draft), insert a text post:
+**Matt's daily Bluesky set** (every brief, once @mattparreira.bsky.social is connected). Read `social/bluesky-voice.md`
+first. Queue 8–10 posts for Matt to pick from, each 300 characters or fewer:
+- 2 **conversational** (a question to followers, an observation, light humour; never an invented personal story)
+- 2 **thought-leadership** (growth and partnerships for organizations; education and AI; public good)
+- 1–2 **current-events** (Canadian news of the day, with Matt's read on it)
+- 1–2 **politics** (progressive, NDP-adjacent values, not party-branded; policies and records, not people)
+- 1 **business** (entrepreneurship, small business, nonprofits) and 1 **ai-tech** (AI and tech beyond schools)
+- 2–3 **reply** posts to fresh Bluesky posts. Find them with the poster's discovery call:
+  `select call_fn('bluesky', '{"discover":{"handle":"mattparreira.bsky.social","queries":[...],"hours":8}}'::jsonb)`
+  (queries from today's topics plus cdnpoli, Canada, AI, small business, nonprofit, teachers), then read the posts from
+  `net._http_response` (`content->'posts'`: uri, url, author, text, likes). Pick posts with real engagement from credible
+  accounts on Matt's topics; add something (a fact, a Canadian angle, a practical point); never pile on, never reply to
+  bait, harassment or minors, and quote the parent post's text exactly in `reply_context`.
+The top pick's two Bluesky takes count toward the set. Insert each as a pending text post:
 ```sql
-insert into posts (account_id, kind, title, caption, source, status)
-select id, 'text', '<short title> (<sharper | measured | politics>, <Mon d>)', $t$<the draft, exactly as in the brief>$t$,
-       'social:<YYYY-MM-DD-ddd>/bluesky', 'pending'
-from ig_accounts where platform = 'bluesky' and handle = 'mattparreira.bsky.social' and active
-returning id;
+insert into posts (account_id, kind, title, caption, category, reply_to, reply_context, source, status)
+select id, 'text', '<short title> (<Mon d>)', $t$<post>$t$, '<category>', <'<parent at:// uri>' or null>,
+       <'{"author": "...", "likes": 0, "url": "...", "text": "..."}'::jsonb or null>, 'social:<YYYY-MM-DD-ddd>/bluesky-set', 'pending'
+from ig_accounts where platform = 'bluesky' and handle = 'mattparreira.bsky.social' and active returning id;
 ```
-Each draft must be 300 characters or fewer (Bluesky's limit; count them). Links and #hashtags become clickable and the
-first link gets a preview card, so keep the link in when there is one. The two takes are alternatives: Matt approves one
-and rejects the other. No row back means the account isn't connected yet; say so in the summary. Never approve them.
+Same sourcing rules as everything else. Never approve them; Matt picks and schedules. Note in the summary how many are
+queued and which replies they answer.
 
 Also write `covered.json`: `[{"url": "...", "title": "..."}]` for the stories in today's brief.
 
