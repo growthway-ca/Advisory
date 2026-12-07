@@ -210,7 +210,7 @@ never push to the code branch. Delete the spec from `reels/growthway/specs/` aft
    select id, 'reel', '<short title> (<Mon d>)', $cap$<the full caption.txt>$cap$, 'social:<YYYY-MM-DD-ddd>/reel',
           '<main format: notes|thread|mythfact|timeline|scorecard|fineprint|search|list>', '<the title-card text>',
           <'<uuid>' or null>, <'A'|'B'|null>, <'SS_PERFORMANCE' or null>
-   from ig_accounts where handle = 'growthway.ca'
+   from ig_accounts where handle = 'growthway.ca' and platform = 'instagram'
    returning id, upload_token;
    ```
 2. `node social/queue-reel.mjs <id> <upload_token> <folder>` for each (the `reel/` folder; `reel-b/` for variant B).
@@ -238,7 +238,7 @@ Same sourcing rules. Carousels are never trial posts.
   (the past week only, so the ideas are current) and add a short **"Hooks and formats to borrow"** section to the brief: what each outlier did (hook pattern, format,
   length) and how a Growthway reel could use the idea. Borrow structure, never content or wording.
 - **Matt's saved inspiration** (the dashboard's Inspiration tab): run
-  `select i.id, i.author, i.category, i.notes, left(i.caption, 160), i.view_count, i.author_followers, i.url from inspirations i left join ig_accounts a on a.id = i.account_id where (a.handle = 'growthway.ca' or i.account_id is null) and i.status = 'new' order by i.created_at desc limit 10`.
+  `select i.id, i.author, i.category, i.notes, left(i.caption, 160), i.view_count, i.author_followers, i.url from inspirations i left join ig_accounts a on a.id = i.account_id where ((a.handle = 'growthway.ca' and a.platform = 'instagram') or i.account_id is null) and i.status = 'new' order by i.created_at desc limit 10`.
   List these first in "Hooks and formats to borrow",
   newest first, under **"From your saves"**: one line each on what to borrow (going by Matt's category and note) and a
   concrete way to use it in a Growthway reel this week. When it fits, build today's reel on one of them and say which.

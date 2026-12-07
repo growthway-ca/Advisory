@@ -2,7 +2,7 @@
 // 1. Create the row with Supabase SQL (the daily brief does this through the Supabase connector), e.g.
 //      insert into posts (account_id, kind, title, caption, source, format, hook, variant_group, variant, trial)
 //      select id, 'reel', '<title>', $cap$<caption>$cap$, '<source>', '<format>', '<hook>', <uuid or null>, <'A'|'B'|null>, <trial or null>
-//      from ig_accounts where handle = 'growthway.ca'
+//      from ig_accounts where handle = 'growthway.ca' and platform = 'instagram'
 //      returning id, upload_token;
 // 2. node social/queue-reel.mjs <post_id> <upload_token> <folder>
 //    The folder holds reel.mp4 (+ cover.png) for a reel, or 01.jpg, 02.jpg, ... for a carousel.
