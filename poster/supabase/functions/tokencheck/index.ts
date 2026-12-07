@@ -14,7 +14,7 @@ Deno.serve(async (req) => {
   const db = admin();
   if (!(await authorized(req, db))) return json({ error: "unauthorized" }, 401);
   const secret = Deno.env.get("FB_APP_SECRET") || (await db.rpc("fb_app_secret")).data;
-  const { data: accounts } = await db.from("ig_accounts").select("id,handle,token_secret,api_host,ig_user_id");
+  const { data: accounts } = await db.from("ig_accounts").select("id,handle,token_secret,api_host,ig_user_id").eq("platform", "instagram");
   const out: unknown[] = [];
   let appId = "";
   for (const a of (accounts ?? []) as Account[]) {

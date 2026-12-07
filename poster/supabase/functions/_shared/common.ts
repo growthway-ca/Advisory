@@ -36,7 +36,7 @@ export async function authorized(req: Request, db: SupabaseClient): Promise<bool
 }
 
 export type Account = {
-  id: string; handle: string; token_secret: string; api_host: string; ig_user_id: string | null;
+  id: string; handle: string; token_secret: string; api_host: string; ig_user_id: string | null; platform?: string;
 };
 
 // Tokens saved from the dashboard (Vault) win over the older IG_TOKEN_* Edge Function secrets.

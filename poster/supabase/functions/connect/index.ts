@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
       pages = r.data ?? [];
     }
 
-    const { data: accounts } = await db.from("ig_accounts").select("id,handle").eq("active", true);
+    const { data: accounts } = await db.from("ig_accounts").select("id,handle").eq("active", true).eq("platform", "instagram");
     const results: { handle: string; ok: boolean; message: string }[] = [];
     for (const a of accounts ?? []) {
       const p = pages.find((x) => x.instagram_business_account?.username?.toLowerCase() === a.handle.toLowerCase());

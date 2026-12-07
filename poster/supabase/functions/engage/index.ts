@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
   const db = admin();
   if (!(await authorized(req, db))) return json({ error: "unauthorized" }, 401);
   const body = await req.json().catch(() => ({}));
-  const { data: accounts } = await db.from("ig_accounts").select("id,handle,token_secret,api_host,ig_user_id,best_hours").eq("active", true);
+  const { data: accounts } = await db.from("ig_accounts").select("id,handle,token_secret,api_host,ig_user_id,best_hours").eq("active", true).eq("platform", "instagram");
   const byId = new Map<string, Account & { best_hours?: unknown }>((accounts ?? []).map((a) => [a.id, a as Account]));
 
   if (body.reply) {

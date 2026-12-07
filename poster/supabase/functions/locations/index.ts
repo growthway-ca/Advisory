@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   const db = admin();
   if (!(await authorized(req, db))) return json({ error: "unauthorized" }, 401);
   const body = await req.json().catch(() => ({}));
-  const { data: accounts } = await db.from("ig_accounts").select("id,handle,token_secret,api_host,ig_user_id").eq("active", true);
+  const { data: accounts } = await db.from("ig_accounts").select("id,handle,token_secret,api_host,ig_user_id").eq("active", true).eq("platform", "instagram");
   const usable = (accounts ?? []).filter((a) => tokenFor(a as Account)) as Account[];
   if (!usable.length) return json({ error: "No connected account to search with" }, 400);
   const a = usable[0];

@@ -122,6 +122,9 @@
   .mini .thumb img, .mini .thumb video { width:100%; height:100%; object-fit:cover; display:block; }
   .mini .thumb .over { position:absolute; inset:auto 8px 8px 8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
   .mini .thumb .top { position:absolute; top:8px; left:8px; right:8px; display:flex; justify-content:space-between; gap:6px; }
+  .mini .thumb.textpost { background:linear-gradient(160deg,#1185fe,#0a5bc4); color:#fff; }
+  .mini .thumb.textpost p { position:absolute; inset:40px 14px 40px; margin:0; font-size:14px; line-height:1.4; font-weight:600; overflow:hidden; display:-webkit-box; -webkit-line-clamp:8; -webkit-box-orient:vertical; white-space:pre-line; }
+  .bskybox { border-radius:16px; padding:16px 18px; background:linear-gradient(160deg,#1185fe,#0a5bc4); color:#fff; font-size:17px; line-height:1.45; white-space:pre-line; margin-bottom:12px; }
   .chip { white-space:nowrap; display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700;
     background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); color:var(--ink); border:1px solid rgba(255,255,255,.6); }
   .chip.dark { background:rgba(8,31,21,.55); color:#fff; border-color:rgba(255,255,255,.15); }
@@ -269,6 +272,9 @@ function fmt(ts) { return ts ? new Date(ts).toLocaleString("en-CA", { dateStyle:
 function localInput(d) { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
 function defaultSlot() { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(11, 30, 0, 0); return d; }
 const acct = (id) => accounts.find((a) => a.id === id) ?? {};
+const isBsky = (p) => acct(p.account_id).platform === "bluesky";
+const graphemes = (t) => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(t ?? "")].length;
+const netName = (a) => a.platform === "bluesky" ? "Bluesky" : "Instagram";
 function openSheet(html) { $("#sheet-body").innerHTML = html; $("#sheet").hidden = false; document.body.style.overflow = "hidden"; }
 function closeSheet() { $("#sheet").hidden = true; $("#sheet-body").innerHTML = ""; document.body.style.overflow = ""; }
 for (const x of document.querySelectorAll("#sheet [data-close]")) x.onclick = closeSheet;
@@ -293,11 +299,11 @@ async function boot() {
   const { data: isAdmin } = await sb.rpc("is_admin");
   if (!isAdmin) { show("noadmin"); return; }
   $("#nav").hidden = false;
-  const { data } = await sb.from("ig_accounts").select("id,handle,label,token_secret,api_host,ig_user_id,active,last_error,default_location_id,default_trial,best_hours,data_access_expires").order("label");
+  const { data } = await sb.from("ig_accounts").select("id,handle,label,platform,token_secret,api_host,ig_user_id,active,last_error,default_location_id,default_trial,best_hours,data_access_expires").order("label");
   accounts = data ?? [];
   if (filt && !accounts.some((a) => a.id === filt)) filt = "";
   const f = $("#acctf"); f.hidden = accounts.length < 2;
-  f.innerHTML = `<option value="">All accounts</option>` + accounts.map((a) => `<option value="${a.id}" ${a.id === filt ? "selected" : ""}>@${esc(a.handle)}</option>`).join("");
+  f.innerHTML = `<option value="">All accounts</option>` + accounts.map((a) => `<option value="${a.id}" ${a.id === filt ? "selected" : ""}>@${esc(a.handle)}${a.platform === "bluesky" ? " · Bluesky" : ""}</option>`).join("");
   f.onchange = () => { filt = f.value; try { localStorage.setItem("acctf", filt); } catch {} render(); };
   locations = (await sb.from("locations").select("id,name,city,state,country").order("name")).data ?? [];
   banner();
@@ -308,6 +314,7 @@ async function boot() {
 function banner() {
   const msgs = [];
   for (const a of accounts) {
+    if (a.platform === "bluesky") { if (a.last_error) msgs.push(`@${a.handle} on Bluesky: ${a.last_error.slice(0, 120)}. Posting there is paused: make a new app password and use Accounts → Connect Bluesky.`); continue; }
     if (a.last_error && /session|expired|access token|OAuth/i.test(a.last_error)) msgs.push(`@${a.handle}: the Instagram token isn't working (${a.last_error.slice(0, 90)}…). Posting is paused: open Accounts → Reconnect Instagram.`);
     if (a.data_access_expires) { const d = (new Date(a.data_access_expires) - new Date()) / 864e5; if (d < 21) msgs.push(`@${a.handle}: Meta needs you to re-approve the app by ${a.data_access_expires} (${Math.max(0, Math.round(d))} days). Use Accounts → Reconnect Instagram.`); }
   }
@@ -356,9 +363,9 @@ function miniPost(p) {
   const img = thumbOf(p);
   const when = p.status === "approved" && p.scheduled_for ? shortTime(p.scheduled_for) : `Added ${shortTime(p.created_at)}`;
   return `<button class="mini" id="m-${p.id}" aria-label="${esc(p.title ?? "Post")}">
-    <div class="thumb">${img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
+    <div class="thumb${p.kind === "text" ? " textpost" : ""}">${p.kind === "text" ? `<p>${esc(p.caption)}</p>` : img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
       <div class="top"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span>${p.variant ? `<span class="chip dark">A/B · ${esc(p.variant)}</span>` : ""}</div>
-      <div class="over">${p.kind === "carousel" ? `<span class="chip">Carousel · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>
+      <div class="over">${p.kind === "text" ? `<span class="chip">${esc(netName(acct(p.account_id)))} post</span>` : p.kind === "carousel" ? `<span class="chip">Carousel · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>
     <div class="body"><div class="t">${esc(p.title ?? "Untitled")}</div><div class="m">@${esc(acct(p.account_id).handle ?? "")} · ${when}</div>${p.error ? `<div class="m err">Needs attention</div>` : ""}</div></button>`;
 }
 function postCard(p) {
@@ -366,23 +373,24 @@ function postCard(p) {
   const when = p.scheduled_for ? new Date(p.scheduled_for) : defaultSlot();
   const editable = p.status === "pending" || p.status === "failed";
   return `<div class="post" id="p-${p.id}">
-    ${p.kind === "carousel" ? `<div class="strip">${(p.media ?? []).map((m) => `<img src="${PUBLIC}${esc(m)}" loading="lazy">`).join("")}</div>` : `<video src="${PUBLIC}${esc(p.video_path)}" ${p.cover_path ? `poster="${PUBLIC}${esc(p.cover_path)}"` : ""} controls playsinline preload="metadata"></video>`}
+    ${p.kind === "text" ? "" : p.kind === "carousel" ? `<div class="strip">${(p.media ?? []).map((m) => `<img src="${PUBLIC}${esc(m)}" loading="lazy">`).join("")}</div>` : `<video src="${PUBLIC}${esc(p.video_path)}" ${p.cover_path ? `poster="${PUBLIC}${esc(p.cover_path)}"` : ""} controls playsinline preload="metadata"></video>`}
     <div>
-      <div class="row" style="margin-top:0"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span><span class="muted">→ @${esc(a.handle)}</span></div>
+      <div class="row" style="margin-top:0"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span><span class="muted">→ @${esc(a.handle)}${a.platform === "bluesky" ? " on Bluesky" : ""}</span></div>
       <h2 style="font-size:20px;margin:8px 0 2px">${esc(p.title ?? "Untitled reel")}</h2>
       <p class="mono muted">${esc(p.source ?? "")} · added ${fmt(p.created_at)}</p>
       <div class="row" style="margin-top:0">${p.kind === "carousel" ? '<span class="tagx">carousel</span>' : ""}${p.format ? `<span class="tagx">${esc(p.format)}</span>` : ""}${p.variant ? `<span class="tagx">A/B test · variant ${esc(p.variant)}</span>` : ""}</div>
       <textarea data-f="caption" ${editable ? "" : "disabled"}>${esc(p.caption)}</textarea>
-      <div class="muted"><span data-count>${p.caption.length}</span>/2200 characters · ${(p.caption.match(/#\w+/g) ?? []).length}/30 hashtags</div>
+      ${p.kind === "text" ? `<div class="muted"><span data-count>${graphemes(p.caption)}</span>/300 characters · links and #hashtags become clickable, and the first link gets a preview card</div>`
+        : `<div class="muted"><span data-count>${p.caption.length}</span>/2200 characters · ${(p.caption.match(/#\w+/g) ?? []).length}/30 hashtags</div>`}
       ${p.error ? `<p class="err">${esc(p.error)}</p>` : ""}
-      <div class="row">
+      ${p.kind === "text" ? "" : `<div class="row">
         <label class="muted" style="white-space:nowrap">Location</label>
         <select data-f="loc" style="max-width:280px" ${p.status === "publishing" ? "disabled" : ""}><option value="">No location</option>${locations.map((l) => `<option value="${l.id}" ${l.id === p.location_id ? "selected" : ""}>${esc(l.name)}${l.city ? ` · ${esc(l.city)}` : ""}</option>`).join("")}</select>
       </div>
       <div class="row">
         <label class="muted" style="white-space:nowrap">Audience</label>
         <select data-f="trial" style="max-width:420px" ${p.status === "publishing" ? "disabled" : ""}>${Object.entries(TRIAL).map(([v, t]) => `<option value="${v}" ${(p.trial ?? "") === v ? "selected" : ""}>${t}</option>`).join("")}</select>
-      </div>
+      </div>`}
       <div class="row">
         <label class="muted" style="white-space:nowrap">Post at</label>
         <input type="datetime-local" data-f="when" value="${localInput(when)}" style="max-width:230px" ${p.status === "publishing" ? "disabled" : ""}>
@@ -390,7 +398,7 @@ function postCard(p) {
       <div class="row actions">
         ${p.status === "pending" ? `<button data-a="approve">Approve & schedule</button><button class="ghost" data-a="now">Approve, post now</button><button class="ghost" data-a="save">Save caption</button><button class="ghost" data-a="reject">Reject</button>` : ""}
         ${p.status === "approved" ? `<span class="muted">Scheduled for ${fmt(p.scheduled_for)}${p.trial && p.kind !== "carousel" ? " · trial reel" : ""}</span><button class="ghost" data-a="reschedule">Save changes</button><button class="ghost" data-a="unapprove">Unschedule</button>` : ""}
-        ${p.status === "publishing" ? `<span class="muted">Instagram is processing the video…${p.trial ? " (trial reel)" : ""}</span>` : ""}
+        ${p.status === "publishing" ? `<span class="muted">${p.kind === "text" ? "Posting…" : `Instagram is processing the video…${p.trial ? " (trial reel)" : ""}`}</span>` : ""}
         ${p.status === "failed" ? `<button data-a="retry">Retry</button><button class="ghost" data-a="save">Save caption</button><button class="ghost" data-a="reject">Reject</button>` : ""}
       </div>
     </div></div>`;
@@ -399,13 +407,19 @@ function wirePost(p) {
   const root = $(`#p-${p.id}`); if (!root) return;
   const cap = root.querySelector('[data-f="caption"]'), when = root.querySelector('[data-f="when"]');
   const loc = root.querySelector('[data-f="loc"]'), trial = root.querySelector('[data-f="trial"]');
-  const extra = () => ({ location_id: loc.value || null, trial: trial.value || null });
-  cap.oninput = () => root.querySelector("[data-count]").textContent = cap.value.length;
+  const text = p.kind === "text";
+  const extra = () => (text ? {} : { location_id: loc.value || null, trial: trial.value || null });
+  cap.oninput = () => root.querySelector("[data-count]").textContent = text ? graphemes(cap.value) : cap.value.length;
   const upd = async (patch, msg) => {
     const { error } = await sb.from("posts").update(patch).eq("id", p.id);
     if (error) toast(error.message); else { toast(msg); closeSheet(); renderQueue(); }
   };
   const check = () => {
+    if (text) {
+      if (!cap.value.trim()) { toast("The post is empty"); return false; }
+      if (graphemes(cap.value) > 300) { toast(`Bluesky posts are 300 characters at most (this is ${graphemes(cap.value)})`); return false; }
+      return true;
+    }
     if (cap.value.length > 2200) { toast("Caption is over Instagram's 2,200 characters"); return false; }
     if ((cap.value.match(/#\w+/g) ?? []).length > 30) { toast("Instagram allows 30 hashtags at most"); return false; }
     return true;
@@ -417,13 +431,13 @@ function wirePost(p) {
       if (!(t > new Date())) { toast("Pick a time in the future, or use 'post now'"); return; }
       upd({ caption: cap.value, ...extra(), status: "approved", scheduled_for: t.toISOString(), approved_at: new Date().toISOString(), error: null }, `Scheduled for ${fmt(t)}`);
     }
-    if (a === "now" && check() && confirm(`Post this ${p.kind === "carousel" ? "carousel" : "reel"} to @${acct(p.account_id).handle} now?`)) {
+    if (a === "now" && check() && confirm(`Post this ${p.kind === "text" ? "" : p.kind === "carousel" ? "carousel " : "reel "}to @${acct(p.account_id).handle}${isBsky(p) ? " on Bluesky" : ""} now?`)) {
       await sb.from("posts").update({ caption: cap.value, ...extra(), status: "approved", scheduled_for: new Date().toISOString(), approved_at: new Date().toISOString(), error: null }).eq("id", p.id);
       try { const r = await callFn("publisher"); toast(r.log.join(" · ") || "Sent"); } catch (e) { toast(e.message); }
       closeSheet(); renderQueue();
     }
     if (a === "save" && check()) upd({ caption: cap.value, ...extra() }, "Saved");
-    if (a === "reject" && confirm("Reject this reel? It won't post.")) upd({ status: "rejected" }, "Rejected");
+    if (a === "reject" && confirm("Reject this post? It won't go out.")) upd({ status: "rejected" }, "Rejected");
     if (a === "unapprove") upd({ status: "pending", scheduled_for: null, approved_at: null }, "Back in the queue, not scheduled");
     if (a === "reschedule") { const t = new Date(when.value); if (t > new Date()) upd({ scheduled_for: t.toISOString(), ...extra() }, `Moved to ${fmt(t)}`); else toast("Pick a time in the future"); }
     if (a === "retry" && check()) upd({ caption: cap.value, ...extra(), status: "approved", scheduled_for: new Date().toISOString(), attempts: 0, error: null }, "Will retry at the next check");
@@ -462,7 +476,7 @@ async function renderHistory() {
       ${p.hook ? `<div class="muted">Hook: ${esc(p.hook)}</div>` : ""}
       <div class="kv">${[["Views", p.views], ["Reach", p.reach], ["Likes", p.likes], ["Comments", p.comments], ["Saves", p.saves], ["Shares", p.shares]].map(([k, v]) => `<div><b>${nfmt(v)}</b><span>${k}</span></div>`).join("")}</div>
       <p class="muted">${p.captured_at ? `Updated ${fmt(p.captured_at)}. ` : ""}Refreshed daily for 30 days after posting.</p>
-      ${p.permalink ? `<div class="row"><a href="${esc(p.permalink)}" target="_blank" rel="noopener"><button>Open on Instagram</button></a></div>` : ""}`);
+      ${p.permalink ? `<div class="row"><a href="${esc(p.permalink)}" target="_blank" rel="noopener"><button>Open on ${p.permalink.includes("bsky.app") ? "Bluesky" : "Instagram"}</button></a></div>` : ""}`);
 }
 
 // ---------- comments ----------
@@ -661,18 +675,25 @@ async function renderInspo() {
 async function renderAccounts() {
   const el = $("#accounts");
   const locOpts = (sel) => `<option value="">No location</option>${locations.map((l) => `<option value="${l.id}" ${l.id === sel ? "selected" : ""}>${esc(l.name)}${l.city ? ` · ${esc(l.city)}` : ""}</option>`).join("")}`;
-  el.innerHTML = `<div class="card"><h2 style="margin-top:0">Reconnect Instagram</h2>
+  const ig = accounts.filter((a) => a.platform !== "bluesky"), bs = accounts.filter((a) => a.platform === "bluesky");
+  el.innerHTML = `<div class="card"><h2 style="margin-top:0">Connect Bluesky</h2>
+      <p class="muted">In Bluesky, go to <b>Settings → Privacy and security → App passwords</b>, add one (name it "Growthway Poster"), and paste it here with your handle. Use an app password, never your main password. You can revoke it in Bluesky any time.</p>
+      <div class="row"><input id="bsh" placeholder="Handle, e.g. mattparreira.bsky.social" autocomplete="off" style="max-width:300px"><input id="bsl" placeholder="Label (optional), e.g. Matt" style="max-width:200px"></div>
+      <div class="row"><input id="bsp" type="password" placeholder="App password (xxxx-xxxx-xxxx-xxxx)" autocomplete="off" style="max-width:300px"><button id="bsgo">Connect</button></div>
+      <div id="bsout" class="muted" style="margin-top:8px"></div>
+      ${bs.length ? `<table style="margin-top:10px"><tr><th>Bluesky account</th><th>Status</th></tr>${bs.map((a) => `<tr><td>@${esc(a.handle)}${a.label && a.label !== a.handle ? ` <span class="muted">(${esc(a.label)})</span>` : ""}</td><td>${a.last_error ? `<span class="err">${esc(a.last_error)}</span>` : "Connected"}</td></tr>`).join("")}</table>` : ""}</div>
+    <div class="card"><h2 style="margin-top:0">Reconnect Instagram</h2>
       <p class="muted">In Meta's <a href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener">Graph API Explorer</a>, pick your app, press <b>Generate Access Token</b>, tap the copy icon, and paste it here. Any token works: this turns it into one that never expires, checks it, and connects every account whose Facebook Page it can see.</p>
       <div class="row"><input id="tok" type="password" placeholder="Paste the token" autocomplete="off" style="max-width:420px"><button id="tokgo">Connect</button></div>
       <div id="tokout" class="muted" style="margin-top:8px"></div></div>
     <div class="card scroll"><h2 style="margin-top:0">Instagram accounts</h2>
     <table><tr><th>Account</th><th>Connected</th><th>Default location</th><th>Default audience</th><th>Status</th></tr>
-    ${accounts.map((a) => `<tr><td>@${esc(a.handle)}<div class="mono muted">${esc(a.token_secret)}</div></td><td>${a.ig_user_id ? `<span class="pill published">yes</span>` : `<span class="pill pending">not yet</span>`}</td>
+    ${ig.map((a) => `<tr><td>@${esc(a.handle)}<div class="mono muted">${esc(a.token_secret)}</div></td><td>${a.ig_user_id ? `<span class="pill published">yes</span>` : `<span class="pill pending">not yet</span>`}</td>
       <td><select data-acc-loc="${a.id}">${locOpts(a.default_location_id)}</select></td>
       <td><select data-acc-trial="${a.id}">${Object.entries(TRIAL).map(([v, t]) => `<option value="${v}" ${(a.default_trial ?? "") === v ? "selected" : ""}>${t}</option>`).join("")}</select></td>
       <td>${a.last_error ? `<span class="err">${esc(a.last_error)}</span>` : (a.ig_user_id ? "OK" : "Waiting for the token")}</td></tr>`).join("")}
     </table>
-    ${accounts.filter((a) => a.best_hours).map((a) => { const h = a.best_hours; const max = Math.max(...Object.values(h)); const top = Object.entries(h).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k]) => +k);
+    ${ig.filter((a) => a.best_hours).map((a) => { const h = a.best_hours; const max = Math.max(...Object.values(h)); const top = Object.entries(h).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([k]) => +k);
       return `<h2>When @${esc(a.handle)}'s followers are online</h2><div class="bars">${Array.from({ length: 24 }, (_, k) => `<i class="${top.includes(k) ? "top" : ""}" title="${k}:00" style="height:${Math.max(4, ((h[k] ?? 0) / max) * 100)}%"></i>`).join("")}</div><p class="muted">Hours 0–23 as Instagram reports them (Instagram's own time zone, not necessarily Toronto). Busiest: ${top.map((k) => k + ":00").join(", ")}.</p>`; }).join("")}
     <p class="muted">Defaults apply to new reels as they arrive in the queue; you can still change them per reel. Tokens are stored encrypted in Supabase Vault; this page never shows them.</p></div>
     <div class="card"><h2 style="margin-top:0">Locations</h2>
@@ -681,6 +702,14 @@ async function renderAccounts() {
       <table style="margin-top:10px"><tr><th>Name</th><th>Place</th><th>Page ID</th><th></th></tr>
       ${locations.map((l) => `<tr><td>${esc(l.name)}</td><td>${esc([l.city, l.state, l.country].filter(Boolean).join(", "))}</td><td class="mono">${esc(l.id)}</td><td><button class="ghost" data-locdel="${l.id}">Remove</button></td></tr>`).join("") || `<tr><td colspan="4" class="muted">No locations yet.</td></tr>`}
       </table></div>`;
+  $("#bsgo").onclick = async () => {
+    const handle = $("#bsh").value.trim(), password = $("#bsp").value.trim(), label = $("#bsl").value.trim();
+    if (!handle || !password) { toast("Add your handle and an app password"); return; }
+    const out = $("#bsout"); out.textContent = "Checking with Bluesky…"; $("#bsgo").disabled = true;
+    try { const r = await callFn("bluesky", { connect: { handle, password, label } }); $("#bsp").value = ""; toast(r.message); await boot(); }
+    catch (e) { out.innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+    finally { const b = $("#bsgo"); if (b) b.disabled = false; }
+  };
   $("#tokgo").onclick = async () => {
     const v = $("#tok").value.trim(); if (!v) return;
     const out = $("#tokout"); out.textContent = "Checking with Meta…"; $("#tokgo").disabled = true;
