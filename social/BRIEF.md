@@ -221,8 +221,8 @@ Same sourcing rules. Carousels are never trial posts.
   we can't keep, nothing political) and save it: `update comments set draft = $d$...$d$ where id = '<id>'`. Skip spam
   and anything abusive (`update comments set status = 'ignored' ...`). Never send replies: Matt does, in the dashboard.
 - **Borrow from the research:** run
-  `select c.username, m.outlier, m.view_count, m.permalink, left(m.caption, 160) from comp_media m join comp_accounts c on c.id = m.comp_id where m.posted_at > now() - interval '14 days' and m.outlier >= 3 order by m.outlier desc limit 5`
-  and add a short **"Hooks and formats to borrow"** section to the brief: what each outlier did (hook pattern, format,
+  `select c.username, m.outlier, m.view_count, m.permalink, left(m.caption, 160) from comp_media m join comp_accounts c on c.id = m.comp_id where m.posted_at > now() - interval '7 days' and m.outlier >= 2 order by m.outlier desc limit 5`
+  (the past week only, so the ideas are current) and add a short **"Hooks and formats to borrow"** section to the brief: what each outlier did (hook pattern, format,
   length) and how a Growthway reel could use the idea. Borrow structure, never content or wording.
 - **Matt's saved inspiration** (the dashboard's Inspiration tab): run
   `select i.id, i.author, i.category, i.notes, left(i.caption, 160), i.view_count, i.author_followers, i.url from inspirations i left join ig_accounts a on a.id = i.account_id where (a.handle = 'growthway.ca' or i.account_id is null) and i.status = 'new' order by i.created_at desc limit 10`.
