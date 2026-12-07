@@ -1,0 +1,13 @@
+Free lesson: Debug the Robot Teacher (Grade 4 Math, Algebra and Coding). 🤖
+
+The teacher becomes a robot that does exactly what the code says. Students write code on cards to steer it across a floor grid to its charger, add repeats and nested repeats, then hunt down the bug when one card gets swapped. No screens.
+
+Why it works for AI literacy: the robot never decides anything on its own. Every move is a human choice, and that's the first step to understanding that AI is made by people too.
+
+Ontario Grade 4 Math C3.1 and C3.2 (writing, reading and altering code). Teaching elsewhere? Use it wherever students first write step-by-step instructions.
+
+Full lesson, steps and materials, free: growthway.ca/projects (link in bio).
+
+👇 Would your class rather write the code or play the robot?
+
+#HourOfAI #AIliteracy #UnpluggedCoding #Grade4 #OntarioMath #Teachers #Growthway
