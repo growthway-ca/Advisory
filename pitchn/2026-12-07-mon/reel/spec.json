@@ -1,0 +1,24 @@
+{
+  "slug": "2026-12-07-feed-ontario-2026",
+  "scenes": [
+    { "type": "title", "kicker": "Running a food bank?", "text": "19% of Ontario food banks [[had to cut back]]", "sub": "Feed Ontario's Hunger Report, out Nov. 30.", "seconds": 4.5 },
+    { "type": "scorecard", "title": "What Ontario food banks told Feed Ontario", "seconds": 14, "rows": [
+      { "label": "Enough food for six months?", "status": "part", "note": "35% are worried" },
+      { "label": "Enough funding?", "status": "part", "note": "26% are worried" },
+      { "label": "Enough volunteers?", "status": "part", "note": "21% are worried" },
+      { "label": "Serving everyone who comes?", "status": "part", "note": "19% cut food, visits or turned people away" }
+    ], "source": "Feed Ontario, Hunger Report 2026 (survey of its network)" },
+    { "type": "stat", "kicker": "Why it matters", "value": 9, "suffix": "M", "label": "food bank visits in Ontario in a year (9,038,091), up 3%", "source": "Feed Ontario, Hunger Report 2026", "seconds": 6 },
+    { "type": "stat", "kicker": "Why it matters", "value": 129, "suffix": "%", "label": "more households with job income using food banks since 2022", "source": "Feed Ontario, Hunger Report 2026", "seconds": 6 },
+    { "type": "quote", "text": "A job should be a pathway out of poverty, but for 1 in 4 food bank visitors, being employed is no longer enough.", "name": "Carolyn Stewart", "role": "CEO, Feed Ontario", "seconds": 7.5 },
+    { "type": "point", "lead": "Our take:", "text": "When shelves run short, ask for the one item you need, [[by name and amount]]", "seconds": 6 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before the holiday rush", "seconds": 10.5, "notes": [
+      "Post your top three needs, item by item",
+      { "text": "Ask one local business to cover one item", "hot": true },
+      "List open volunteer shifts by day and time"
+    ] },
+    { "type": "outro" }
+  ],
+  "caption": "19% of Ontario food banks had to cut back.\n\nFeed Ontario's Hunger Report 2026 (Nov. 30) says Ontario food banks had 9,038,091 visits from April 2025 to March 2026, up 3%, from 969,639 people. In a survey of its network, 35% of food banks said they're worried about having enough food to meet demand in the next six months, 26% about funding, 21% about volunteers and 18% about staffing. 19% said they've had to reduce the food they provide, reduce how often a household can visit, or turn people away. Households with employment income using food banks are up 129% since 2022, and 23% of visitors now cite a job as their main income (national average: 18%).\n\nWhy it matters: \"A job should be a pathway out of poverty, but for 1 in 4 food bank visitors, being employed is no longer enough.\" (Carolyn Stewart, CEO, Feed Ontario). Our take: when shelves run short, ask for the one item you need, by name and amount.\n\nThis week: post your top three needs item by item, ask one local business to cover one item, and list open volunteer shifts by day and time.\n\nSources: Feed Ontario, Hunger Report 2026: Help Needed (Nov. 30, 2026), feedontario.ca.",
+  "hashtags": ["#SimcoeCounty", "#Barrie", "#Orillia", "#Nonprofit", "#GiveLocal"]
+}

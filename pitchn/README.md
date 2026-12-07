@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Mon, Dec 7
+
+🎬 [reel.mp4](2026-12-07-mon/reel/reel.mp4) · [folder](2026-12-07-mon/reel)
+
+<img src="2026-12-07-mon/reel/cover.png" width="200">
+
+**Feed Ontario Hunger Report 2026: 19% of food banks had to cut back.** Kind: news (report out Nov. 30). Format: `scorecard`. Regular reel (one video, no A/B, per Matt). Hook: "19% of Ontario food banks had to cut back". Score 8.5/10: useful 2, local 1.5 (Ontario), fresh 1.5 (a week old), sourced numbers 2, tension 1.5. Source: [Feed Ontario, Hunger Report 2026: Help Needed (PDF)](https://feedontario.ca/wp-content/uploads/2026/11/FEED_Ontario_HungerReport26_Digital.pdf), read in full, for 9,038,091 visits (+3%), 969,639 people (-4%), the network survey (35% food, 26% funding, 21% volunteers, 18% staffing, 19% cut back or turned people away), households with employment income up 129% since 2022, 23% employed vs 18% nationally, and Carolyn Stewart's quote (from her op-ed in the report). Also [Feed Ontario news story (Nov. 30)](https://feedontario.ca/news/employed-households-relying-on-food-banks/). No Simcoe-specific figures in the report. CanadaHelps' year-end data was the other option, but its site blocks automated reading, so it wasn't used.
+
+---
+
 ## Sun, Dec 6
 
 🎬 [reel.mp4](2026-12-06-sun/reel/reel.mp4) · [folder](2026-12-06-sun/reel)
