@@ -235,6 +235,13 @@ never push to the code branch. Delete the spec from `reels/growthway/specs/` aft
 
 Never set a post's status to `approved` or call the publisher: approval is Matt's.
 
+## Weekly projects (Mondays and Wednesdays)
+
+Build the next free classroom project by following `social/PROJECTS.md`: Monday builds Tuesday's, Wednesday builds
+Thursday's. It needs the `growthway-ca/growthway-platform` repo; if it isn't in the session, attach it (add_repo,
+push access) and clone it to /home/user/growthway-platform. This is separate from the news carousel below. Skip a day
+if both of this week's projects are already in `weekly.js`.
+
 ## Carousels (Mondays and Wednesdays)
 
 When the top story has an Instagram carousel outline, also build it: write `reels/growthway/specs/<date>-<slug>-carousel.json`
