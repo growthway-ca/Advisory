@@ -30,7 +30,11 @@ Deno.serve(async (req) => {
   if (action === "done") {
     const { data: list } = await db.storage.from("reels").list(post_id);
     const names = (list ?? []).map((f) => f.name).sort();
-    if (post.kind === "carousel") {
+    if (post.kind === "text") {
+      // A Bluesky post with up to 4 images (01.jpg, 02.jpg, ...); alt text can be set with the row beforehand.
+      const imgs = names.filter((n) => /^\d{2}\.(jpg|png)$/.test(n)).slice(0, 4);
+      await db.from("posts").update({ media: imgs.length ? imgs.map((n) => `${post_id}/${n}`) : null, status: "pending", upload_token: null }).eq("id", post_id);
+    } else if (post.kind === "carousel") {
       const imgs = names.filter((n) => n.endsWith(".jpg"));
       if (imgs.length < 2) return json({ error: "a carousel needs at least 2 .jpg slides" }, 400);
       await db.from("posts").update({ media: imgs.map((n) => `${post_id}/${n}`), status: "pending", upload_token: null }).eq("id", post_id);

@@ -101,12 +101,46 @@ async function replyRefs(parentUri: string) {
   return { root: p.record?.reply?.root ?? parent, parent };
 }
 
-export async function postText(s: Session, text: string, replyTo?: string | null): Promise<{ uri: string; cid: string; url: string }> {
+// Width and height from a JPEG or PNG header, for Bluesky's aspectRatio (so the image isn't cropped oddly).
+function imageSize(b: Uint8Array): { width: number; height: number } | undefined {
+  if (b[0] === 0x89 && b[1] === 0x50) return { width: (b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19], height: (b[20] << 24) | (b[21] << 16) | (b[22] << 8) | b[23] };
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i < b.length - 9) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1], len = (b[i + 2] << 8) | b[i + 3];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { height: (b[i + 5] << 8) | b[i + 6], width: (b[i + 7] << 8) | b[i + 8] };
+      i += 2 + len;
+    }
+  }
+  return undefined;
+}
+
+export type Img = { url: string; alt?: string };
+
+// Up to 4 images (each under Bluesky's ~1 MB limit) as an images embed.
+async function imagesEmbed(s: Session, imgs: Img[]) {
+  const images = [];
+  for (const im of imgs.slice(0, 4)) {
+    const r = await fetch(im.url, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`Couldn't load an image for the post (${r.status})`);
+    const bytes = new Uint8Array(await r.arrayBuffer());
+    if (bytes.length > 976_000) throw new Error("An image is over Bluesky's 1 MB limit; re-add it in the app and it will be shrunk");
+    const type = r.headers.get("content-type")?.startsWith("image/") ? r.headers.get("content-type")! : "image/jpeg";
+    const up = await xrpc(s.pds, "com.atproto.repo.uploadBlob", { jwt: s.jwt, raw: bytes, type });
+    const size = imageSize(bytes);
+    images.push({ image: up.blob, alt: (im.alt ?? "").slice(0, 2000), ...(size ? { aspectRatio: size } : {}) });
+  }
+  return { $type: "app.bsky.embed.images", images };
+}
+
+export async function postText(s: Session, text: string, replyTo?: string | null, imgs: Img[] = []): Promise<{ uri: string; cid: string; url: string }> {
   if (graphemes(text) > MAX_GRAPHEMES) throw new Error(`Bluesky posts are ${MAX_GRAPHEMES} characters at most (this is ${graphemes(text)})`);
   const record: Record<string, unknown> = { $type: "app.bsky.feed.post", text, createdAt: new Date().toISOString(), langs: ["en"] };
   if (replyTo) record.reply = await replyRefs(replyTo);
   const f = facets(text); if (f.length) record.facets = f;
-  const embed = await linkCard(s, text); if (embed) record.embed = embed;
+  // Images win over a link card (a post can show one or the other); the link stays clickable in the text.
+  const embed = imgs.length ? await imagesEmbed(s, imgs) : await linkCard(s, text); if (embed) record.embed = embed;
   const r = await xrpc(s.pds, "com.atproto.repo.createRecord", { jwt: s.jwt, body: { repo: s.did, collection: "app.bsky.feed.post", record } });
   return { uri: r.uri, cid: r.cid, url: `https://bsky.app/profile/${s.handle}/post/${String(r.uri).split("/").pop()}` };
 }

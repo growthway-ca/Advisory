@@ -142,6 +142,19 @@
   .bsk .tx { white-space:pre-wrap; word-break:break-word; margin-top:3px; }
   .bsk .tx .l { color:#208bfe; }
   .bsk .lcard { border:1px solid #2e3c4e; background:transparent; box-shadow:none; border-radius:12px; padding:9px 11px; margin-top:9px; color:#8b98a5; font-size:13px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .bsk .imgs { display:grid; gap:4px; margin-top:9px; border-radius:12px; overflow:hidden; }
+  .bsk .imgs.n2, .bsk .imgs.n3, .bsk .imgs.n4 { grid-template-columns:1fr 1fr; }
+  .bsk .imgs img { width:100%; height:100%; object-fit:cover; display:block; background:#2e3c4e; }
+  .bsk .imgs.n1 img { height:auto; max-height:420px; }
+  .bsk .imgs.n2 img, .bsk .imgs.n3 img, .bsk .imgs.n4 img { aspect-ratio:1/1; }
+  .bsk .imgs.n3 img:first-child { grid-row:span 2; aspect-ratio:auto; }
+  .mini .bskmini .bsk .imgs.n1 img { max-height:160px; }
+  .imged { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; }
+  .imged .it { width:132px; }
+  .imged .it img { width:132px; height:96px; object-fit:cover; border-radius:10px; display:block; }
+  .imged .it input { width:100%; margin-top:4px; font-size:12px; padding:6px 8px; }
+  .imged .it button { margin-top:4px; padding:4px 10px; font-size:12px; }
+  .imged label.add { width:132px; height:96px; border:2px dashed var(--line, #c9cfc8); border-radius:10px; display:grid; place-items:center; color:var(--muted); font-weight:600; cursor:pointer; text-align:center; font-size:13px; }
   .bsk .acts { display:flex; justify-content:space-between; color:#8b98a5; margin-top:10px; max-width:300px; }
   .bsk .acts svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .mini .bskmini { position:relative; background:#161e27; padding-top:40px; }
@@ -283,7 +296,7 @@ const PUBLIC = `${URL_}/storage/v1/object/public/reels/`;
 const sb = createClient(URL_, KEY);
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const POST_COLS = "id,account_id,title,caption,video_path,cover_path,source,status,scheduled_for,approved_at,ig_media_id,permalink,published_at,error,attempts,created_at,location_id,trial,kind,media,format,hook,variant_group,variant,reply_to,reply_context,category";
+const POST_COLS = "id,account_id,title,caption,video_path,cover_path,source,status,scheduled_for,approved_at,ig_media_id,permalink,published_at,error,attempts,created_at,location_id,trial,kind,media,format,hook,variant_group,variant,reply_to,reply_context,category,media_alt";
 let locations = [];
 const TRIAL = { "": "Regular reel (followers + non-followers)", MANUAL: "Trial reel: non-followers first, I graduate it in the app", SS_PERFORMANCE: "Trial reel: non-followers first, auto-graduate if it performs" };
 let accounts = [];
@@ -388,7 +401,7 @@ function bskText(t) {
   return esc(t).replace(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/g, (u) => `<span class="l">${esc(shortLink(u.replace(/&amp;/g, "&")))}</span>`)
     .replace(/(^|\s)(#[\p{L}\p{N}_]*\p{L}[\p{L}\p{N}_]*)/gu, '$1<span class="l">$2</span>');
 }
-function bskPreview(p, text = p.caption ?? "") {
+function bskPreview(p, text = p.caption ?? "", media = p.media) {
   const a = acct(p.account_id);
   const link = (text.match(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/) ?? [])[0];
   const when = p.status === "approved" && p.scheduled_for ? shortTime(p.scheduled_for) : "now";
@@ -396,7 +409,8 @@ function bskPreview(p, text = p.caption ?? "") {
     <div class="main"><div class="nm"><b>${esc(a.display_name ?? a.label ?? a.handle)}</b> <span>@${esc(a.handle)} · ${esc(when)}</span></div>
     ${p.reply_to ? `<div class="rp">↳ Reply to @${esc(p.reply_context?.author ?? "")}</div>` : ""}
     <div class="tx">${bskText(text)}</div>
-    ${link ? `<div class="lcard">🔗 ${esc(new URL(link).host.replace(/^www\./, ""))}</div>` : ""}
+    ${media?.length ? `<div class="imgs n${Math.min(media.length, 4)}">${media.slice(0, 4).map((m) => `<img src="${PUBLIC}${esc(m)}" alt="" loading="lazy">`).join("")}</div>`
+      : link ? `<div class="lcard">🔗 ${esc(new URL(link).host.replace(/^www\./, ""))}</div>` : ""}
     <div class="acts">${bskIcons.map((d) => `<svg viewBox="0 0 24 24">${d}</svg>`).join("")}</div></div></div></div>`;
 }
 const platOf = (p) => acct(p.account_id).platform === "bluesky" ? "bluesky" : "instagram";
@@ -440,6 +454,7 @@ function postCard(p) {
       <p class="mono muted">${esc(p.source ?? "")} · added ${fmt(p.created_at)}</p>
       <div class="row" style="margin-top:0">${p.kind === "carousel" ? '<span class="tagx">carousel</span>' : ""}${p.format ? `<span class="tagx">${esc(p.format)}</span>` : ""}${p.variant ? `<span class="tagx">A/B test · variant ${esc(p.variant)}</span>` : ""}</div>
       ${p.kind === "text" ? `<div data-bsprev style="margin:10px 0">${bskPreview(p)}</div>` : ""}
+      ${p.kind === "text" && (p.status === "pending" || p.status === "failed") ? `<div class="muted" style="margin-top:6px">Images (up to 4). Posts with images get far more likes. Add a short description of each for people using screen readers.</div><div class="imged" data-imged></div>` : ""}
       ${p.reply_to ? `<div class="replyctx">Replying to <b>@${esc(p.reply_context?.author ?? "")}</b>${p.reply_context?.likes != null ? ` · ♥ ${nfmt(p.reply_context.likes)}` : ""}<br>${esc((p.reply_context?.text ?? "").slice(0, 400))}${p.reply_context?.url ? `<br><a href="${esc(p.reply_context.url)}" target="_blank" rel="noopener">Open the post</a>` : ""}</div>` : ""}
       <textarea data-f="caption" ${editable ? "" : "disabled"}>${esc(p.caption)}</textarea>
       ${p.kind === "text" ? `<div class="muted"><span data-count>${graphemes(p.caption)}</span>/300 characters · links and #hashtags become clickable, and the first link gets a preview card</div>`
@@ -470,10 +485,51 @@ function wirePost(p) {
   const cap = root.querySelector('[data-f="caption"]'), when = root.querySelector('[data-f="when"]');
   const loc = root.querySelector('[data-f="loc"]'), trial = root.querySelector('[data-f="trial"]');
   const text = p.kind === "text";
+  // Bluesky images: shrink to under 1 MB, upload, save with alt text.
+  const imged = root.querySelector("[data-imged]");
+  const items = (p.media ?? []).map((path, i) => ({ path, alt: p.media_alt?.[i] ?? "" }));
+  const repaintPreview = () => { const pv = root.querySelector("[data-bsprev]"); if (pv) pv.innerHTML = bskPreview(p, cap.value, items.map((x) => x.path)); };
+  const saveItems = async () => { await callFn("bluesky", { media: { post_id: p.id, op: "set", items } }); p.media = items.length ? items.map((x) => x.path) : null; p.media_alt = items.map((x) => x.alt); };
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file);
+    let scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    for (let tries = 0; tries < 6; tries++) {
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      for (const q of [0.88, 0.8, 0.7, 0.6]) { const b = await new Promise((r) => c.toBlob(r, "image/jpeg", q)); if (b && b.size < 950000) return b; }
+      scale *= 0.75;
+    }
+    throw new Error("That image is too large to shrink under 1 MB");
+  }
+  function paintImages() {
+    if (!imged) return;
+    imged.innerHTML = items.map((x, i) => `<div class="it"><img src="${PUBLIC}${esc(x.path)}" alt=""><input data-alt="${i}" placeholder="Describe the image" value="${esc(x.alt)}"><button class="ghost" data-rm="${i}">Remove</button></div>`).join("")
+      + (items.length < 4 ? `<label class="add">+ Add image<input type="file" accept="image/*" multiple hidden data-addimg></label>` : "");
+    for (const b of imged.querySelectorAll("[data-rm]")) b.onclick = async () => { items.splice(+b.dataset.rm, 1); await saveItems(); paintImages(); repaintPreview(); };
+    for (const inp of imged.querySelectorAll("[data-alt]")) inp.onchange = async () => { items[+inp.dataset.alt].alt = inp.value.trim(); await saveItems(); toast("Description saved"); };
+    const add = imged.querySelector("[data-addimg]");
+    if (add) add.onchange = async () => {
+      const files = [...add.files].slice(0, 4 - items.length); if (!files.length) return;
+      toast("Uploading…");
+      try {
+        const names = files.map((_, i) => `img-${Date.now().toString(36)}${i}.jpg`);
+        const { urls } = await callFn("bluesky", { media: { post_id: p.id, op: "urls", files: names } });
+        for (const [i, f] of files.entries()) {
+          const blob = await shrink(f);
+          const u = urls[names[i]];
+          const r = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": "image/jpeg", "x-upsert": "true" }, body: blob });
+          if (!r.ok) throw new Error(`Upload failed (${r.status})`);
+          items.push({ path: u.path, alt: "" });
+        }
+        await saveItems(); paintImages(); repaintPreview(); toast(files.length > 1 ? "Images added" : "Image added");
+      } catch (e) { toast(e.message); }
+    };
+  }
+  paintImages();
   const extra = () => (text ? {} : { location_id: loc.value || null, trial: trial.value || null });
   cap.oninput = () => {
     root.querySelector("[data-count]").textContent = text ? graphemes(cap.value) : cap.value.length;
-    const pv = root.querySelector("[data-bsprev]"); if (pv) pv.innerHTML = bskPreview(p, cap.value);
+    if (text) repaintPreview();
   };
   const upd = async (patch, msg) => {
     const { error } = await sb.from("posts").update(patch).eq("id", p.id);

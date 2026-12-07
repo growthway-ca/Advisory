@@ -23,6 +23,32 @@ Deno.serve(async (req) => {
       return json({ ok: true, count: found.length, posts: found });
     } catch (e) { return json({ error: (e as Error).message }, 502); }
   }
+  // {media: {post_id, op: "urls", files: ["01.jpg", ...]}} -> signed upload URLs for a Bluesky post's images
+  // {media: {post_id, op: "set", items: [{path, alt}]}}      -> save which images (max 4) and their alt text
+  if (body.media) {
+    const m = body.media;
+    const { data: post } = await db.from("posts").select("id,kind,status").eq("id", String(m.post_id ?? "")).maybeSingle();
+    if (!post || post.kind !== "text") return json({ error: "post not found" }, 404);
+    if (!["pending", "failed", "approved"].includes(post.status)) return json({ error: "this post can't be changed now" }, 400);
+    if (m.op === "urls") {
+      const files: string[] = Array.isArray(m.files) ? m.files.map(String) : [];
+      if (!files.length || files.length > 4 || !files.every((n) => /^[a-z0-9-]{1,40}\.jpg$/.test(n))) return json({ error: "bad file names" }, 400);
+      const urls: Record<string, unknown> = {};
+      for (const n of files) {
+        const r = await db.storage.from("reels").createSignedUploadUrl(`${post.id}/${n}`, { upsert: true });
+        if (r.error) return json({ error: r.error.message }, 500);
+        urls[n] = { ...r.data, path: `${post.id}/${n}` };
+      }
+      return json({ urls });
+    }
+    if (m.op === "set") {
+      const items = (Array.isArray(m.items) ? m.items : []).slice(0, 4);
+      if (!items.every((x: { path?: string }) => typeof x.path === "string" && x.path.startsWith(`${post.id}/`))) return json({ error: "bad image path" }, 400);
+      const { error } = await db.from("posts").update({ media: items.length ? items.map((x: { path: string }) => x.path) : null, media_alt: items.length ? items.map((x: { alt?: string }) => String(x.alt ?? "").slice(0, 2000)) : null }).eq("id", post.id);
+      return error ? json({ error: error.message }, 500) : json({ ok: true });
+    }
+    return json({ error: "op must be urls or set" }, 400);
+  }
   const c = body.connect;
   if (!c?.handle || !c?.password) return json({ error: "handle and app password are required" }, 400);
   const handle = String(c.handle).trim().replace(/^@/, "").toLowerCase();
