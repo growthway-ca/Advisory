@@ -102,10 +102,18 @@
   .pagehead { display:flex; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
   .pagehead h1 { margin:0; font-size:28px; letter-spacing:-.02em; font-weight:800; }
   .pagehead .sp { flex:1; }
-  .stats { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-  .stat { padding:10px 14px; border-radius:var(--r-md); min-width:110px; }
-  .stat b { display:block; font-size:22px; letter-spacing:-.02em; }
+  .stats { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .stat { display:inline-flex; align-items:baseline; gap:6px; padding:6px 12px; border-radius:999px; min-width:0; }
+  .stat b { font-size:16px; letter-spacing:-.02em; }
   .stat span { font-size:12px; color:var(--muted); font-weight:600; }
+  .plat { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .plat button { display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border-radius:999px; background:var(--glass-strong); color:var(--ink); box-shadow:none; border:1.5px solid transparent; font-weight:700; }
+  .plat button svg { width:24px; height:24px; flex:none; }
+  .plat button em { font-style:normal; font-weight:600; color:var(--muted); font-size:12px; }
+  .plat button.on { border-color:var(--ink); background:#fff; }
+  .plat button.off { opacity:.45; }
+  .replyctx { border-left:3px solid #1185fe; padding:6px 10px; margin:8px 0; font-size:13px; color:var(--muted); background:rgba(17,133,254,.06); border-radius:0 10px 10px 0; }
+  .replyctx b { color:var(--ink); }
   .seg { display:inline-flex; gap:2px; padding:4px; border-radius:999px; margin-bottom:16px; max-width:100%; overflow-x:auto; scrollbar-width:none; }
   .seg::-webkit-scrollbar { display:none; }
   .seg button { white-space:nowrap; background:transparent; color:var(--muted); box-shadow:none; padding:7px 14px; }
@@ -142,8 +150,7 @@
     main { padding:16px 12px 40px; }
     .pagehead { flex-wrap:nowrap; align-items:center; } .pagehead > div:first-child { min-width:0; } .pagehead h1 { font-size:24px; }
     .pagehead > button { white-space:nowrap; padding:8px 12px; font-size:13px; flex:none; } .pagehead .sp { display:none; } .pagehead > div:first-child { flex:1; }
-    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-    .stat { min-width:0; padding:8px 10px; } .stat b { font-size:19px; } .stat span { font-size:11px; }
+    .stats { gap:6px; } .stat { padding:5px 10px; } .stat b { font-size:15px; } .stat span { font-size:11px; }
     .mini .body { padding:8px 10px 10px; } .mini .t { font-size:13px; }
   }
 
@@ -257,7 +264,7 @@ const PUBLIC = `${URL_}/storage/v1/object/public/reels/`;
 const sb = createClient(URL_, KEY);
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const POST_COLS = "id,account_id,title,caption,video_path,cover_path,source,status,scheduled_for,approved_at,ig_media_id,permalink,published_at,error,attempts,created_at,location_id,trial,kind,media,format,hook,variant_group,variant";
+const POST_COLS = "id,account_id,title,caption,video_path,cover_path,source,status,scheduled_for,approved_at,ig_media_id,permalink,published_at,error,attempts,created_at,location_id,trial,kind,media,format,hook,variant_group,variant,reply_to,reply_context,category";
 let locations = [];
 const TRIAL = { "": "Regular reel (followers + non-followers)", MANUAL: "Trial reel: non-followers first, I graduate it in the app", SS_PERFORMANCE: "Trial reel: non-followers first, auto-graduate if it performs" };
 let accounts = [];
@@ -344,28 +351,38 @@ async function render() {
 
 // ---------- queue ----------
 let queueFilter = "all";
+let platf = ""; try { platf = localStorage.getItem("platf") ?? ""; } catch {}
+const LOGO = {
+  instagram: `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg>`,
+  bluesky: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#1185fe"/><path fill="#fff" d="M7.6 6.6c1.6 1.2 3.4 3.7 4.4 5 1-1.3 2.8-3.8 4.4-5 1.2-.9 3.1-1.6 3.1.6 0 .4-.3 3.7-.4 4.2-.5 1.8-2.3 2.2-3.9 2 2.8.5 3.5 2 2 3.6-2.9 3-4.2-.8-4.5-1.7l-.7-1.7-.7 1.7c-.3.9-1.6 4.7-4.5 1.7-1.5-1.6-.8-3.1 2-3.6-1.6.2-3.4-.2-3.9-2-.1-.5-.4-3.8-.4-4.2 0-2.2 1.9-1.5 3.1-.6z"/></svg>`,
+};
+const platOf = (p) => acct(p.account_id).platform === "bluesky" ? "bluesky" : "instagram";
 const STATUS_LABEL = { pending: "Needs review", approved: "Scheduled", publishing: "Posting", failed: "Failed" };
 async function renderQueue() {
   const el = $("#queue");
   const { data: posts, error } = await scope(sb.from("posts").select(POST_COLS)).in("status", ["pending", "approved", "publishing", "failed"]).order("created_at", { ascending: false });
   if (error) { el.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
-  const n = (st) => posts.filter((p) => p.status === st).length;
-  const shown = posts.filter((p) => queueFilter === "all" || p.status === queueFilter);
+  const byPlat = (pl) => posts.filter((p) => platOf(p) === pl).length;
+  const inPlat = posts.filter((p) => !platf || platOf(p) === platf);
+  const n = (st) => inPlat.filter((p) => p.status === st).length;
+  const shown = inPlat.filter((p) => queueFilter === "all" || p.status === queueFilter);
   el.innerHTML = `<div class="pagehead"><div><h1>Queue</h1><div class="muted">Nothing posts until you approve it. Scheduled posts go out within 15 minutes of their time.</div></div><span class="sp"></span><button class="ghost" id="runpub">Run posting check</button></div>
+    <div class="plat">${["instagram", "bluesky"].map((k) => `<button data-plat="${k}" class="${platf === k ? "on" : platf ? "off" : ""}" aria-pressed="${platf === k}">${LOGO[k]}${k === "bluesky" ? "Bluesky" : "Instagram"} <em>${byPlat(k)}</em></button>`).join("")}</div>
     <div class="stats">${[["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<div class="stat glass"><b>${n(k)}</b><span>${t}</span></div>`).join("")}</div>
-    <div class="seg glass">${[["all", `All ${posts.length}`], ["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<button data-qf="${k}" class="${queueFilter === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="seg glass">${[["all", `All ${inPlat.length}`], ["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<button data-qf="${k}" class="${queueFilter === k ? "on" : ""}">${t}</button>`).join("")}</div>
     ${shown.length ? `<div class="grid">${shown.map(miniPost).join("")}</div>` : `<div class="card empty muted">${filt ? `Nothing here for @${esc(acct(filt).handle)}.` : "Nothing here."} New posts land in the queue as they're made.</div>`}`;
   $("#runpub").onclick = async (e) => { e.target.disabled = true; try { const r = await callFn("publisher"); toast(r.log.length ? r.log.join(" · ") : "Nothing due right now"); } catch (err) { toast(err.message); } e.target.disabled = false; renderQueue(); };
   for (const b of el.querySelectorAll("[data-qf]")) b.onclick = () => { queueFilter = b.dataset.qf; renderQueue(); };
+  for (const b of el.querySelectorAll("[data-plat]")) b.onclick = () => { platf = platf === b.dataset.plat ? "" : b.dataset.plat; try { localStorage.setItem("platf", platf); } catch {} renderQueue(); };
   for (const p of shown) $(`#m-${p.id}`).onclick = () => { openSheet(postCard(p)); wirePost(p); };
 }
 function miniPost(p) {
   const img = thumbOf(p);
   const when = p.status === "approved" && p.scheduled_for ? shortTime(p.scheduled_for) : `Added ${shortTime(p.created_at)}`;
   return `<button class="mini" id="m-${p.id}" aria-label="${esc(p.title ?? "Post")}">
-    <div class="thumb${p.kind === "text" ? " textpost" : ""}">${p.kind === "text" ? `<p>${esc(p.caption)}</p>` : img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
+    <div class="thumb${p.kind === "text" ? " textpost" : ""}">${p.kind === "text" ? `<p>${p.reply_to ? `↪ @${esc(p.reply_context?.author ?? "")}\n` : ""}${esc(p.caption)}</p>` : img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
       <div class="top"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span>${p.variant ? `<span class="chip dark">A/B · ${esc(p.variant)}</span>` : ""}</div>
-      <div class="over">${p.kind === "text" ? `<span class="chip">${esc(netName(acct(p.account_id)))} post</span>` : p.kind === "carousel" ? `<span class="chip">Carousel · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>
+      <div class="over">${p.kind === "text" ? `<span class="chip">${p.reply_to ? "Reply" : esc(netName(acct(p.account_id))) + " post"}</span>${p.category ? `<span class="chip">${esc(p.category)}</span>` : ""}` : p.kind === "carousel" ? `<span class="chip">Carousel · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>
     <div class="body"><div class="t">${esc(p.title ?? "Untitled")}</div><div class="m">@${esc(acct(p.account_id).handle ?? "")} · ${when}</div>${p.error ? `<div class="m err">Needs attention</div>` : ""}</div></button>`;
 }
 function postCard(p) {
@@ -379,6 +396,7 @@ function postCard(p) {
       <h2 style="font-size:20px;margin:8px 0 2px">${esc(p.title ?? "Untitled reel")}</h2>
       <p class="mono muted">${esc(p.source ?? "")} · added ${fmt(p.created_at)}</p>
       <div class="row" style="margin-top:0">${p.kind === "carousel" ? '<span class="tagx">carousel</span>' : ""}${p.format ? `<span class="tagx">${esc(p.format)}</span>` : ""}${p.variant ? `<span class="tagx">A/B test · variant ${esc(p.variant)}</span>` : ""}</div>
+      ${p.reply_to ? `<div class="replyctx">Replying to <b>@${esc(p.reply_context?.author ?? "")}</b>${p.reply_context?.likes != null ? ` · ♥ ${nfmt(p.reply_context.likes)}` : ""}<br>${esc((p.reply_context?.text ?? "").slice(0, 400))}${p.reply_context?.url ? `<br><a href="${esc(p.reply_context.url)}" target="_blank" rel="noopener">Open the post</a>` : ""}</div>` : ""}
       <textarea data-f="caption" ${editable ? "" : "disabled"}>${esc(p.caption)}</textarea>
       ${p.kind === "text" ? `<div class="muted"><span data-count>${graphemes(p.caption)}</span>/300 characters · links and #hashtags become clickable, and the first link gets a preview card</div>`
         : `<div class="muted"><span data-count>${p.caption.length}</span>/2200 characters · ${(p.caption.match(/#\w+/g) ?? []).length}/30 hashtags</div>`}

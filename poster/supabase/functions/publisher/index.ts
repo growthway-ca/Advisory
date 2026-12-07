@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
 
   // Bluesky: text posts, signed in with the account's app password from Vault. One sign-in per run.
   const sessions = new Map<string, Awaited<ReturnType<typeof signIn>>>();
-  async function bluesky(p: { id: string; kind: string; caption: string | null; attempts: number }, a: Account) {
+  async function bluesky(p: { id: string; kind: string; caption: string | null; attempts: number; reply_to?: string | null }, a: Account) {
     if (p.kind !== "text") { await db.from("posts").update({ status: "failed", error: "Only text posts can go to Bluesky for now" }).eq("id", p.id); return; }
     const pw = tokenFor(a);
     if (!pw) { log.push(`waiting ${p.id}: connect @${a.handle} in Accounts first`); return; }
@@ -66,10 +66,10 @@ Deno.serve(async (req) => {
     try {
       let s = sessions.get(a.id);
       if (!s) { s = await signIn(a.ig_user_id ?? a.handle, pw, a.api_host); sessions.set(a.id, s); }
-      const r = await postText(s, (p.caption ?? "").trim());
+      const r = await postText(s, (p.caption ?? "").trim(), p.reply_to);
       await db.from("posts").update({ status: "published", ig_media_id: r.uri, permalink: r.url, published_at: new Date().toISOString(), attempts: p.attempts + 1, error: null }).eq("id", p.id);
       await db.from("ig_accounts").update({ last_error: null }).eq("id", a.id);
-      log.push(`posted ${p.id} to Bluesky`);
+      log.push(`posted ${p.id} to Bluesky${p.reply_to ? " (reply)" : ""}`);
     } catch (e) {
       const msg = (e as Error).message;
       const failed = p.attempts + 1 >= 3 || /characters at most/.test(msg);
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
   }
 
   // 2. Approved and due
-  const { data: due } = await db.from("posts").select("id,account_id,kind,media,caption,video_path,cover_path,attempts,location_id,trial")
+  const { data: due } = await db.from("posts").select("id,account_id,kind,media,caption,video_path,cover_path,attempts,location_id,trial,reply_to")
     .eq("status", "approved").lte("scheduled_for", new Date().toISOString()).order("scheduled_for").limit(5);
   for (const p of due ?? []) {
     const a = byId.get(p.account_id);

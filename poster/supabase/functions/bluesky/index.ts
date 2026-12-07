@@ -2,13 +2,27 @@
 // Checks the app password by signing in, then saves it to Vault and the account (DID, PDS host) to ig_accounts.
 // Posting itself happens in the publisher, like Instagram, and only for posts Matt approved.
 import { admin, authorized, cors, json } from "../_shared/common.ts";
-import { signIn } from "../_shared/bsky.ts";
+import { discover, signIn } from "../_shared/bsky.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const db = admin();
   if (!(await authorized(req, db))) return json({ error: "unauthorized" }, 401);
   const body = await req.json().catch(() => ({}));
+  // {discover: {handle, queries, hours}}: recent posts to reply to, read with that account's own sign-in.
+  if (body.discover) {
+    const d = body.discover;
+    const { data: a } = await db.from("ig_accounts").select("id,handle,api_host,ig_user_id").eq("platform", "bluesky").eq("handle", String(d.handle ?? "")).maybeSingle();
+    if (!a) return json({ error: "that Bluesky account isn't connected" }, 404);
+    const { data: toks } = await db.rpc("ig_tokens");
+    const pw = (toks ?? []).find((t: { account_id: string }) => t.account_id === a.id)?.token;
+    if (!pw) return json({ error: "no app password saved" }, 400);
+    try {
+      const s = await signIn(a.ig_user_id ?? a.handle, pw, a.api_host);
+      const found = await discover(s, Array.isArray(d.queries) ? d.queries.map(String) : [], Number(d.hours) || 8);
+      return json({ ok: true, count: found.length, posts: found });
+    } catch (e) { return json({ error: (e as Error).message }, 502); }
+  }
   const c = body.connect;
   if (!c?.handle || !c?.password) return json({ error: "handle and app password are required" }, 400);
   const handle = String(c.handle).trim().replace(/^@/, "").toLowerCase();

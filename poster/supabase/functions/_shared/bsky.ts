@@ -77,9 +77,21 @@ async function linkCard(s: Session, text: string) {
   }
 }
 
-export async function postText(s: Session, text: string): Promise<{ uri: string; cid: string; url: string }> {
+// For a reply: the parent's uri+cid, and the thread root (the parent's own root if it is itself a reply).
+async function replyRefs(parentUri: string) {
+  const url = new URL("https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts");
+  url.searchParams.append("uris", parentUri);
+  const r = await fetch(url).then((x) => x.json());
+  const p = r.posts?.[0];
+  if (!p) throw new Error("Bluesky: the post you're replying to was deleted or can't be seen");
+  const parent = { uri: p.uri, cid: p.cid };
+  return { root: p.record?.reply?.root ?? parent, parent };
+}
+
+export async function postText(s: Session, text: string, replyTo?: string | null): Promise<{ uri: string; cid: string; url: string }> {
   if (graphemes(text) > MAX_GRAPHEMES) throw new Error(`Bluesky posts are ${MAX_GRAPHEMES} characters at most (this is ${graphemes(text)})`);
   const record: Record<string, unknown> = { $type: "app.bsky.feed.post", text, createdAt: new Date().toISOString(), langs: ["en"] };
+  if (replyTo) record.reply = await replyRefs(replyTo);
   const f = facets(text); if (f.length) record.facets = f;
   const embed = await linkCard(s, text); if (embed) record.embed = embed;
   const r = await xrpc(s.pds, "com.atproto.repo.createRecord", { jwt: s.jwt, body: { repo: s.did, collection: "app.bsky.feed.post", record } });
@@ -96,4 +108,42 @@ export async function counts(uris: string[]) {
     for (const p of r.posts ?? []) out.set(p.uri, { likes: p.likeCount ?? 0, reposts: p.repostCount ?? 0, replies: p.replyCount ?? 0, quotes: p.quoteCount ?? 0 });
   }
   return out;
+}
+
+export type Found = { uri: string; url: string; author: string; name: string; followers?: number; text: string; at: string; likes: number; reposts: number; replies: number; via: string };
+
+function simplify(p: Record<string, any>, via: string): Found {
+  const rkey = String(p.uri).split("/").pop();
+  return { uri: p.uri, url: `https://bsky.app/profile/${p.author.handle}/post/${rkey}`, author: p.author.handle, name: p.author.displayName ?? "",
+    text: p.record?.text ?? "", at: p.record?.createdAt ?? p.indexedAt, likes: p.likeCount ?? 0, reposts: p.repostCount ?? 0, replies: p.replyCount ?? 0, via };
+}
+
+// Recent posts worth replying to: the account's own Following timeline, plus searches, from the last `hours`.
+// Reads only; nothing is posted. Skips the account's own posts and replies-to-replies.
+export async function discover(s: Session, queries: string[], hours = 8): Promise<Found[]> {
+  const since = new Date(Date.now() - hours * 3600e3).toISOString();
+  const out = new Map<string, Found>();
+  const keep = (p: Record<string, any>, via: string) => {
+    if (!p?.uri || p.author?.did === s.did) return;
+    const at = p.record?.createdAt ?? p.indexedAt;
+    if (!at || at < since) return;
+    if (!out.has(p.uri)) out.set(p.uri, simplify(p, via));
+  };
+  try {
+    let cursor: string | undefined;
+    for (let i = 0; i < 3; i++) {
+      const t = await xrpc(s.pds, "app.bsky.feed.getTimeline", { jwt: s.jwt, query: { limit: "100", ...(cursor ? { cursor } : {}) } });
+      for (const it of t.feed ?? []) if (!it.reason) keep(it.post, "following");
+      cursor = t.cursor;
+      const last = t.feed?.at(-1)?.post?.indexedAt;
+      if (!cursor || (last && last < since)) break;
+    }
+  } catch (_) { /* timeline is best effort */ }
+  for (const q of queries.slice(0, 12)) {
+    try {
+      const r = await xrpc(s.pds, "app.bsky.feed.searchPosts", { jwt: s.jwt, query: { q, sort: "top", since, limit: "25", lang: "en" } });
+      for (const p of r.posts ?? []) keep(p, `search: ${q}`);
+    } catch (_) { /* one failed search shouldn't stop the rest */ }
+  }
+  return [...out.values()].sort((a, b) => (b.likes + 2 * b.reposts + b.replies) - (a.likes + 2 * a.reposts + a.replies)).slice(0, 60);
 }
