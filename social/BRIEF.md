@@ -131,7 +131,13 @@ first. Queue 8–10 posts for Matt to pick from, each 300 characters or fewer:
   `net._http_response` (`content->'posts'`: uri, url, author, text, likes). Pick posts with real engagement from credible
   accounts on Matt's topics; add something (a fact, a Canadian angle, a practical point); never pile on, never reply to
   bait, harassment or minors, and quote the parent post's text exactly in `reply_context`.
-The top pick's two Bluesky takes count toward the set. Insert each as a pending text post:
+**Images:** posts with an image get about 5× the likes on Matt's account, so give 2–4 posts in the set an image card
+made with `node social/bsky-card.mjs <spec.json> <out dir>` (a `stat`, `quote` or `statement` card, 1600×900, Matt's
+name in the footer; same sourcing rules, and quotes word for word). For a post with a card, insert it with
+`status 'uploading'` and `media_alt` (a JSON array with one plain description per image, saying what the card says), take
+the returned `id, upload_token`, and run `node social/queue-reel.mjs <id> <upload_token> <out dir>`; it uploads 01.jpg…
+and moves the post to pending. Replies usually go without an image.
+The top pick's two Bluesky takes count toward the set. Insert each post without an image as a pending text post:
 ```sql
 insert into posts (account_id, kind, title, caption, category, reply_to, reply_context, source, status)
 select id, 'text', '<short title> (<Mon d>)', $t$<post>$t$, '<category>', <'<parent at:// uri>' or null>,
