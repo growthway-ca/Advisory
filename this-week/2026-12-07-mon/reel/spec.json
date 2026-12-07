@@ -1,0 +1,96 @@
+{
+ "slug": "2026-12-07-hour-of-ai",
+ "title": "Hour of AI Week starts today",
+ "caption": "Hour of AI Week starts today, Dec. 7–11, and it's free for teachers and families. 🗓️\n\nAmpere and Canada Learning Code are offering ready-to-use activities and lesson plans, virtual workshops for educators (including AI \"from an Indigenous perspective\"), hands-on sessions at makerspaces across Canada, and new Eh I podcast episodes all week. Everything is at amp.ca/teachers/hour-of-ai.\n\nWhy it matters: one week a year isn't AI literacy. About 63 per cent of Grade 6–12 teachers say they've had no training on teaching students to use AI (Leger for the Fraser Institute), and only four provinces have formal AI guidelines for educators (Canadian Affairs). There's help beyond this week: the federal $13-million National AI Literacy Initiative offers free self-paced modules for K-12 educators (The Conversation).\n\nOur take: don't tick a box. Use the hour to start a habit. Then ask what happens in week two.\n\nThis week: try one free activity with your kids or class, ask your school what comes after Dec. 11, and, teachers, ask for PD time, not just a lesson plan. 👇 Is your school doing Hour of AI?\n\nSources: Ampere and Canada Learning Code (Nov. 24, 2026); The Canadian Press (Sept. 4); Canadian Affairs (Nov. 2); The Conversation (Nov. 17).\n\n#HourOfAI #AIinEducation #AIliteracy #CanadianEducation #Teachers #Growthway",
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "Starts today",
+   "text": "Hour of AI Week: [[what's free]]",
+   "sub": "Dec. 7–11, for teachers and families.",
+   "seconds": 5
+  },
+  {
+   "type": "scorecard",
+   "title": "What's on offer",
+   "seconds": 12,
+   "step": 1.6,
+   "rows": [
+    {
+     "label": "Ready-to-use activities and lesson plans",
+     "status": "yes",
+     "note": "CodeAI, plus Ampere's AI Glossary"
+    },
+    {
+     "label": "Virtual workshops for educators",
+     "status": "yes",
+     "note": "Including AI from an Indigenous perspective"
+    },
+    {
+     "label": "Hands-on sessions near you",
+     "status": "yes",
+     "note": "Makerspaces and community spots"
+    },
+    {
+     "label": "New podcast episodes all week",
+     "status": "yes",
+     "note": "Eh I podcast"
+    }
+   ],
+   "source": "Ampere and Canada Learning Code, Nov. 24, 2026 · amp.ca/teachers/hour-of-ai"
+  },
+  {
+   "type": "notes",
+   "kicker": "Why it matters",
+   "title": "One week, then what?",
+   "seconds": 9.5,
+   "notes": [
+    "Hour of AI is one week a year",
+    {
+     "text": "About 63% of Grade 6–12 teachers: no training on teaching students to use AI",
+     "hot": true
+    },
+    "Only 4 provinces have formal AI guidelines for educators"
+   ],
+   "source": "Leger for the Fraser Institute, via The Canadian Press; Canadian Affairs"
+  },
+  {
+   "type": "stat",
+   "kicker": "Already out there",
+   "value": 13,
+   "prefix": "$",
+   "suffix": "M",
+   "label": "federal National AI Literacy Initiative, with free self-paced modules for K-12 educators",
+   "source": "The Conversation, Nov. 17, 2026",
+   "seconds": 6.5
+  },
+  {
+   "type": "point",
+   "lead": "Our take:",
+   "text": "Don't tick a box. Use the hour to [[start a habit]]",
+   "seconds": 6
+  },
+  {
+   "type": "point",
+   "lead": "Then ask:",
+   "text": "What happens in [[week two?]]",
+   "seconds": 5
+  },
+  {
+   "type": "notes",
+   "title": "Try this week",
+   "seconds": 8.5,
+   "notes": [
+    "Do one free activity with your kids or class",
+    {
+     "text": "Ask your school what comes after Dec. 11",
+     "hot": true
+    },
+    "Teachers: ask for PD time, not just a lesson plan"
+   ]
+  },
+  {
+   "type": "outro"
+  }
+ ]
+}

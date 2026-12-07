@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
     token_secret: `BSKY_${s.handle.replace(/[^a-z0-9]/gi, "_").toUpperCase()}`, api_host: new URL(s.pds).host,
     ig_user_id: s.did, active: true, last_error: null,
   };
-  const { data: acc, error } = await db.from("ig_accounts").upsert(row, { onConflict: "handle" }).select("id").single();
+  const { data: acc, error } = await db.from("ig_accounts").upsert(row, { onConflict: "platform,handle" }).select("id").single();
   if (error) return json({ error: error.message }, 500);
   const { error: e2 } = await db.rpc("set_ig_token", { p_account: acc.id, p_token: password });
   if (e2) return json({ error: e2.message }, 500);
