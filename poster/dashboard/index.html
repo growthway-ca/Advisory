@@ -492,6 +492,7 @@ async function renderComments() {
 // Accounts we benchmark against (public business/creator accounts, read nightly via Business Discovery), and their
 // posts that beat their own usual views by 3× or more: "top performers".
 let resView = "top";
+let resWin = 7; try { resWin = Number(localStorage.getItem("resWin")) || 7; } catch {}
 const initial = (u) => esc((u ?? "?").replace(/[^a-z0-9]/gi, "").slice(0, 1).toUpperCase() || "?");
 async function renderResearch() {
   const el = $("#research");
@@ -506,24 +507,27 @@ async function renderResearch() {
   const views = new Map(); for (const m of med ?? []) if (m.view_count != null) views.set(m.comp_id, [...(views.get(m.comp_id) ?? []), m.view_count]);
   const avgViews = (id) => { const v = views.get(id); return v?.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
   const comp = (id) => (comps ?? []).find((c) => c.id === id) ?? {};
-  const top = (med ?? []).filter((m) => m.outlier >= 3).sort((a, b) => b.outlier - a.outlier).slice(0, 40);
+  const winStart = Date.now() - resWin * 864e5;
+  const top = (med ?? []).filter((m) => m.outlier >= 2 && new Date(m.posted_at).getTime() >= winStart).sort((a, b) => b.outlier - a.outlier).slice(0, 40);
   const list = [...(comps ?? [])].sort((a, b) => (snap.get(b.id)?.followers ?? -1) - (snap.get(a.id)?.followers ?? -1));
 
   el.innerHTML = `<div class="pagehead"><div><h1>Research</h1><div class="muted">${list.length} accounts · updated nightly</div></div><span class="sp"></span>
       <button class="ghost" id="crun">Refresh</button><button id="cadd">+ Add account</button></div>
-    <div class="seg glass">${[["top", `Top performers ${top.length}`], ["accounts", `Accounts ${list.length}`]].map(([k, t]) => `<button data-rv="${k}" class="${resView === k ? "on" : ""}">${t}</button>`).join("")}</div>
+    <div class="toolbar"><div class="seg glass">${[["top", `Top performers ${top.length}`], ["accounts", `Accounts ${list.length}`]].map(([k, t]) => `<button data-rv="${k}" class="${resView === k ? "on" : ""}">${t}</button>`).join("")}</div>
+      ${resView === "top" ? `<div class="seg glass">${[[7, "Past week"], [30, "Past month"]].map(([d, t]) => `<button data-rw="${d}" class="${resWin === d ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}</div>
     ${resView === "top"
       ? (top.length ? `<div class="grid wide">${top.map((m) => `<button class="tile" data-top="${m.id}">
             <div class="tile-h"><span class="avatar">${initial(comp(m.comp_id).username)}</span><span class="who">@${esc(comp(m.comp_id).username)}</span><span class="mult">${Number(m.outlier).toFixed(1)}×</span></div>
             <div class="cap">${esc((m.caption ?? "").replace(/#\S+/g, "").trim() || "(no caption)")}</div>
             <div class="m">▶ ${nfmt(m.view_count)} · ♥ ${nfmt(m.like_count)} · ${shortTime(m.posted_at).split(",")[0]}</div></button>`).join("")}</div>`
-        : `<div class="card empty muted">No standout posts in the last 90 days yet.</div>`)
+        : `<div class="card empty muted">No standout posts (2× usual views or more) in the ${resWin === 7 ? "past week" : "past month"} yet.</div>`)
       : `<div class="grid">${list.map((c) => { const s = snap.get(c.id) ?? {}; return `<button class="tile" data-comp="${c.id}">
             <div class="tile-h"><span class="avatar">${initial(c.username)}</span><span class="who">@${esc(c.username)}</span>${c.last_error ? '<span class="dot-err" title="Problem"></span>' : ""}</div>
             <div class="nums"><div><b>${nfmt(s.followers)}</b><span>followers</span></div><div><b>${nfmt(avgViews(c.id))}</b><span>avg views</span></div></div>
             ${accounts.length > 1 && !filt ? `<div class="m">for @${esc(acct(c.account_id).handle)}</div>` : ""}</button>`; }).join("")}</div>`}`;
 
   for (const b of el.querySelectorAll("[data-rv]")) b.onclick = () => { resView = b.dataset.rv; renderResearch(); };
+  for (const b of el.querySelectorAll("[data-rw]")) b.onclick = () => { resWin = Number(b.dataset.rw); try { localStorage.setItem("resWin", String(resWin)); } catch {} renderResearch(); };
   $("#crun").onclick = async (e) => { e.target.disabled = true; e.target.textContent = "Refreshing…"; try { await callFn("research"); toast("Research updated"); } catch (err) { toast(err.message); } renderResearch(); };
   $("#cadd").onclick = () => {
     openSheet(`<h2 style="font-size:20px;margin-top:4px">Add an account</h2>
