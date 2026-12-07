@@ -5,6 +5,7 @@
 // Nothing here posts a reel that isn't status 'approved': approval only happens in the dashboard.
 import { Account, admin, authorized, cors, ensureIgId, graph, json, tokenFor } from "../_shared/common.ts";
 import { counts, postText, signIn } from "../_shared/bsky.ts";
+import { liDocument, liText } from "../_shared/linkedin.ts";
 
 const PUBLIC = `${Deno.env.get("SUPABASE_URL")}/storage/v1/object/public/reels/`;
 
@@ -23,8 +24,8 @@ Deno.serve(async (req) => {
   for (const p of inflight ?? []) {
     const a = byId.get(p.account_id);
     if (!a) continue;
-    if (a.platform === "bluesky") {
-      // Bluesky posts publish in one step; a stuck claim (crashed run) goes back in line after 10 minutes.
+    if (a.platform === "bluesky" || a.platform === "linkedin") {
+      // Bluesky and LinkedIn posts publish in one step; a stuck claim (crashed run) goes back in line after 10 minutes.
       if (Date.now() - new Date(p.updated_at).getTime() > 10 * 60 * 1000)
         await db.from("posts").update({ status: "approved" }).eq("id", p.id).eq("status", "publishing");
       continue;
@@ -80,13 +81,40 @@ Deno.serve(async (req) => {
     }
   }
 
+  // LinkedIn: text posts, and document posts (the slide JPEGs become a PDF carousel). Token from Vault (OAuth, ~60 days).
+  async function linkedin(p: { id: string; kind: string; title: string | null; caption: string | null; attempts: number; media?: string[] | null }, a: Account) {
+    const token = tokenFor(a);
+    if (!token) { log.push(`waiting ${p.id}: connect LinkedIn in Accounts first`); return; }
+    const doc = p.kind === "document" || p.kind === "carousel";
+    if (!doc && p.kind !== "text") { await db.from("posts").update({ status: "failed", error: "Reels can't go to LinkedIn from here" }).eq("id", p.id); return; }
+    if (doc && !p.media?.length) return;
+    const { data: claimed } = await db.from("posts").update({ status: "publishing" }).eq("id", p.id).eq("status", "approved").select("id");
+    if (!claimed?.length) return;
+    try {
+      const text = (p.caption ?? "").trim();
+      const r = doc
+        ? await liDocument(token, a.ig_user_id!, text, (p.title ?? "Growthway").replace(/^Project:\s*/, "").replace(/\s*\([^)]*\)\s*$/, ""), (p.media as string[]).map((m) => PUBLIC + m))
+        : await liText(token, a.ig_user_id!, text);
+      await db.from("posts").update({ status: "published", ig_media_id: r.urn, permalink: r.url, published_at: new Date().toISOString(), attempts: p.attempts + 1, error: null }).eq("id", p.id);
+      await db.from("ig_accounts").update({ last_error: null }).eq("id", a.id);
+      log.push(`posted ${p.id} to LinkedIn${doc ? " (document)" : ""}`);
+    } catch (e) {
+      const msg = (e as Error).message;
+      const expired = /expired|401/.test(msg);
+      await db.from("posts").update({ attempts: p.attempts + 1, error: msg, status: expired || p.attempts + 1 >= 3 ? "failed" : "approved" }).eq("id", p.id);
+      if (expired) await db.from("ig_accounts").update({ last_error: msg }).eq("id", a.id);
+      log.push(`error ${p.id}: ${msg}`);
+    }
+  }
+
   // 2. Approved and due
-  const { data: due } = await db.from("posts").select("id,account_id,kind,media,media_alt,caption,video_path,cover_path,attempts,location_id,trial,reply_to")
+  const { data: due } = await db.from("posts").select("id,account_id,kind,title,media,media_alt,caption,video_path,cover_path,attempts,location_id,trial,reply_to")
     .eq("status", "approved").lte("scheduled_for", new Date().toISOString()).order("scheduled_for").limit(5);
   for (const p of due ?? []) {
     const a = byId.get(p.account_id);
     if (!a) continue;
     if (a.platform === "bluesky") { await bluesky(p, a); continue; }
+    if (a.platform === "linkedin") { await linkedin(p, a); continue; }
     if (p.kind === "carousel" ? !p.media?.length : !p.video_path) continue;
     if (!tokenFor(a)) { log.push(`waiting ${p.id}: no ${a.token_secret} secret yet`); continue; }
     // Claim the post so two overlapping runs can't send it twice.
@@ -138,7 +166,7 @@ Deno.serve(async (req) => {
     }
     for (const p of live ?? []) {
       const a = byId.get(p.account_id);
-      if (!a || !p.ig_media_id || a.platform === "bluesky") continue;
+      if (!a || !p.ig_media_id || a.platform !== "instagram") continue;
       try {
         const r = await graph(a, "GET", `${p.ig_media_id}/insights`, { metric: "views,reach,likes,comments,saved,shares,total_interactions" })
           .catch(() => graph(a, "GET", `${p.ig_media_id}/insights`, { metric: "reach,likes,comments,saved,shares,total_interactions" }));

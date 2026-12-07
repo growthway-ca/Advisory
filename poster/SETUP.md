@@ -46,3 +46,20 @@ run.
 - *Permission errors on posting*: if your Page is owned by a Meta Business account, add `ads_management` and `ads_read` in
   step 3.3 and repeat.
 - *Token stopped working*: repeat step 3 and paste the new Page token.
+
+
+## LinkedIn (posts and PDF carousels)
+
+1. Go to https://www.linkedin.com/developers/apps and **Create app**. Name: Growthway Poster. LinkedIn Page: the
+   Growthway company page (every app needs one; it doesn't have to post as the page). Upload the logo, accept terms.
+2. In the app's **Products** tab, request **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn**.
+   Both are approved instantly.
+3. In **Auth**, add this Authorized redirect URL:
+   `https://gacwxtcdzmxfvxqrrveb.supabase.co/functions/v1/linkedin`
+4. Copy the Client ID and Client Secret into Supabase → Edge Functions → Secrets as `LINKEDIN_CLIENT_ID` and
+   `LINKEDIN_CLIENT_SECRET`. Never paste them into chat or code.
+5. In the dashboard: Accounts → **Connect LinkedIn**, sign in, allow. The sign-in lasts about 60 days; the
+   dashboard warns a week ahead, and reconnecting renews it.
+
+Posts go out as Matt (member posts, `w_member_social`). Posting as the Growthway company page needs LinkedIn's
+Community Management API, which requires a separate review.
