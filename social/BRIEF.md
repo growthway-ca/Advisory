@@ -118,6 +118,19 @@ Growthway or X drafts. Skip the section on a day with nothing worth 7+.
 Every story gets all three text drafts (Matt · Bluesky, Matt · X, Growthway · X), even one you suggest holding. Give two takes for Matt on the top pick (one sharper, one more measured) so there's a real choice. Never invent
 numbers or quotes; every figure in a draft must appear in a source you opened. Canadian spelling.
 
+**Queue Matt's Bluesky drafts for approval** (once @mattparreira.bsky.social is connected in the poster's Accounts tab).
+For each Matt · Bluesky draft in today's brief (both takes on the top pick, and each politics draft), insert a text post:
+```sql
+insert into posts (account_id, kind, title, caption, source, status)
+select id, 'text', '<short title> (<sharper | measured | politics>, <Mon d>)', $t$<the draft, exactly as in the brief>$t$,
+       'social:<YYYY-MM-DD-ddd>/bluesky', 'pending'
+from ig_accounts where platform = 'bluesky' and handle = 'mattparreira.bsky.social' and active
+returning id;
+```
+Each draft must be 300 characters or fewer (Bluesky's limit; count them). Links and #hashtags become clickable and the
+first link gets a preview card, so keep the link in when there is one. The two takes are alternatives: Matt approves one
+and rejects the other. No row back means the account isn't connected yet; say so in the summary. Never approve them.
+
 Also write `covered.json`: `[{"url": "...", "title": "..."}]` for the stories in today's brief.
 
 ## Parreira.ca episode pitches (Thursdays)
