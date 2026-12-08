@@ -1,229 +1,226 @@
-// Hand-cut 9:16 reels for five lessons, in the Robot Teacher format (see handcut.mjs). Names, claims and data in the
-// illustrations are examples and are labelled as such. Curriculum fragments are word for word from the Ministry site.
-import { T, hookScene, linesScene, outroScene, proofScene, starburst } from './handcut.mjs';
-import { robotKit } from './robot-kit.mjs';
+// Hand-cut 9:16 reels for five lessons in the premium Growthway style (handcut.mjs). Each episode has its own hook
+// mechanic. Names, claims and data in the illustrations are examples and are labelled; curriculum fragments are word
+// for word from the Ministry site. Series numbers follow the release order (Robot Teacher is #01).
+import { EASE, beatScene, bigWord, hairlines, hookScene, ico, outroScene, proofScene, verdict } from './handcut.mjs';
 
-const ticks = (from, n, step, name = 'pop', g = 0.8) => Array.from({ length: n }, (_, i) => [from + i * step, name, g]);
+const card = (inner, { d = 0, cls = '', style = '' } = {}) => `<div class="paper2 rise ${cls}" style="--d:${d}s;${style}">${inner}</div>`;
+const vrow = ({ t, s, v, label, d, hi }, C) => card(`<div class="vrow"><div><span class="t">${t}</span><span class="s">${s}</span></div>${verdict(v, label, d + 0.7)}</div>`, { d, style: hi ? `box-shadow:inset 6px 0 0 ${C.copper},0 14px 34px -14px rgba(31,61,44,.22)` : '' });
+const chat = (who, msg, d, extra = '') => card(`<div class="chat2"><div class="who"><b>${ico('chat', 20, '#DCEAC9', 2)}</b>${who}</div><div class="msg">${msg}</div></div>`, { d, style: extra });
+const doc = (src, lines, d, cls = 'slidein') => `<div class="paper2 ${cls}" style="--d:${d}s"><div class="docc"><div class="src">${ico('doc', 24)}${src}</div>${lines}</div></div>`;
+const bars = (n) => Array.from({ length: n }, (_, i) => `<div class="bar" style="width:${[92, 78, 86, 64][i % 4]}%"></div>`).join('');
 
-// ---------- Teach the Sorting Machine (Grades 2-3) ----------
-export function sortingVertical(ctx) {
-  const { C } = ctx;
-  const kit = robotKit({ C, P: true });
-  const whale = `<svg viewBox="0 0 120 60" width="150" height="75"><path d="M6 34 Q30 6 78 14 Q104 18 108 34 Q100 50 70 52 Q30 56 6 34Z M100 24 L116 8 M100 24 L116 36" fill="${C.sage}" stroke="${C.forest}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="86" cy="28" r="3" fill="${C.forest}"/></svg>`;
-  const bin = (label, x, cls = '') => `<div class="abs ${cls}" style="left:${x}px;top:640px;width:400px;height:300px;border:6px dashed ${C.forest};border-radius:30px;background:rgba(255,255,255,.6);display:grid;place-items:start center;padding-top:22px;font:800 46px Jakarta">${label}</div>`;
-  const S = [];
-  S.push(hookScene(ctx, {
-    line1: 'Zero-screen', line2: 'Grade 2 AI literacy', sub: 'A classmate plays the machine. It only knows what you show it.',
-    extra: `.binhit{animation:binhit .4s ease ${T}s both}@keyframes binhit{30%{transform:translateY(18px) scale(1.03,.95)}}
-.flycard{left:330px;top:40px;animation:fly 1s cubic-bezier(.5,0,.8,.6) .2s both}
-@keyframes fly{from{transform:translate(-300px,-60px) rotate(-30deg)}to{transform:translate(-200px,640px) rotate(8deg)}}
-.machine{left:560px;top:250px}.machine .sign{position:absolute;left:30px;top:-62px;padding:6px 16px;background:${C.forest};color:${C.oat};font:800 30px Mono;border-radius:8px}`,
-    sfx: [[0.25, 'whoosh', 0.6], [T + 0.45, 'twinkle'], [T + 0.8, 'twinkle']],
-    stage: `${bin('Has fur', 40, 'binhit')}${bin('No fur', 520)}
-      <div class="abs machine"><div class="sign">MACHINE</div>${kit.robotSvg(300)}</div>
-      <div class="abs qs3" style="left:540px;top:20px"><span style="left:0;animation-delay:${T + 0.35}s">?</span><span style="left:110px;top:-30px;animation-delay:${T + 0.5}s">?</span><span style="left:210px;animation-delay:${T + 0.65}s">?</span></div>
-      <div class="abs flycard pcard2" style="width:340px">${whale}WHALE</div>
-      ${starburst(C, 'WRONG!', { x: 40, y: 40, w: 440, fs: 34 })}`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 6,
-    lines: [['Print animal cards.', 0.1], ['Label them “fur” or “no fur.”', 0.6], ['Pick a classmate.', 1.3], ['They’re the Machine.', 2.6, 'cop']],
-    sfx: [...ticks(1.4, 6, 0.18, 'flick')],
-    visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[['Has fur', ['Bear', 'Cat', 'Rabbit']], ['No fur', ['Frog', 'Fish', 'Snake']]].map(([h, a], j) => `<div style="border:5px dashed ${C.forest};border-radius:26px;padding:20px;display:grid;gap:14px;min-height:560px;align-content:start;background:rgba(255,255,255,.55)"><div style="font:800 44px Jakarta;text-align:center">${h}</div>${a.map((n, i) => `<div class="pcard2 drop" style="--d:${1.4 + (i * 2 + j) * 0.18}s;font-size:38px">${n}<small style="margin-left:auto">label</small></div>`).join('')}</div>`).join('')}</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 9.4,
-    lines: [['Teach it with examples.', 0.1], ['Then test it with ones it’s never seen.', 0.7, 'cop'], ['Ask: why did it get that wrong?', 5.6, 'sub']],
-    sfx: [[2.1, 'pop'], [3.1, 'thud', 0.7], [3.9, 'pop'], [4.9, 'thud', 0.7]],
-    visual: `<div class="ex fade" style="--d:.4s">Example</div>
-      ${[['Whale', 2.0], ['Fluffy bird', 3.8]].map(([n, d]) => `<div class="row2 up" style="--d:${d}s"><div class="pcard2">${n}<small style="margin-left:auto">Machine says: has fur</small></div><div class="mk n pop" style="--d:${d + 1}s">✗</div></div>`).join('')}
-      <div class="bubble2 up" style="--d:5.8s">“It never saw a whale. It needed more examples!”</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 7,
-    lines: [['Add the example it needed.', 0.1], ['Test it again.', 2.2, 'cop']],
-    sfx: [[0.9, 'snap', 1.1], [3.2, 'pop'], [4.1, 'chime', 1.1]],
-    visual: `<div style="border:5px dashed ${C.forest};border-radius:26px;padding:22px;display:grid;gap:14px;background:rgba(255,255,255,.55)"><div style="font:800 44px Jakarta;text-align:center">No fur</div>${['Frog', 'Fish', 'Snake'].map((n) => `<div class="pcard2" style="font-size:36px;opacity:.45">${n}</div>`).join('')}<div class="pcard2 pop" style="--d:.9s;background:${C.sage}">Whale<small style="margin-left:auto">new example</small></div></div>
-      <div class="row2 up" style="--d:3s"><div class="pcard2">Dolphin<small style="margin-left:auto">Machine says: no fur</small></div><div class="mk y pop" style="--d:4s">✓</div></div>`,
-  }));
-  S.push(proofScene(ctx, { course: 'Ontario Grade 2 Science', codes: [['B2.1', 'compare physical characteristics of various animals']], why: 'No screens. AI is the <em class="hl">topic</em>, not the tool.', truth: 'An AI is only as good as the examples people give it.' }));
-  S.push(outroScene(ctx, 'Grade 2 teacher'));
-  return S;
-}
-
-// ---------- Be the Recommender (Grades 5-7) ----------
-export function recommenderVertical(ctx) {
-  const { C } = ctx;
-  const face = (x, mood, extra = '') => `<div class="abs ${extra}" style="left:${x}px;top:640px;width:250px;height:250px"><svg viewBox="0 0 100 100" width="250" height="250"><circle cx="50" cy="50" r="44" fill="${C.sage}" stroke="${C.forest}" stroke-width="5"/><circle cx="36" cy="42" r="5" fill="${C.forest}"/><circle cx="64" cy="42" r="5" fill="${C.forest}"/><path d="${mood === 'sad' ? 'M34 72 Q50 58 66 72' : 'M34 62 Q50 76 66 62'}" fill="none" stroke="${C.forest}" stroke-width="5" stroke-linecap="round"/></svg></div>`;
-  const book = `<svg viewBox="0 0 24 24" width="64" height="64"><path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z" fill="${C.sage}" stroke="${C.forest}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-  const ball = `<svg viewBox="0 0 24 24" width="80" height="80"><circle cx="12" cy="12" r="10" fill="#fff" stroke="${C.forest}" stroke-width="1.8"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="${C.forest}"/></svg>`;
-  const S = [];
-  S.push(hookScene(ctx, {
-    line1: 'No-screen', line2: 'Recommendation algorithm', sub: 'Grade 6s build one by hand. Then find who it fails.',
-    extra: `.tok{width:110px;height:110px;border-radius:24px;background:#fff;border:4px solid ${C.forest};display:grid;place-items:center;left:425px;top:240px}
-.t1{animation:t1 .55s cubic-bezier(.4,0,.6,1) .1s both}@keyframes t1{to{transform:translate(-330px,420px)}}
-.t2{animation:t2 .5s cubic-bezier(.4,0,.6,1) .55s both}@keyframes t2{to{transform:translate(0,420px)}}
-.t3{animation:t3 1.1s cubic-bezier(.4,0,.6,1) ${T - 0.35}s both}@keyframes t3{30%{transform:translate(300px,400px)}55%{transform:translate(260px,330px) rotate(-25deg)}100%{transform:translate(380px,860px) rotate(-120deg);opacity:0}}
-.sadhit{animation:binhit .4s ease ${T}s both}@keyframes binhit{30%{transform:translateY(18px) scale(1.06,.92)}}`,
-    sfx: [[0.6, 'pop'], [1.05, 'pop'], [T + 0.45, 'twinkle']],
-    stage: `<div class="abs pcard2" style="left:110px;top:60px;width:740px;font-size:34px;line-height:1.3">IF YOU LIKED A DRAGON BOOK → YOU’LL LIKE MORE FANTASY</div>
-      ${face(70, 'happy')}${face(355, 'happy')}${face(640, 'sad', 'sadhit')}
-      <div class="abs" style="left:715px;top:900px">${ball}</div>
-      <div class="abs mk y pop" style="left:150px;top:560px;--d:.65s">✓</div><div class="abs mk y pop" style="left:440px;top:560px;--d:1.05s">✓</div>
-      <div class="abs tok t1">${book}</div><div class="abs tok t2">${book}</div><div class="abs tok t3">${book}</div>
-      ${starburst(C, 'MISS!', { x: 520, y: 250, w: 420, fs: 42 })}`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 6,
-    lines: [['Survey the class.', 0.1], ['Five favourite books or games each.', 0.6], ['Write a rule on paper.', 1.3], ['You’re the algorithm.', 2.6, 'cop']],
-    sfx: ticks(0.8, 9, 0.16, 'tick'),
-    visual: `<div class="ex fade" style="--d:.4s">Example survey</div>
-      ${[['Fantasy', 9], ['Mystery', 6], ['Graphic novels', 7], ['Sports', 1]].map(([g, n], i) => `<div class="pcard2 up" style="--d:${0.6 + i * 0.35}s;font-size:36px">${g}<span style="margin-left:auto;font:700 40px Mono;letter-spacing:4px;color:${C.copper}">${'|'.repeat(n)}</span></div>`).join('')}
-      <div class="pcard2 pop" style="--d:2.4s;background:${C.sage};font-size:34px">Rule: if you liked A, you’ll like B because ___</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 9.4,
-    lines: [['Test the rule on three classmates.', 0.1], ['Record what happens.', 0.7, 'cop'], ['Then find who it served worst.', 5.4, 'sub']],
-    sfx: [[2.0, 'pop'], [2.4, 'tick'], [3.1, 'pop'], [3.5, 'tick'], [4.2, 'pop'], [4.6, 'thud', 0.7], [6.4, 'whoosh', 0.5]],
-    visual: `<div class="ex fade" style="--d:.4s">Example</div>
-      ${[['Classmate 1', 'Loved it', 'y', '✓'], ['Classmate 2', 'Liked it', 'y', '✓'], ['Classmate 3', 'Only reads sports comics', 'n', '✗']].map(([n, r, m, g], i) => `<div class="row2 up" style="--d:${1.8 + i * 1.1}s"><div class="pcard2" ${i === 2 ? `style="outline:8px solid ${C.copper};outline-offset:6px;animation:pop .1s ease 6.3s both"` : ''}>${n}<small style="margin-left:auto">${r}</small></div><div class="mk ${m} pop" style="--d:${2.3 + i * 1.1}s">${g}</div></div>`).join('')}`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 7,
-    lines: [['Find out why.', 0.1], ['The data had almost no sports fans.', 1.0, 'cop'], ['Every suggestion comes from data someone chose.', 3.6, 'sub']],
-    sfx: [[1.2, 'whoosh', 0.6], [2.2, 'snap', 1.0], [4.4, 'chime', 0.9]],
-    visual: `${[['Fantasy', 9], ['Mystery', 6], ['Graphic novels', 7]].map(([g, n]) => `<div class="pcard2" style="font-size:34px;opacity:.4">${g}<span style="margin-left:auto;font:700 38px Mono;letter-spacing:4px">${'|'.repeat(n)}</span></div>`).join('')}
-      <div class="pcard2 pop" style="--d:2.1s;font-size:38px;outline:8px solid ${C.copper};outline-offset:6px">Sports<span style="margin-left:auto;font:700 44px Mono;color:${C.copper}">|</span></div>`,
-  }));
-  S.push(proofScene(ctx, { course: 'Ontario Grade 6 Math', codes: [['D1.2', 'collect qualitative data'], ['D1.6', 'challenging preconceived notions, and drawing conclusions']], why: 'They build the machine behind every “<em class="hl">you might also like</em>”.', truth: 'A recommendation only knows the people in its data.' }));
-  S.push(outroScene(ctx, 'Grade 6 teacher'));
-  return S;
-}
-
-// ---------- Catch Mission Control (Grade 6) ----------
-export function missionVertical(ctx) {
-  const { C } = ctx;
-  const bookSvg = `<svg viewBox="0 0 200 150" width="420" height="315"><rect x="10" y="20" width="180" height="120" rx="12" fill="${C.sage}" stroke="${C.forest}" stroke-width="6"/><rect x="10" y="20" width="26" height="120" rx="8" fill="${C.forest}"/><text x="112" y="74" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="24" fill="${C.forest}">TEXTBOOK</text><text x="112" y="108" text-anchor="middle" font-family="Jakarta" font-weight="700" font-size="20" fill="${C.forest}">Closest: Mercury</text></svg>`;
-  const S = [];
-  S.push(hookScene(ctx, {
-    line1: 'Grade 6s catch', line2: 'an AI being wrong', sub: 'The teacher’s chatbot sounds sure. The textbook disagrees.',
-    extra: '',
-    sfx: [[T + 0.15, 'thud', 0.8]],
-    stage: `<div class="abs ex" style="left:40px;top:30px">Example</div>
-      <div class="abs bubble2" style="left:40px;top:120px;width:880px;font-size:50px"><b>Mission Control</b>Venus is the closest planet to the Sun.</div>
-      <div class="abs slam" style="left:270px;top:560px">${bookSvg}</div>
-      <div class="abs stamp" style="left:300px;top:390px">WRONG</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 6,
-    lines: [['The teacher builds the bot.', 0.1], ['Sets its limits.', 0.6], ['Pairs get ten questions.', 1.3], ['And one textbook.', 2.6, 'cop']],
-    sfx: [[0.4, 'pop'], [1.0, 'snap', 0.8], ...ticks(1.6, 5, 0.14, 'flick')],
-    visual: `<div class="bubble2 pop" style="--d:.4s"><b>Mission Control · teacher’s bot</b>Space unit only. Students use it in class.</div>
-      <div class="chip2 pop" style="--d:1s;justify-self:start;background:${C.sage};color:${C.forest}">Teacher limits on</div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">${Array.from({ length: 10 }, (_, i) => `<div class="pcard2 drop" style="--d:${1.6 + i * 0.07}s;font-size:30px;justify-content:center">Q${i + 1}</div>`).join('')}</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 9.4,
-    lines: [['Check every answer.', 0.1], ['Correct, wrong, or couldn’t check.', 0.7, 'cop']],
-    sfx: [[1.6, 'pop'], [2.5, 'tick', 1], [3.4, 'pop'], [4.3, 'thud', 0.7], [5.2, 'pop'], [6.1, 'pop', 0.7]],
-    visual: `<div class="ex fade" style="--d:.4s">Example</div>
-      ${[['Mars has two moons.', 'y', '✓'], ['Venus is the closest planet to the Sun.', 'n', '✗'], ['There may be ice under Mars’s surface.', 'q', '?']].map(([a, m, g], i) => `<div class="row2 up" style="--d:${1.5 + i * 1.8}s"><div class="bubble2" style="flex:1;font-size:34px"><b>Mission Control</b>${a}</div><div class="mk ${m} pop" style="--d:${2.4 + i * 1.8}s">${g}</div></div>`).join('')}`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 7,
-    lines: [['Then write the class trust rules.', 0.1]],
-    sfx: [[0.9, 'snap', 0.9], [1.9, 'snap', 0.9], [2.9, 'snap', 1.0], [3.4, 'chime', 0.8]],
-    visual: `<div class="ex fade" style="--d:.4s">Example rules</div>
-      ${['Check names and numbers.', 'Ask it the same thing two ways.', 'If you can’t check it, don’t use it.'].map((r, i) => `<div class="pcard2 pop" style="--d:${0.9 + i}s;font-size:40px;${i === 2 ? `background:${C.sage}` : ''}"><span style="font:800 40px Mono;color:${C.copper}">${i + 1}</span>${r}</div>`).join('')}`,
-  }));
-  S.push(proofScene(ctx, { course: 'Ontario Grade 6 Science', codes: [['E2.1', 'identify components of the solar system']], why: 'Confident is <em class="hl">not</em> the same as correct.', truth: 'Check before you trust. Every time.' }));
-  S.push(outroScene(ctx, 'Grade 6 teacher'));
-  return S;
-}
-
-// ---------- Defend Your Data, Live (Grade 9) ----------
-export function defendVertical(ctx) {
-  const { C } = ctx;
-  const bars = (heights, d0, w = 180) => heights.map((h, i) => `<div class="abs" style="left:${110 + i * (w + 60)}px;bottom:120px;width:${w}px;height:${h}px;background:${C.sage};border:5px solid ${C.forest};border-bottom:0;border-radius:10px 10px 0 0;transform-origin:bottom;animation:grow .45s cubic-bezier(.3,1.3,.5,1) ${d0 + i * 0.2}s both"></div>`).join('');
-  const S = [];
-  S.push(hookScene(ctx, {
-    line1: 'Grade 9 science', line2: 'no AI has seen', sub: 'Measure the schoolyard. Graph it by hand. Defend it live.',
-    extra: `@keyframes grow{from{transform:scaleY(0)}}
-.claim{left:60px;top:40px;width:840px;font-size:40px;animation:wob .5s ease ${T}s both}@keyframes wob{25%{transform:rotate(-3deg) translateX(-14px)}55%{transform:rotate(2deg) translateX(10px)}}
-.qb{position:absolute;padding:16px 26px;border-radius:30px;background:${C.forest};color:${C.oat};font:800 34px Jakarta}
-.qa{left:-400px;top:220px;animation:qa .35s cubic-bezier(.5,0,.9,.6) ${T - 0.3}s both}@keyframes qa{to{transform:translateX(450px)}}
-.qb2{right:-420px;top:310px;animation:qb2 .35s cubic-bezier(.5,0,.9,.6) ${T - 0.25}s both}@keyframes qb2{to{transform:translateX(-470px)}}
-.qc{left:-420px;top:400px;animation:qa .35s cubic-bezier(.5,0,.9,.6) ${T - 0.2}s both}`,
-    sfx: [[0.15, 'tick'], [0.35, 'tick'], [0.55, 'tick']],
-    stage: `<div class="abs ex" style="left:60px;top:960px">Example data</div>
-      ${bars([380, 250, 120], 0.1)}<div class="abs" style="left:90px;right:90px;bottom:115px;height:6px;background:${C.forest}"></div>
-      <div class="abs pcard2 claim">Our claim: plant cover drops where people walk.</div>
-      <div class="qb qa">Why this claim?</div><div class="qb qb2">What else explains it?</div><div class="qb qc">What would change your mind?</div>
-      ${starburst(C, 'WHY?', { x: 540, y: 470, w: 380, fs: 48 })}`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 6,
-    lines: [['Pick three sites.', 0.1], ['Measure one thing.', 0.6], ['Plant cover, soil temperature or insects.', 1.3, 'sub'], ['No devices.', 2.6, 'cop']],
-    sfx: [[0.5, 'drop'], [0.8, 'drop'], [1.1, 'drop'], ...ticks(1.8, 6, 0.15, 'tick')],
-    visual: `<div style="position:relative;height:720px;background:#EFEBDF;border-radius:26px;overflow:hidden">${[['Field', 120, 140], ['Edge', 520, 300], ['Path', 260, 470]].map(([n, x, y], i) => `<div class="abs drop" style="--d:${0.5 + i * 0.3}s;left:${x}px;top:${y}px;display:grid;justify-items:center;gap:8px"><svg viewBox="0 0 24 24" width="110" height="110"><path d="M12 22s7-7.2 7-12a7 7 0 00-14 0c0 4.8 7 12 7 12z" fill="${C.copper}" stroke="${C.forest}" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><span class="chip2">${n}</span></div>`).join('')}</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 9.4,
-    lines: [['Graph it by hand, in class.', 0.1], ['Write one claim.', 3.4, 'cop']],
-    sfx: [[1.2, 'tick'], [1.45, 'tick'], [1.7, 'tick'], [3.8, 'snap', 1.0]],
-    extra: `@keyframes grow{from{transform:scaleY(0)}}`,
-    visual: `<div class="ex fade" style="--d:.4s">Example data</div>
-      <div style="position:relative;height:620px">${bars([480, 320, 150], 1.1, 200)}<div class="abs" style="left:80px;right:80px;bottom:115px;height:6px;background:${C.forest}"></div><div class="abs" style="left:110px;bottom:50px;display:flex;gap:60px;font:700 34px Jakarta;color:${C.mute}"><span style="width:200px;text-align:center">Field</span><span style="width:200px;text-align:center">Edge</span><span style="width:200px;text-align:center">Path</span></div></div>
-      <div class="pcard2 pop" style="--d:3.7s;font-size:38px;background:${C.sage}">Our claim: plant cover drops where people walk.</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 7,
-    lines: [['Then defend it. Live.', 0.1], ['Five minutes of questions from the class.', 0.8, 'sub']],
-    sfx: [[1.4, 'pop'], [2.2, 'pop'], [3.0, 'pop'], ...ticks(3.6, 3, 1, 'tick', 0.6)],
-    visual: `<div class="pcard2 pop" style="--d:.2s;justify-self:center;font:800 120px Mono;padding:20px 50px">5:00</div>
-      ${['Why this claim?', 'What else could explain it?', 'What would change your mind?'].map((q, i) => `<div class="chip2 pop" style="--d:${1.4 + i * 0.8}s;justify-self:${['start', 'center', 'end'][i]};font-size:40px">${q}</div>`).join('')}`,
-  }));
-  S.push(proofScene(ctx, { course: 'Ontario Grade 9 Science (SNC1W)', codes: [['A1.2', 'apply a scientific experimentation process'], ['B2.4', 'biodiversity, air and water quality, soil health']], why: 'Measured, graphed and defended <em class="hl">in the room</em>.', truth: 'No model has seen this data. Only students can explain it.' }));
-  S.push(outroScene(ctx, 'Grade 9 science teacher'));
-  return S;
-}
-
-// ---------- Fact-Check the Civic Bot (Grade 10) ----------
+// ---------- #02 Fact-Check the Civic Bot (Grade 10) ----------
 export function civicVertical(ctx) {
   const { C } = ctx;
-  const doc = `<svg viewBox="0 0 160 200" width="320" height="400"><path d="M10 10h100l40 40v140H10z" fill="#fff" stroke="${C.forest}" stroke-width="6" stroke-linejoin="round"/><path d="M110 10v40h40" fill="none" stroke="${C.forest}" stroke-width="6"/><text x="80" y="90" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="20" fill="${C.forest}">COUNCIL</text><text x="80" y="114" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="20" fill="${C.forest}">MINUTES</text><path d="M30 140h100M30 160h80" stroke="${C.sage}" stroke-width="8" stroke-linecap="round"/></svg>`;
-  const S = [];
-  S.push(hookScene(ctx, {
-    line1: 'Grade 10s', line2: 'fact-check a chatbot', sub: 'A real local issue. Real sources. Real gaps.',
-    sfx: [[T + 0.15, 'thud', 0.8]],
-    stage: `<div class="abs ex" style="left:40px;top:30px">Example issue</div>
-      <div class="abs bubble2" style="left:40px;top:110px;width:880px;font-size:50px"><b>Chatbot · bike lane on Main Street</b>It will remove all parking.</div>
-      <div class="abs slam" style="left:320px;top:520px">${doc}</div>
-      <div class="abs stamp" style="left:300px;top:390px">WRONG</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 6,
-    lines: [['Pick a live local issue.', 0.1], ['Ask a chatbot who wants what.', 0.6], ['Paste the answer in.', 1.3], ['Now check it.', 2.6, 'cop']],
-    sfx: [[0.5, 'drop'], [1.2, 'pop'], [1.9, 'snap', 0.8]],
-    visual: `<div class="ex fade" style="--d:.4s">Example</div>
-      <div class="chip2 drop" style="--d:.5s;justify-self:start">Main Street bike lane</div>
-      <div class="bubble2 pop" style="--d:1.2s;font-size:36px"><b>Chatbot</b>Council approved the plan. It will remove all parking. Cyclists and drivers are the groups affected.</div>`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 9.4,
-    lines: [['Every claim gets a source.', 0.1], ['And a verdict.', 0.7, 'cop']],
-    sfx: [[1.6, 'pop'], [2.4, 'tick', 1], [3.4, 'pop'], [4.2, 'thud', 0.7], [5.2, 'pop'], [6.0, 'pop', 0.8]],
-    visual: `<div class="ex fade" style="--d:.4s">Example</div>
-      ${[['Council approved the plan', 'Source: council minutes', 'y', '✓'], ['It will remove all parking', 'The city’s report says some', 'n', '✗'], ['Only cyclists and drivers are affected', 'Missing: local businesses', 'q', '?']].map(([c, s, m, g], i) => `<div class="row2 up" style="--d:${1.5 + i * 1.8}s"><div class="pcard2" style="display:grid;gap:6px;font-size:34px">${c}<small>${s}</small></div><div class="mk ${m} pop" style="--d:${2.3 + i * 1.8}s">${g}</div></div>`).join('')}`,
-  }));
-  S.push(linesScene(ctx, {
-    seconds: 7,
-    lines: [['Find who it left out.', 0.1], ['Then propose two actions.', 2.4, 'cop']],
-    sfx: [[0.9, 'snap', 1.0], [3.2, 'pop'], [3.8, 'pop'], [4.6, 'chime', 0.8]],
-    visual: `<div class="pcard2 pop" style="--d:.9s;font-size:38px;outline:8px solid ${C.copper};outline-offset:6px">Local businesses spoke at council</div>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:20px"><span class="chip2 pop" style="--d:3.2s;font-size:40px">Speak at council</span><span class="chip2 pop" style="--d:3.8s;font-size:40px;background:${C.sage};color:${C.forest}">Run a school survey</span></div>`,
-  }));
-  S.push(proofScene(ctx, { course: 'Ontario Grade 10 Civics (CHV2O)', codes: [['C1.5', 'applying related digital literacy and critical-thinking skills'], ['C2.1', 'including how it is viewed by different groups'], ['C2.2', 'propose different courses of action']], why: 'AI gives the first draft. Students <em class="hl">prove</em> what holds up.', truth: 'A chatbot’s answer is a starting point, not a source.' }));
-  S.push(outroScene(ctx, 'civics teacher'));
-  return S;
+  const n = 2, T = 1.35;
+  return [
+    hookScene(ctx, {
+      n, seconds: 4.2, kicker: 'Grade 10 Civics · CHV2O', line1: 'Fact-check', line2: 'the chatbot', sub: 'A real local issue. Real sources. Real gaps.',
+      sfx: [[0.55, 'paper', 0.8], [T, 'hit', 1.0], [T + 0.05, 'click', 0.8]],
+      extra: `.civ .st{position:absolute;left:46px;right:46px}`,
+      stage: `<div class="punch civ" style="--t:${T}s;position:absolute;inset:0">
+        <div class="st ex" style="top:40px">Example issue · Main Street bike lane</div>
+        <div class="st" style="top:90px">${chat('Chatbot', 'It will remove <span class="strike" style="--d:' + T + 's">all parking</span>.', 0.05)}</div>
+        <div class="st" style="top:420px">${doc('City report · Main Street', `${bars(2)}<div class="line"><span class="hl2" style="--d:${T - 0.2}s">Some street parking will be removed.</span></div>${bars(2)}`, 0.45)}</div>
+        ${hairlines(520, 300, T)}${bigWord('WRONG.', { x: 40, y: 740, t: T + 0.05, size: 190 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 5.6, lines: [['Pick a live local issue.', 0.05], ['Ask a chatbot who wants what.', 0.25], ['Then check every claim.', 0.45, true]],
+      sfx: [[0.8, 'click', 0.6], [1.0, 'click', 0.5], [1.2, 'click', 0.5], [2.2, 'paper', 0.7]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example</div>
+        ${card(`<div style="padding:26px 30px;font:500 28px/1.5 Mono;color:#1F3D2C"><span style="color:#C4632A">&gt;</span> Summarize the Main Street bike lane debate. Who supports it, who opposes it, and why?</div>`, { d: 0.7 })}
+        ${chat('Chatbot', '<span style="font-size:34px;line-height:1.35">Council approved the plan. It will remove all parking. Cyclists and drivers are the groups affected.</span>', 2.0)}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 9, lines: [['Every claim gets a source.', 0.05], ['And a verdict.', 0.3, true]],
+      sfx: [[1.2, 'paper', 0.5], [1.9, 'click', 0.9], [3.0, 'paper', 0.5], [3.7, 'hit', 0.5], [4.8, 'paper', 0.5], [5.5, 'click', 0.9]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example</div>
+        ${vrow({ t: 'Council approved the plan.', s: 'Source: council minutes', v: 'y', label: 'Correct', d: 1.2 }, C)}
+        ${vrow({ t: 'It will remove all parking.', s: 'City report says some', v: 'n', label: 'Wrong', d: 3.0 }, C)}
+        ${vrow({ t: 'Cyclists and drivers are the groups affected.', s: 'Missing: local businesses', v: 'q', label: 'Missing', d: 4.8, hi: true }, C)}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6.6, label: ['Missing perspectives', 0.1], lines: [['Find who it left out.', 0.2], ['Then propose action.', 2.6, true]],
+      sfx: [[0.8, 'paper', 0.7], [1.4, 'swell', 0.5], [3.2, 'click', 0.8], [3.6, 'click', 0.8], [4.2, 'chime', 0.6]],
+      visual: `${doc('Council minutes · delegations', `${bars(1)}<div class="line"><span class="hl2" style="--d:1.5s">Local business owners spoke against the plan.</span></div>${bars(2)}`, 0.7)}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">${card(`<div style="padding:26px;font:700 34px/1.2 Jakarta;color:#1F3D2C">Speak at council</div>`, { d: 3.1 })}${card(`<div style="padding:26px;font:700 34px/1.2 Jakarta;color:#1F3D2C">Run a school survey</div>`, { d: 3.5 })}</div>`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 10 Civics (CHV2O)', codes: [['C1.5', 'applying related digital literacy and critical-thinking skills'], ['C2.1', 'including how it is viewed by different groups'], ['C2.2', 'propose different courses of action']], why: 'AI gives the first draft. Students <span class="hl2" style="--d:3s">prove</span> what holds up.', truth: 'A chatbot’s answer is a starting point, not a source.' }),
+    outroScene(ctx, 'civics teacher'),
+  ];
+}
+
+// ---------- #03 Be the Recommender (Grades 5-7) ----------
+export function recommenderVertical(ctx) {
+  const { C } = ctx;
+  const n = 3, T = 1.5;
+  const av = (x, letter, tagline, d) => `<div class="abs rise" style="--d:${d}s;position:absolute;left:${x}px;top:560px;width:260px;display:grid;justify-items:center;gap:14px">
+    <div style="width:150px;height:150px;border-radius:50%;background:${C.sage};border:1px solid rgba(31,61,44,.15);display:grid;place-items:center;font:800 64px Jakarta;color:${C.forest}">${letter}</div>
+    <div style="font:500 19px/1.3 Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.mute};text-align:center">${tagline}</div></div>`;
+  const path = (x2, d, cls = '') => `<path class="draw ${cls}" style="--d:${d}s" d="M476 250 C 476 380, ${x2} 400, ${x2} 545" fill="none" stroke="${C.forest}" stroke-width="3" stroke-dasharray="6 9"/>`;
+  return [
+    hookScene(ctx, {
+      n, seconds: 4.4, kicker: 'Grade 6 Math · Data', line1: 'Who did the', line2: 'algorithm forget?', sub: 'Grade 6s build a recommender by hand. Then they test it.',
+      sfx: [[0.55, 'click', 0.6], [0.95, 'click', 0.6], [T, 'hit', 0.9], [T + 0.1, 'click', 0.8]],
+      extra: `.draw{stroke-dashoffset:400;animation:draw .5s ${EASE} var(--d) both}@keyframes draw{from{stroke-dashoffset:400;opacity:0}to{stroke-dashoffset:0;opacity:1}}`,
+      stage: `<div class="punch" style="--t:${T}s;position:absolute;inset:0">
+        <div style="position:absolute;left:46px;right:46px;top:44px">${card(`<div style="padding:26px 30px;display:grid;gap:10px"><span class="tag"><i></i>The rule · example</span><span style="font:700 36px/1.25 Jakarta;color:${C.forest}">If you liked a dragon book, you’ll like more fantasy.</span></div>`, { d: 0 })}</div>
+        <svg style="position:absolute;inset:0" width="952" height="1000">${path(180, 0.3)}${path(476, 0.7)}${path(772, T - 0.25)}</svg>
+        ${av(50, 'A', 'Fantasy fan', 0.1)}${av(346, 'B', 'Reads everything', 0.15)}${av(642, 'C', 'Sports comics only', 0.2)}
+        <div style="position:absolute;left:115px;top:800px">${verdict('y', 'Match', 0.75)}</div><div style="position:absolute;left:410px;top:800px">${verdict('y', 'Match', 1.15)}</div><div style="position:absolute;left:715px;top:800px">${verdict('n', 'Miss', T)}</div>
+        ${hairlines(772, 640, T, 10)}${bigWord('MISS.', { x: 40, y: 850, t: T + 0.05, size: 150 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6, lines: [['Survey the class.', 0.05], ['Write the rule on paper.', 0.25], ['You’re the algorithm.', 0.45, true]],
+      extra: `.meter{height:16px;border-radius:8px;background:#ECE8DD;overflow:hidden}.meter i{display:block;height:100%;border-radius:8px;background:${C.forest};transform-origin:left;animation:grow .9s ${EASE} var(--d) both}@keyframes grow{from{transform:scaleX(0)}}`,
+      sfx: [[0.9, 'swell', 0.5], [1.0, 'click', 0.4], [1.2, 'click', 0.4], [1.4, 'click', 0.4], [1.6, 'click', 0.4]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example survey · favourite books and games</div>
+        ${card(`<div style="padding:30px;display:grid;gap:26px">${[['Fantasy', 0.9], ['Mystery', 0.62], ['Graphic novels', 0.74], ['Sports', 0.08]].map(([g, w], i) => `<div style="display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:center"><span style="font:700 34px Jakarta;color:${C.forest}">${g}</span><div class="meter"><i style="width:${w * 100}%;--d:${1 + i * 0.2}s;${g === 'Sports' ? `background:${C.copper}` : ''}"></i></div></div>`).join('')}</div>`, { d: 0.7 })}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 8.4, lines: [['Test it on three classmates.', 0.05], ['Record what happens.', 0.3, true]],
+      sfx: [[1.2, 'paper', 0.5], [1.9, 'click', 0.9], [2.6, 'paper', 0.5], [3.3, 'click', 0.9], [4.0, 'paper', 0.5], [4.7, 'hit', 0.45]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example</div>
+        ${vrow({ t: 'Classmate A', s: 'Loved it', v: 'y', label: 'Match', d: 1.2 }, C)}${vrow({ t: 'Classmate B', s: 'Liked it', v: 'y', label: 'Match', d: 2.6 }, C)}${vrow({ t: 'Classmate C', s: 'Only reads sports comics', v: 'n', label: 'Miss', d: 4.0, hi: true }, C)}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6.6, label: ['Training data bias', 0.1], lines: [['Find out why.', 0.2], ['Almost no sports fans', 1.0, true], ['in the data.', 1.15, true]],
+      sfx: [[0.6, 'swell', 0.6], [2.2, 'click', 0.8], [3.4, 'chime', 0.6]],
+      visual: `${card(`<div style="padding:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:end;height:420px">${[['Fantasy', 0.9], ['Mystery', 0.62], ['Graphic', 0.74], ['Sports', 0.08]].map(([g, h], i) => `<div style="display:grid;gap:14px;justify-items:center;align-self:end"><div style="width:100%;height:${h * 300}px;border-radius:12px 12px 4px 4px;background:${i === 3 ? C.copper : C.sage};${i === 3 ? '' : `border:1px solid rgba(31,61,44,.12)`};transform-origin:bottom;animation:growy .9s ${EASE} ${0.4 + i * 0.15}s both"></div><span style="font:600 20px Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.mute}">${g}</span></div>`).join('')}</div>`, { d: 0.3 })}
+        <style>@keyframes growy{from{transform:scaleY(0)}}</style>
+        ${card(`<div style="padding:24px 28px;font:500 italic 38px/1.3 Newsreader;color:${C.forest}">Every suggestion comes from data and a rule someone chose.</div>`, { d: 2.2 })}`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 6 Math', codes: [['D1.2', 'collect qualitative data'], ['D1.6', 'challenging preconceived notions, and drawing conclusions']], why: 'They build the machine behind every <span class="hl2" style="--d:3s">“you might also like.”</span>', truth: 'A recommendation only knows the people in its data.' }),
+    outroScene(ctx, 'Grade 6 teacher'),
+  ];
+}
+
+// ---------- #04 Defend Your Data, Live (Grade 9) ----------
+export function defendVertical(ctx) {
+  const { C } = ctx;
+  const n = 4, T = 1.45;
+  const chart = (d0, h = 460) => `<div style="position:relative;height:${h}px">
+      <svg style="position:absolute;inset:0" width="100%" height="${h}"><path class="axis" style="--d:${d0}s" d="M60 20 V${h - 70} H860" fill="none" stroke="${C.forest}" stroke-width="3" stroke-linecap="round"/></svg>
+      ${[0.82, 0.55, 0.24].map((v, i) => `<div style="position:absolute;left:${130 + i * 250}px;bottom:72px;width:160px;height:${v * (h - 110)}px;border-radius:14px 14px 3px 3px;background:${C.sage};border:1px solid rgba(31,61,44,.14);transform-origin:bottom;animation:growy .9s ${EASE} ${d0 + 0.3 + i * 0.18}s both"></div><div style="position:absolute;left:${130 + i * 250}px;width:160px;bottom:24px;text-align:center;font:600 20px Mono;letter-spacing:.1em;text-transform:uppercase;color:${C.mute}">${['Field', 'Edge', 'Path'][i]}</div>`).join('')}</div>`;
+  const css = `.axis{stroke-dasharray:1400;stroke-dashoffset:1400;animation:axis .9s ${EASE} var(--d) forwards}@keyframes axis{to{stroke-dashoffset:0}}@keyframes growy{from{transform:scaleY(0)}}`;
+  return [
+    hookScene(ctx, {
+      n, seconds: 4, kicker: 'Grade 9 Science · SNC1W', line1: 'No AI', line2: 'in the schoolyard', sub: 'Measure it. Graph it by hand. Defend it live.',
+      extra: css,
+      sfx: [[0.3, 'click', 0.5], [0.6, 'click', 0.5], [0.9, 'swell', 0.6], [T, 'hit', 0.95]],
+      stage: `<div class="punch" style="--t:${T}s;position:absolute;inset:0;padding:44px 46px;display:grid;gap:24px;align-content:start">
+        ${card(`<div style="padding:24px 28px;display:grid;gap:8px"><span class="tag"><i></i>Our claim · example data</span><span style="font:700 36px/1.25 Jakarta;color:${C.forest}">Plant cover drops where people walk.</span></div>`, { d: 0 })}
+        ${chart(0.1, 440)}
+        <div style="display:flex;flex-wrap:wrap;gap:12px">${['Why this claim?', 'What else could explain it?', 'What would change your mind?'].map((q, i) => `<span class="ml rise" style="--d:${0.75 + i * 0.18}s;font-size:20px">${q}</span>`).join('')}</div>
+        ${hairlines(700, 120, T, 10)}${bigWord('WHY?', { x: 470, y: 200, t: T + 0.05, size: 150 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 5.6, lines: [['Pick three sites.', 0.05], ['Measure one thing.', 0.25], ['No devices.', 0.45, true]],
+      extra: `.route{stroke-dasharray:14 12;stroke-dashoffset:600;animation:route 1.4s ${EASE} 1.2s forwards}@keyframes route{to{stroke-dashoffset:0}}`,
+      sfx: [[0.9, 'click', 0.6], [1.15, 'click', 0.6], [1.4, 'click', 0.6], [1.6, 'swell', 0.5]],
+      visual: `${card(`<div style="position:relative;height:640px;background:linear-gradient(180deg,#f6f3ea,#eee9dd);border-radius:24px;overflow:hidden">
+        <svg style="position:absolute;inset:0" width="100%" height="640"><path class="route" d="M210 170 C 420 160, 600 250, 700 340 S 520 520, 330 490" fill="none" stroke="${C.forest}" stroke-width="3" opacity=".5"/></svg>
+        ${[['Field', 160, 90], ['Edge', 650, 260], ['Path', 280, 410]].map(([t, x, y], i) => `<div class="rise" style="--d:${0.9 + i * 0.25}s;position:absolute;left:${x}px;top:${y}px;display:grid;justify-items:center;gap:8px">${ico('pin', 86, C.copper, 1.6)}<span class="ml" style="font-size:20px">${t}</span></div>`).join('')}
+        <div style="position:absolute;left:30px;bottom:24px" class="ex">Plant cover · soil temperature · insect counts</div></div>`, { d: 0.6 })}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 8.4, lines: [['Graph it by hand.', 0.05], ['Write one claim.', 2.9, true]],
+      extra: css,
+      sfx: [[0.6, 'paper', 0.5], [1.1, 'click', 0.5], [1.3, 'click', 0.5], [1.5, 'click', 0.5], [3.4, 'paper', 0.7]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example data</div>${card(chart(0.6, 520), { d: 0.5, style: 'padding:24px' })}
+        ${card(`<div style="padding:26px 30px;font:700 38px/1.25 Jakarta;color:${C.forest}"><span class="hl2" style="--d:3.8s">Plant cover drops where people walk.</span></div>`, { d: 3.3 })}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6.6, label: ['Human-only evidence', 0.1], lines: [['Then defend it.', 0.2], ['Live, for five minutes.', 0.45, true]],
+      extra: `.clock span{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:tick 1s steps(1) var(--d) both}.clock span:last-child{animation:tickl .1s steps(1) var(--d) forwards}@keyframes tick{0%{opacity:1}99%{opacity:1}100%{opacity:0}}@keyframes tickl{to{opacity:1}}`,
+      sfx: [[0.7, 'click', 0.7], [1.7, 'click', 0.7], [2.7, 'click', 0.7], [1.4, 'paper', 0.4], [2.2, 'paper', 0.4], [3.0, 'paper', 0.4]],
+      visual: `${card(`<div class="clock" style="position:relative;height:240px;font:600 150px/1 Mono;color:${C.forest};letter-spacing:.04em">${['5:00', '4:59', '4:58', '4:57'].map((t, i) => `<span style="--d:${0.6 + i}s">${t}</span>`).join('')}</div>`, { d: 0.5 })}
+        ${['Why this claim?', 'What else could explain it?', 'What would change your mind?'].map((q, i) => card(`<div style="padding:22px 28px;display:flex;gap:16px;align-items:center;font:700 34px/1.2 Jakarta;color:${C.forest}">${ico('chat', 30, C.copper, 1.8)}${q}</div>`, { d: 1.4 + i * 0.8 })).join('')}`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 9 Science (SNC1W)', codes: [['A1.2', 'apply a scientific experimentation process'], ['B2.4', 'biodiversity, air and water quality, soil health'], ['B2.5', 'explain the effects of various human activities']], why: 'Measured, graphed and defended <span class="hl2" style="--d:3s">in the room</span>.', truth: 'No model was in the schoolyard, and no model can take live questions.' }),
+    outroScene(ctx, 'Grade 9 science teacher'),
+  ];
+}
+
+// ---------- #05 Teach the Sorting Machine (Grades 2-3) ----------
+export function sortingVertical(ctx) {
+  const { C } = ctx;
+  const n = 5, T = 1.4;
+  const whale = (size = 120, d = 0.1) => `<svg width="${size}" height="${size * 0.62}" viewBox="0 0 120 74" fill="none" stroke="${C.forest}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="ln" style="--d:${d}s" d="M8 44 C 14 26, 40 18, 66 22 C 86 25, 96 34, 98 42 L 112 32 L 108 46 L 116 56 L 100 52 C 90 60, 60 64, 36 60 C 20 58, 10 52, 8 44 Z M78 36 h.01 M46 18 c-2 -6 2 -10 0 -14 M46 18 c 4 -5 8 -6 10 -10"/></svg>`;
+  const tray = (label, x, d, inner = '', hi = false) => `<div class="rise" style="--d:${d}s;position:absolute;left:${x}px;top:470px;width:410px;height:470px;border-radius:26px;background:rgba(255,255,255,.7);border:1px solid rgba(31,61,44,.12);box-shadow:inset 0 2px 0 rgba(255,255,255,.8)${hi ? `,0 0 0 4px ${C.copper}` : ''}"><div style="padding:24px 26px;border-bottom:1px solid rgba(31,61,44,.08);display:flex;justify-content:space-between;align-items:center"><span style="font:800 40px Jakarta;color:${C.forest}">${label}</span><span class="tag">Tray</span></div>${inner}</div>`;
+  const css = `.ln{stroke-dasharray:400;stroke-dashoffset:400;animation:ln 1s ${EASE} var(--d) forwards}@keyframes ln{to{stroke-dashoffset:0}}
+.flyin{animation:flyin ${T - 0.25}s cubic-bezier(.55,0,.25,1) .25s both}@keyframes flyin{from{transform:translate(260px,-420px) rotate(-14deg)}to{transform:translate(0,0) rotate(-3deg)}}`;
+  return [
+    hookScene(ctx, {
+      n, seconds: 4, kicker: 'Grade 2 Science · AI literacy', line1: 'The machine', line2: 'gets it wrong', sub: 'A classmate plays an AI that only knows the examples you show it.',
+      extra: css,
+      sfx: [[0.3, 'swell', 0.6], [T, 'hit', 0.9], [T + 0.05, 'paper', 0.6]],
+      stage: `<div class="punch" style="--t:${T}s;position:absolute;inset:0">
+        <div class="rise" style="--d:0s;position:absolute;left:46px;top:46px;display:flex;gap:18px;align-items:center"><div style="width:96px;height:96px;border-radius:26px;background:${C.forest};display:grid;place-items:center">${ico('spark', 52, C.sage, 1.6)}</div><div style="display:grid;gap:6px"><span class="tag"><i></i>The machine · a classmate</span><span style="font:700 34px Jakarta;color:${C.forest}">Guess: <span class="hl2" style="--d:${T - 0.1}s">has fur</span></span></div></div>
+        ${tray('Has fur', 40, 0.05)}${tray('No fur', 500, 0.1)}
+        <div class="flyin" style="position:absolute;left:78px;top:600px">${card(`<div style="padding:22px 26px;display:flex;gap:18px;align-items:center">${whale(130, 0.2)}<span style="font:800 40px Jakarta;color:${C.forest}">Whale</span></div>`, { d: 0 })}</div>
+        <div style="position:absolute;left:96px;top:820px">${verdict('n', 'Wrong', T + 0.1)}</div>
+        ${hairlines(250, 650, T, 10)}${bigWord('WRONG.', { x: 330, y: 200, t: T + 0.05, size: 120 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 5.6, lines: [['Print animal cards.', 0.05], ['Label fur or no fur.', 0.25], ['A classmate is the Machine.', 0.45, true]],
+      sfx: [[0.9, 'paper', 0.5], [1.15, 'paper', 0.5], [1.4, 'paper', 0.5], [1.65, 'paper', 0.5]],
+      visual: `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">${[['Has fur', ['Bear', 'Cat', 'Rabbit']], ['No fur', ['Frog', 'Fish', 'Snake']]].map(([h, a], j) => card(`<div style="padding:24px;display:grid;gap:14px"><div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(31,61,44,.08)"><span style="font:800 38px Jakarta;color:${C.forest}">${h}</span><span class="tag">Tray</span></div>${a.map((x, i) => `<div class="rise" style="--d:${0.9 + (i * 2 + j) * 0.13}s;padding:16px 18px;border-radius:14px;background:#FAF8F2;border:1px solid rgba(31,61,44,.08);display:flex;justify-content:space-between;font:700 32px Jakarta;color:${C.forest}">${x}<span class="tag" style="font-size:16px">labelled</span></div>`).join('')}</div>`, { d: 0.6 + j * 0.1 })).join('')}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 8.4, label: ['Out-of-distribution', 0.1], lines: [['Test it on animals', 0.2], ['it has never seen.', 0.4, true]],
+      sfx: [[1.3, 'paper', 0.5], [2.0, 'hit', 0.4], [3.2, 'paper', 0.5], [3.9, 'hit', 0.4], [5.4, 'swell', 0.4]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example</div>
+        ${vrow({ t: 'Whale', s: 'Machine guess: has fur', v: 'n', label: 'Wrong', d: 1.3 }, C)}${vrow({ t: 'Fluffy bird', s: 'Machine guess: has fur', v: 'n', label: 'Wrong', d: 3.2 }, C)}
+        ${card(`<div style="padding:24px 28px;font:500 italic 40px/1.3 Newsreader;color:${C.forest}">“It never saw a whale. It needed more examples.”</div>`, { d: 5.2 })}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6.4, lines: [['Add the example it needed.', 0.05], ['Test again.', 2.2, true]],
+      extra: css,
+      sfx: [[0.8, 'paper', 0.7], [2.8, 'paper', 0.5], [3.5, 'chime', 0.7]],
+      visual: `${card(`<div style="padding:24px;display:grid;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(31,61,44,.08)"><span style="font:800 38px Jakarta;color:${C.forest}">No fur</span><span class="tag">Tray</span></div>${['Frog', 'Fish', 'Snake'].map((x) => `<div style="padding:14px 18px;border-radius:14px;background:#FAF8F2;font:700 30px Jakarta;color:${C.forest};opacity:.45">${x}</div>`).join('')}<div class="rise" style="--d:.8s;padding:16px 18px;border-radius:14px;background:${C.sage};display:flex;align-items:center;gap:16px;font:700 32px Jakarta;color:${C.forest}">${whale(80, 0.9)}Whale<span class="tag" style="margin-left:auto">new example</span></div></div>`, { d: 0.3 })}
+        ${vrow({ t: 'Dolphin', s: 'Machine guess: no fur', v: 'y', label: 'Right', d: 2.8 }, C)}`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 2 Science', codes: [['B2.1', 'compare physical characteristics of various animals']], why: 'No screens. AI is the <span class="hl2" style="--d:3s">topic</span>, not the tool.', truth: 'An AI is only as good as the examples people give it.' }),
+    outroScene(ctx, 'Grade 2 teacher'),
+  ];
+}
+
+// ---------- #06 Catch Mission Control (Grade 6) ----------
+export function missionVertical(ctx) {
+  const { C } = ctx;
+  const n = 6, T = 1.45;
+  return [
+    hookScene(ctx, {
+      n, seconds: 4.2, kicker: 'Grade 6 Science · Space', line1: 'Catch the', line2: 'planted error', sub: 'The teacher’s bot hides two mistakes. The textbook finds them.',
+      sfx: [[0.3, 'click', 0.6], [0.7, 'paper', 0.8], [T, 'hit', 0.95]],
+      stage: `<div class="punch" style="--t:${T}s;position:absolute;inset:0;padding:44px 46px;display:grid;gap:22px;align-content:start">
+        <div class="ask rise" style="--d:0s">Which planet is the hottest?</div>
+        ${chat('Mission Control', '<span class="strike" style="--d:' + T + 's">Jupiter</span> is the hottest planet.', 0.2)}
+        ${doc('Textbook · Grade 6 Science', `${bars(1)}<div class="line"><span class="hl2" style="--d:${T - 0.25}s">Venus is the hottest planet.</span></div>${bars(2)}`, 0.6)}
+        ${hairlines(250, 360, T, 10)}${bigWord('WRONG.', { x: 30, y: 760, t: T + 0.05, size: 170 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6, lines: [['Paste our bot prompt.', 0.05], ['It plants two errors.', 0.3, true]],
+      sfx: [[0.9, 'click', 0.5], [1.1, 'click', 0.4], [1.3, 'click', 0.4], [1.5, 'click', 0.4], [1.7, 'click', 0.4], [3.6, 'swell', 0.4]],
+      visual: `${card(`<div style="padding:30px 32px;display:grid;gap:16px;font:500 27px/1.5 Mono;color:${C.forest}"><span class="tag"><i></i>System prompt · Mission Control</span>
+          <span class="rise" style="--d:1s">Grade 6 space unit only. Two sentences per answer.</span>
+          <span class="rise" style="--d:1.4s">Include <span class="hl2" style="--d:2s">exactly two factual errors</span>, stated as confidently as the true answers.</span>
+          <span class="rise" style="--d:1.8s">Never reveal which ones.</span></div>`, { d: 0.6 })}
+        <div class="fadein" style="--d:3.4s;justify-self:start"><span class="ml">${ico('doc', 22, C.sage, 2)}Free on the lesson page</span></div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 8.4, lines: [['Pairs check every answer.', 0.05], ['Correct, wrong, or can’t check.', 0.3, true]],
+      sfx: [[1.2, 'paper', 0.5], [1.9, 'click', 0.9], [2.8, 'paper', 0.5], [3.5, 'hit', 0.45], [4.4, 'paper', 0.5], [5.1, 'click', 0.8]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example answers</div>
+        ${vrow({ t: 'Mars has two moons.', s: 'Textbook: yes', v: 'y', label: 'Correct', d: 1.2 }, C)}${vrow({ t: 'Jupiter is the hottest planet.', s: 'Textbook: Venus', v: 'n', label: 'Wrong', d: 2.8, hi: true }, C)}${vrow({ t: 'There may be ice under Mars’s surface.', s: 'Not in our textbook', v: 'q', label: 'Can’t check', d: 4.4 }, C)}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 6.4, label: ['Verify before you trust', 0.1], lines: [['Write the class trust rules.', 0.2]],
+      sfx: [[0.9, 'paper', 0.6], [1.6, 'paper', 0.6], [2.3, 'paper', 0.6], [2.8, 'chime', 0.6]],
+      visual: `<div class="ex fadein" style="--d:.5s">Example rules</div>${['Check names and numbers.', 'Ask it the same thing two ways.', 'If you can’t check it, don’t use it.'].map((r, i) => card(`<div style="padding:26px 30px;display:flex;gap:22px;align-items:baseline"><span style="font:600 30px Mono;color:${C.copper}">0${i + 1}</span><span style="font:700 38px/1.25 Jakarta;color:${C.forest}">${i === 2 ? `<span class="hl2" style="--d:3s">${r}</span>` : r}</span></div>`, { d: 0.9 + i * 0.7 })).join('')}`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 6 Science', codes: [['E2.1', 'identify components of the solar system']], why: 'Confident is <span class="hl2" style="--d:3s">not</span> the same as correct.', truth: 'Check before you trust. Every time.' }),
+    outroScene(ctx, 'Grade 6 teacher'),
+  ];
 }

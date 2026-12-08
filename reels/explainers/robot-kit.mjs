@@ -24,9 +24,9 @@ export function robotKit({ C, P, cell }) {
 .token{position:absolute;left:0;top:0;width:${TOK}px;height:${TOK}px;transform-origin:${TOK / 2}px ${TOK / 2}px}
 .nose{position:absolute;left:50%;top:-13px;margin-left:-12px;border:12px solid transparent;border-bottom:15px solid ${C.ink};border-top:0}
 .cards{display:grid;gap:${P ? 10 : 9}px;align-content:start}
-.ccard{--hl:999s;display:flex;align-items:center;gap:12px;padding:${P ? '10px 14px' : '9px 14px'};border-radius:11px;background:#fff;border:3px solid ${C.ink};box-shadow:0 4px 0 ${C.ink};font:700 ${P ? 23 : 20}px Mono;animation:lit .45s ease calc(var(--hl) * var(--k,1)) both}
-.ccard svg{width:24px;height:24px;fill:none;stroke:${C.ink};stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@keyframes lit{0%{background:#fff}30%{background:${C.sage};transform:translateX(12px)}100%{background:#F1F6E8;transform:none}}
+.ccard{--hl:999s;display:flex;align-items:center;gap:12px;padding:${P ? '13px 16px' : '10px 14px'};border-radius:14px;background:#fff;border:1px solid rgba(31,61,44,.12);box-shadow:0 1px 1px rgba(31,61,44,.05),0 8px 18px -10px rgba(31,61,44,.28);font:600 ${P ? 22 : 19}px Mono;letter-spacing:.06em;color:${C.ink};animation:lit .45s ease calc(var(--hl) * var(--k,1)) both}
+.ccard svg{width:22px;height:22px;fill:none;stroke:${C.copper};stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes lit{0%{background:#fff}30%{background:${C.sage};transform:translateX(8px)}100%{background:#F2F7EA;transform:none}}
 .burst{position:absolute;z-index:4;font:800 ${P ? 46 : 40}px Jakarta;color:#fff;background:${C.copper};border:4px solid ${C.ink};border-radius:16px;padding:8px 18px;transform:rotate(-8deg);white-space:nowrap}
 .burst.ok{background:${C.ink};color:${C.sage}}`;
 

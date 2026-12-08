@@ -139,12 +139,13 @@ const page = (fontCss, body, { k = 1, extra = '' } = {}) =>
 
 const brand = (d = 0.05) => `<div class="brandbar fade" style="--d:${d}s">${logo(C.oat, { size: P ? 72 : 60, build: true, delay: d })}Growthway</div>`;
 // The vertical end card: copper share prompt, the logo building in the centre, the free-lesson line.
-function verticalOutro(shareTo) {
-  return `<div class="scene dark outro" style="gap:46px">
-      <div class="prompt up" style="--d:.15s">Send to a ${esc(shareTo)}</div>
-      <div class="pop" style="--d:.3s">${logo(C.oat, { size: 260, build: true, delay: 0.35 })}</div>
-      <div class="cta up" style="--d:1.4s">The full lesson is free.</div>
-      <div class="url up" style="--d:1.8s">growthway.ca/projects</div></div>`;
+function verticalOutro(shareTo, { fast = false } = {}) {
+  const d = fast ? [0.05, 0.1, 0.15, 0.85, 1.05] : [0.15, 0.3, 0.35, 1.4, 1.8];
+  return `<div class="scene dark outro" style="gap:${fast ? 38 : 46}px">
+      <div class="prompt up" style="--d:${d[0]}s">Send to a ${esc(shareTo)}</div>
+      <div class="pop" style="--d:${d[1]}s">${logo(C.oat, { size: fast ? 220 : 260, build: true, delay: d[2] })}</div>
+      <div class="cta up" style="--d:${d[3]}s">The full lesson is free.</div>
+      <div class="url up" style="--d:${d[4]}s">growthway.ca/projects</div></div>`;
 }
 // A faint Growthway Projects lockup that stays in the corner, so a swipe-away still sees the brand.
 const lockup = () => `<div class="lockup">${logo(C.forest, { size: 40 })}Growthway Projects</div>`;

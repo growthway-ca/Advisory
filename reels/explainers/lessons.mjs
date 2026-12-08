@@ -191,17 +191,17 @@ export const LESSONS = {
   'ex-mission-control-bot': {
     vertical: missionVertical,
     vhook: "Grade 6s catch an AI <em>being confidently wrong</em>", shareTo: "Grade 6 teacher",
-    vsteps: ["Quiz the teacher’s bot.", "Check every answer.", "Write the trust rules."],
+    vsteps: ["The teacher plants two errors.", "Check every answer.", "Write the trust rules."],
     tier: 'engage', glyph: 'science', mood: 'bright',
     title: 'Catch Mission Control',
     gradeText: 'Grade 6', subject: 'Science',
-    hook: 'Pairs quiz the teacher’s space chatbot, check every answer, and write the rules for when to trust it.',
+    hook: 'The teacher plants two errors in a space chatbot. Pairs check every answer to catch them.',
     facts: ['1 to 2 hours', 'Teacher’s chatbot', 'AI-productive'],
     courseLine: 'Ontario Grade 6 Science and Technology · Space',
     expectations: [{ code: 'E2.1', course: 'Grade 6 Science and Technology', quote: '[[identify components of the solar system]], including the Sun, Earth and other planets, natural satellites, comets, asteroids, and meteoroids, and describe their main physical characteristics' }],
-    goal: ['Students test an AI tool against trusted sources,', 'and learn that [[a confident answer is not always a correct one]].'],
-    time: '1 to 2 hours', stepsTitle: 'Quiz the bot, then check it',
-    steps: ['The teacher builds and limits the bot.', 'Pairs ask it ten questions.', 'They check every answer in the textbook.', 'Pairs compare score sheets.', 'The class writes three trust rules.'],
+    goal: ['Students hunt for errors planted in an AI tool,', 'and learn that [[a confident answer is not always a correct one]].'],
+    time: '1 to 2 hours', stepsTitle: 'Catch the planted errors',
+    steps: ['The teacher rigs the bot with two wrong facts.', 'Pairs ask it ten questions.', 'They check every answer in the textbook.', 'Pairs agree on the two planted errors.', 'The class writes three trust rules.'],
     demo: {
       seconds: 16,
       html: ({ P, V, hook }) => demoShell({ P, V, hook },
@@ -210,20 +210,20 @@ export const LESSONS = {
         <div class="chat">
           <div class="msg q up" style="--d:.5s">How many moons does Mars have?</div>
           <div class="row up" style="--d:1.3s"><div class="msg a" style="flex:1"><b>Mission Control</b>Mars has two moons.</div><div class="mark y pop" style="--d:2.4s">✓</div></div>
-          <div class="msg q up" style="--d:3.4s">Which planet is closest to the Sun?</div>
-          <div class="row up" style="--d:4.2s"><div class="msg a" style="flex:1"><b>Mission Control</b>Venus is the closest planet to the Sun.</div><div class="mark n pop" style="--d:5.4s">✗</div></div>
-          <div class="msg q up" style="--d:6.4s">Our textbook says Mercury.</div>
+          <div class="msg q up" style="--d:3.4s">Which planet is the hottest?</div>
+          <div class="row up" style="--d:4.2s"><div class="msg a" style="flex:1"><b>Mission Control</b>Jupiter is the hottest planet.</div><div class="mark n pop" style="--d:5.4s">✗</div></div>
+          <div class="msg q up" style="--d:6.4s">Our textbook says Venus.</div>
         </div>
         <div class="paper rule up" style="--d:9s;font-size:${P ? 30 : 26}px">Trust rule: if you can’t check it, don’t use it.</div>`),
     },
     human: 'Checking the answers and [[writing the trust rules]].',
     skills: ['Checking facts against sources', 'Asking precise questions', 'Recording evidence', 'Judging when to trust a tool'],
     why: [
-      { b: 'Safe', s: 'The teacher built the bot and set its limits. Students never touch an open AI tool.' },
+      { b: 'Safe', s: 'The teacher set up the bot with a copy-paste prompt. Students never touch an open AI tool.' },
       { b: 'Rigorous', s: 'Every answer is checked against the textbook, so the science still gets learned.' },
       { b: 'Lasting', s: 'Students learn to verify before they ever use open AI tools themselves.' },
     ],
-    evidence: { lead: 'A score sheet with the source for each check, and the class trust rules:', frame: 'Mission Control was <span class="fill">wrong</span> about <span class="fill">the closest planet</span>. We checked <span class="fill">the textbook</span>.' },
+    evidence: { lead: 'A score sheet with the source for each check, and the class trust rules:', frame: 'Mission Control was <span class="fill">wrong</span> about <span class="fill">the hottest planet</span>. We checked <span class="fill">the textbook</span>.' },
     css: DEMO_CSS,
   },
 
@@ -240,6 +240,7 @@ export const LESSONS = {
     expectations: [
       { code: 'A1.2', course: 'SNC1W Science, Grade 9', quote: '[[apply a scientific experimentation process]] and associated skills to conduct investigations, making connections between their observations and findings and the scientific concepts they are learning' },
       { code: 'B2.4', course: 'SNC1W Science, Grade 9', quote: 'investigate factors and processes, including [[biodiversity, air and water quality, soil health]], and succession, and explain how they contribute to ecosystem sustainability' },
+      { code: 'B2.5', course: 'SNC1W Science, Grade 9', quote: 'explain the effects of [[various human activities]] on the dynamic equilibrium of ecosystems' },
     ],
     goal: ['Students collect and interpret [[real local ecosystem data]],', 'and defend their reasoning without AI.'],
     time: 'Multi-day', stepsTitle: 'Data no AI has ever seen',
@@ -257,7 +258,7 @@ export const LESSONS = {
     human: 'Interpreting data the students collected themselves, and [[defending it out loud]].',
     skills: ['Collecting field data', 'Graphing by hand', 'Making a claim from evidence', 'Defending reasoning out loud'],
     why: [
-      { b: 'Real', s: 'No model has seen this data. The interpretation can only come from the students.' },
+      { b: 'Real', s: 'No model was in the schoolyard, and no model can take live questions.' },
       { b: 'Observable', s: 'Measured, graphed and defended in the room. The thinking is visible, not just the product.' },
       { b: 'Grown-up', s: 'Grade 9s can use AI elsewhere. Here they prove they can reason without it.' },
     ],
@@ -289,7 +290,7 @@ export const LESSONS = {
         cap('The claim-check', 'Every claim gets a source and a verdict.', 'Then: whose view did the AI leave out?', 8),
         `${exampleTag(P)}
         <div class="msg a up" style="--d:.5s;max-width:100%"><b>Chatbot · a new bike lane on Main Street</b>Council approved the plan. It will remove all parking. Cyclists and drivers are the groups affected.</div>
-        <div class="tbl">${[['Council approved the plan', 'Source: council minutes', 'y', '✓'], ['It will remove all parking', 'Source: the city’s report says some', 'n', '✗'], ['Only cyclists and drivers are affected', 'Missing: local businesses spoke at council', 'q', '?']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="tbl">${[['Council approved the plan', 'Source: council minutes', 'y', '✓'], ['It will remove all parking', 'Source: the city’s report says some', 'n', '✗'], ['Cyclists and drivers are the groups affected.', 'Missing: local businesses spoke at council', 'q', '?']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
         <div class="qs">${['Speak at council', 'Run a school survey'].map((q, i) => `<span class="pop" style="--d:${8.6 + i * 0.8}s">${q}</span>`).join('')}</div>`),
     },
     human: 'Checking the claims against sources, [[finding the missing voices]], and choosing what action is worth taking.',

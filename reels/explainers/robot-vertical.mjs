@@ -1,140 +1,85 @@
-// Debug the Robot Teacher: the hand-cut 9:16 reel (about 43 s, no voiceover; the script lives in the on-screen text).
-// 0:00 BUMP close-up -> 0:04 setup snaps in -> 0:10 follow every card, fix the bug, charge -> 0:19 nine cards become
-// three -> 0:26 curriculum flash, "out loud", "a program only does what a human told it to" -> 0:35 end card.
+// #01 Debug the Robot Teacher: the hand-cut 9:16 reel in the premium Growthway style (handcut.mjs).
+// 0:00 BUMP close-up -> setup -> follow every card, fix the bug, charge -> nine cards become three -> proof -> end card.
+import { EASE, beatScene, bigWord, hairlines, hookScene, outroScene, proofScene, verdict } from './handcut.mjs';
 import { robotKit } from './robot-kit.mjs';
 
 const PROG_FIX = ['F', 'F', 'F', 'F', 'R', 'F', 'F', 'F', 'F'];
 
-export function robotVertical({ C, logo, lockup, verticalOutro }) {
-  const kit = robotKit({ C, P: true, cell: 128 });
+// A refined robot: soft geometric body, fine strokes, gentle shading.
+const robot = (C, size) => `<svg width="${size}" height="${size}" viewBox="0 0 120 120">
+  <defs><linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7F1D9"/><stop offset="1" stop-color="${C.sage}"/></linearGradient></defs>
+  <ellipse cx="60" cy="112" rx="34" ry="5" fill="rgba(31,61,44,.12)"/>
+  <path d="M60 22V10" stroke="${C.forest}" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="9" r="5" fill="${C.copper}"/>
+  <rect x="20" y="22" width="80" height="80" rx="24" fill="url(#rb)" stroke="${C.forest}" stroke-width="3"/>
+  <rect x="32" y="38" width="56" height="34" rx="12" fill="${C.forest}"/>
+  <circle cx="49" cy="55" r="5" fill="${C.sage}"/><circle cx="71" cy="55" r="5" fill="${C.sage}"/>
+  <path d="M50 86h20" stroke="${C.forest}" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`;
+const chair = (C, size) => `<svg width="${size}" height="${size}" viewBox="0 0 120 120">
+  <ellipse cx="60" cy="112" rx="38" ry="5" fill="rgba(31,61,44,.12)"/>
+  <rect x="22" y="14" width="76" height="26" rx="10" fill="${C.copper}" stroke="${C.forest}" stroke-width="3"/>
+  <rect x="22" y="48" width="76" height="34" rx="10" fill="${C.copper}" stroke="${C.forest}" stroke-width="3"/>
+  <path d="M30 82v24M90 82v24" stroke="${C.forest}" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+
+export function robotVertical(ctx) {
+  const { C } = ctx;
+  const n = 1, T = 1.25;
+  const kit = robotKit({ C, P: true, cell: 124 });
   const S = [];
 
-  // 1. The hook: a close-up of the robot slamming into the chair. Impact at 1.25 s.
-  const T = 1.25;
-  S.push({
-    seconds: 4,
-    sfx: [[0.12, 'tick'], [0.45, 'tick'], [0.78, 'tick'], [T - 0.3, 'whoosh', 0.9], [T, 'thud', 1.25], [T + 0.02, 'snap', 0.5], [T + 0.45, 'twinkle'], [T + 0.8, 'twinkle'], [T + 1.15, 'twinkle']],
-    extra: `${kit.css}
-.zoom{position:relative;width:960px;height:1020px;justify-self:center;background:#EFEBDF;border-radius:28px;overflow:hidden;animation:shake .42s linear ${T}s both}
-.zoom .tl{position:absolute;background:${C.forest};opacity:.75}
-.zoom .tl.v{top:0;bottom:0;width:10px}.zoom .tl.h{left:0;right:0;height:10px}
-.bot{position:absolute;left:30px;top:430px;width:330px;height:330px;transform-origin:50% 90%;animation:lunge 1.75s cubic-bezier(.5,0,.6,1) .05s both}
-@keyframes lunge{0%{transform:translateX(-60px)}38%{transform:translateX(210px)}55%{transform:translateX(210px)}68%{transform:translateX(330px) scale(1.06,.9) rotate(6deg)}78%{transform:translateX(250px) rotate(-16deg)}100%{transform:translateX(262px) rotate(-11deg)}}
-.chairbig{position:absolute;left:600px;top:460px;width:300px;height:300px;transform-origin:50% 100%;animation:skid .55s cubic-bezier(.2,1.4,.4,1) ${T}s both}
-@keyframes skid{from{transform:none}to{transform:translateX(48px) rotate(14deg)}}
-.speed{position:absolute;left:40px;height:12px;border-radius:6px;background:${C.forest};opacity:0;animation:speed .45s ease ${T - 0.35}s both}
-@keyframes speed{0%{opacity:0;transform:scaleX(.2)}40%{opacity:.5;transform:scaleX(1)}100%{opacity:0;transform:translateX(120px) scaleX(.4)}}
-.star{position:absolute;left:420px;top:-20px;width:520px;height:470px;transform:rotate(-10deg) scale(0);animation:burst .5s cubic-bezier(.2,1.8,.4,1) ${T}s both}
-@keyframes burst{from{transform:rotate(-24deg) scale(0)}to{transform:rotate(-10deg) scale(1)}}
-.ring{position:absolute;left:520px;top:480px;width:200px;height:200px;border:12px solid ${C.copper};border-radius:50%;opacity:0;animation:ring 0.5s ease-out ${T}s forwards}
-@keyframes ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
-.dizzy{position:absolute;left:285px;top:330px;width:200px;height:110px;animation:fadein .2s ease ${T + 0.35}s both}
-.dizzy span{position:absolute;font:900 64px Jakarta;color:${C.copper};animation:orbit 1.1s linear ${T + 0.35}s 2 both}
-.dizzy span:nth-child(2){animation-delay:${T + 0.7}s}.dizzy span:nth-child(3){animation-delay:${T + 1.05}s}
-@keyframes orbit{0%{transform:translate(0,40px) scale(.7)}25%{transform:translate(80px,0) scale(1)}50%{transform:translate(160px,40px) scale(.7)}75%{transform:translate(80px,80px) scale(.5)}100%{transform:translate(0,40px) scale(.7)}}
-@keyframes fadein{from{opacity:0}}
-@keyframes shake{0%,100%{transform:none}15%{transform:translate(-22px,10px) rotate(-1deg)}30%{transform:translate(18px,-12px) rotate(1deg)}45%{transform:translate(-14px,6px)}60%{transform:translate(10px,-6px)}80%{transform:translate(-5px,3px)}}
-.hookhead{display:grid;gap:22px;padding-top:30px}
-.hookhead h1{font:800 104px/1 Jakarta;letter-spacing:-.04em;text-transform:uppercase}
-.hookhead h1 em{font-style:normal;color:${C.copper}}
-.hookhead p{font:700 44px/1.25 Jakarta;color:${C.forest}}`,
-    html: `${lockup()}<div class="scene" style="align-content:start;padding-top:150px;gap:56px">
-      <div class="hookhead"><h1><em>Zero-screen</em><br>Grade 4 coding</h1><p>Let your students walk you straight into a chair.</p></div>
-      <div class="zoom">
-        <div class="tl v" style="left:315px"></div><div class="tl v" style="left:635px"></div>
-        <div class="tl h" style="top:380px"></div><div class="tl h" style="top:800px"></div>
-        <div class="chairbig"><svg viewBox="0 0 100 100" width="300" height="300"><rect x="16" y="14" width="68" height="20" rx="7" fill="${C.copper}" stroke="${C.forest}" stroke-width="4"/><rect x="16" y="40" width="68" height="40" rx="9" fill="${C.copper}" stroke="${C.forest}" stroke-width="4"/><path d="M22 80v12M78 80v12" stroke="${C.forest}" stroke-width="5" stroke-linecap="round"/></svg></div>
-        <div class="speed" style="top:510px;width:220px"></div><div class="speed" style="top:590px;width:300px"></div><div class="speed" style="top:670px;width:200px"></div>
-        <div class="bot">${kit.robotSvg(330)}</div>
-        <div class="ring"></div>
-        <div class="dizzy"><span>✦</span><span>✦</span><span>✦</span></div>
-        <div class="star"><svg viewBox="0 0 200 180" width="520" height="470"><polygon points="100,4 120,52 172,30 150,78 198,96 148,112 168,166 116,138 96,178 82,132 28,158 52,110 2,92 52,74 26,24 78,50" fill="${C.copper}" stroke="${C.forest}" stroke-width="5" stroke-linejoin="round"/><text x="100" y="106" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="40" fill="#fff">BUMP!</text></svg></div>
-      </div></div>`,
-  });
+  S.push(hookScene(ctx, {
+    n, seconds: 4, kicker: 'Grade 4 Math · Coding', line1: 'Zero-screen', line2: 'Grade 4 coding', sub: 'Let your students walk you straight into a chair.',
+    sfx: [[0.12, 'click', 0.7], [0.45, 'click', 0.7], [0.78, 'click', 0.7], [T - 0.3, 'swell', 0.6], [T, 'hit', 1.1], [T + 0.02, 'thud', 0.5], [T + 0.5, 'twinkle', 0.6]],
+    extra: `
+.grid3{position:absolute;inset:0;background-image:linear-gradient(rgba(31,61,44,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(31,61,44,.18) 2px,transparent 2px);background-size:317px 317px;background-position:-2px 160px}
+.bot{position:absolute;left:30px;top:350px;width:330px;height:330px;transform-origin:50% 92%;animation:lunge 1.75s cubic-bezier(.5,0,.6,1) .05s both}
+@keyframes lunge{0%{transform:translateX(-60px)}38%{transform:translateX(210px)}55%{transform:translateX(210px)}68%{transform:translateX(330px) scale(1.04,.94) rotate(5deg)}80%{transform:translateX(250px) rotate(-12deg)}100%{transform:translateX(262px) rotate(-9deg)}}
+.chairbig{position:absolute;left:600px;top:380px;width:300px;height:300px;transform-origin:50% 100%;animation:skid .6s ${EASE} ${T}s both}
+@keyframes skid{to{transform:translateX(44px) rotate(12deg)}}
+.trail{position:absolute;left:40px;height:6px;border-radius:3px;background:${C.forest};opacity:0;animation:trail .45s ${EASE} ${T - 0.35}s both}
+@keyframes trail{0%{opacity:0;transform:scaleX(.2)}40%{opacity:.35;transform:scaleX(1)}100%{opacity:0;transform:translateX(140px) scaleX(.3)}}`,
+    stage: `<div class="punch" style="--t:${T}s;position:absolute;inset:0"><div class="grid3"></div>
+      <div class="chairbig">${chair(C, 300)}</div>
+      <div class="trail" style="top:470px;width:220px"></div><div class="trail" style="top:530px;width:300px"></div><div class="trail" style="top:590px;width:200px"></div>
+      <div class="bot">${robot(C, 330)}</div>
+      ${hairlines(600, 500, T, 12)}
+      <div class="dots" style="left:450px;top:390px;--t2:${T + 0.4}s"><span></span><span style="animation-delay:${T + 0.87}s"></span><span style="animation-delay:${T + 1.33}s"></span></div>
+      ${bigWord('BUMP.', { x: 60, y: 760, t: T + 0.05, size: 200 })}</div>`,
+  }));
 
-  // 2. Setup snaps into place.
-  S.push({
-    seconds: 6,
-    sfx: [[0.15, 'pop'], [0.6, 'drop'], [0.8, 'drop'], [0.95, 'drop'], [1.1, 'pop', 0.7], ...PROG_FIX.map((_, i) => [1.4 + i * 0.12, 'flick', 0.8])],
-    extra: `${kit.css}
-.snap .floor{animation:snapin .35s cubic-bezier(.3,1.5,.5,1) .15s both}
-@keyframes snapin{from{opacity:0;transform:scale(.7)}}
-.snap .obj{animation:dropin .4s cubic-bezier(.3,1.6,.5,1) both}
-.snap .obj:nth-of-type(1){animation-delay:.6s}.snap .obj:nth-of-type(2){animation-delay:.8s}.snap .obj:nth-of-type(3){animation-delay:.95s}.snap .obj:nth-of-type(4){animation-delay:1.1s}
-@keyframes dropin{from{opacity:0;transform:translateY(-90px) rotate(-10deg)}}
-.snap .ccard{animation:fan .35s cubic-bezier(.3,1.5,.5,1) both}
-${PROG_FIX.map((_, i) => `.snap .ccard:nth-child(${i + 1}){animation-delay:${(1.4 + i * 0.12).toFixed(2)}s}`).join('')}
-@keyframes fan{from{opacity:0;transform:translateY(40px) scale(.8)}}
-.lines{display:grid;gap:10px}.lines div{font:800 50px/1.15 Jakarta;letter-spacing:-.02em}`,
-    html: `${lockup()}<div class="scene snap" style="align-content:start;padding-top:150px;gap:40px">
-      <div class="lines"><div class="up" style="--d:.1s">Tape a 6 × 6 grid.</div><div class="up" style="--d:.6s">Drop in a few chairs.</div><div class="up" style="--d:1.3s">Hand out code cards.</div><div class="up" style="--d:2.6s;color:${C.copper}">You’re the robot.</div></div>
-      <div style="display:grid;gap:22px;justify-items:center">${kit.floor()}<div class="cards" style="grid-template-columns:repeat(3,1fr);width:100%">${PROG_FIX.map((c) => kit.card(c)).join('')}</div></div></div>`,
-  });
+  S.push(beatScene(ctx, {
+    n, seconds: 6, lines: [['Tape a 6 × 6 grid.', 0.05], ['Hand out code cards.', 0.25], ['You’re the robot.', 0.45, true]],
+    extra: `${kit.css}.snapin .floor{animation:rise .8s ${EASE} .5s both}.snapin .obj{animation:rise .7s ${EASE} both}
+.snapin .obj:nth-of-type(1){animation-delay:.9s}.snapin .obj:nth-of-type(2){animation-delay:1.05s}.snapin .obj:nth-of-type(3){animation-delay:1.2s}.snapin .obj:nth-of-type(4){animation-delay:1.35s}
+.snapin .ccard{animation:rise .6s ${EASE} both}${PROG_FIX.map((_, i) => `.snapin .ccard:nth-child(${i + 1}){animation-delay:${(1.7 + i * 0.09).toFixed(2)}s}`).join('')}`,
+    sfx: [[0.5, 'swell', 0.5], [0.9, 'paper', 0.4], [1.05, 'paper', 0.4], [1.2, 'paper', 0.4], ...PROG_FIX.map((_, i) => [1.7 + i * 0.09, 'click', 0.35])],
+    visual: `<div class="snapin" style="display:grid;gap:22px;justify-items:center">${kit.floor()}<div class="cards" style="grid-template-columns:repeat(3,1fr);width:100%">${PROG_FIX.map((c) => kit.card(c)).join('')}</div></div>`,
+  }));
 
-  // 3. Follow every card literally; find the bug; add the step; reach the charger.
   {
-    const r = kit.run('fixv', PROG_FIX, 0.4, 4.2, 'fixv');
+    const r = kit.run('fixv', PROG_FIX, 0.4, 4.0, 'fixv');
     const [cx, cy] = kit.xy(kit.CHARGER);
-    S.push({
-      seconds: 9.4,
-      sfx: [[3.5, 'snap', 1.1], ...PROG_FIX.map((_, i) => [4.2 + i * 0.4 + 0.06, 'tick', 0.9]), [r.end + 0.05, 'chime', 1.1]],
+    S.push(beatScene(ctx, {
+      n, seconds: 9, label: ['Code does exactly what it says', 0.1], lines: [['Follow every card literally.', 0.2], ['Even the bad ones.', 0.45, true]],
       extra: `${kit.css}${r.css}
-.fixv .ccard:nth-child(4){grid-area:2/1;z-index:1;animation:snapcard .4s cubic-bezier(.3,1.8,.5,1) 3.5s both, lit .45s ease var(--hl) both}
-.ghost{grid-area:2/1;display:grid;place-items:center;border:3px dashed ${C.copper};border-radius:11px;font:700 23px Mono;color:${C.copper};animation:ghost .2s ease 3.5s forwards}
-@keyframes ghost{to{opacity:0}}
-@keyframes snapcard{from{opacity:0;transform:translateX(-160px) scale(.5) rotate(-12deg)}}
-.lines{display:grid;gap:10px}.lines div{font:800 50px/1.15 Jakarta;letter-spacing:-.02em}`,
-      html: `${lockup()}<div class="scene" style="align-content:start;padding-top:150px;gap:40px">
-        <div class="lines"><div class="up" style="--d:.1s">Follow every card literally.</div><div class="up" style="--d:.7s;color:${C.copper}">Even the bad ones.</div><div class="up" style="--d:2.4s;font-size:42px;color:${C.mute}">They find the bug, add the missing step, and run it again.</div></div>
-        <div style="display:grid;gap:22px;justify-items:center">${kit.floor(r.token + `<div class="burst ok pop" style="left:${cx - 230}px;top:${cy - 110}px;--d:${(r.end + 0.05).toFixed(2)}s">CHARGED ✓</div>`)}
-        <div class="cards fixv" style="grid-template-columns:repeat(3,1fr);width:100%">${PROG_FIX.map((c) => kit.card(c)).join('')}<div class="ghost">MISSING?</div></div></div></div>`,
-    });
+.fixv .ccard:nth-child(4){grid-area:2/1;z-index:1;animation:rise .55s ${EASE} 3.3s both, lit .45s ease var(--hl) both}
+.ghost{grid-area:2/1;display:grid;place-items:center;border:2px dashed ${C.copper};border-radius:14px;font:600 20px Mono;letter-spacing:.12em;color:${C.copper};animation:fadeout .25s ease 3.3s forwards}
+@keyframes fadeout{to{opacity:0}}`,
+      sfx: [[3.3, 'paper', 0.8], [3.35, 'click', 0.9], ...PROG_FIX.map((_, i) => [4.0 + i * 0.4 + 0.06, 'click', 0.6]), [r.end + 0.05, 'chime', 1.0]],
+      visual: `<div style="display:grid;gap:22px;justify-items:center">${kit.floor(r.token + `<div style="position:absolute;left:${cx - 120}px;top:${cy - 70}px;z-index:4">${verdict('y', 'Charged', r.end + 0.05)}</div>`)}
+        <div class="cards fixv" style="grid-template-columns:repeat(3,1fr);width:100%">${PROG_FIX.map((c) => kit.card(c)).join('')}<div class="ghost">MISSING STEP</div></div></div>`,
+    }));
   }
 
-  // 4. Nine cards become three.
-  const rep = `<div class="ccard big rep"><span class="rh">REPEAT 4</span><span class="rb"><span class="ccard mini"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>FORWARD</span></span></div>`;
-  S.push({
-    seconds: 7,
-    sfx: [[1.1, 'whoosh', 0.7], [1.5, 'pop'], [1.9, 'pop'], [2.3, 'pop']],
-    extra: `${kit.css}
-.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;animation:dim .5s ease 1.1s both}
-@keyframes dim{to{opacity:.3;transform:scale(.94)}}
-.three{display:grid;gap:16px;justify-items:stretch}
-.ccard.big{font-size:38px;padding:18px 24px;box-shadow:0 6px 0 ${C.forest};animation:pop .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d) * var(--k,1)) both}
-.ccard.big svg{width:36px;height:36px}
-.ccard.rep{display:grid;gap:12px;background:${C.sage}}
-.rh{font:800 38px Mono;color:${C.forest}}
-.rb{padding-left:26px;border-left:6px solid ${C.forest}}
-.ccard.mini{display:inline-flex;font-size:28px;padding:10px 16px;box-shadow:0 3px 0 ${C.forest};animation:none}
-.arrowdown{justify-self:center;width:90px;height:90px}
-.lines{display:grid;gap:10px}.lines div{font:800 56px/1.12 Jakarta;letter-spacing:-.02em}`,
-    html: `${lockup()}<div class="scene" style="align-content:start;padding-top:150px;gap:34px">
-      <div class="lines"><div class="up" style="--d:.1s">Nine cards become three.</div><div class="up" style="--d:3.2s;font-size:44px;color:${C.copper}">Then: repeats inside repeats.</div></div>
-      <div class="nine">${PROG_FIX.map((c) => kit.card(c)).join('')}</div>
-      <svg class="arrowdown pop" style="--d:1.2s" viewBox="0 0 24 24"><path d="M12 3v16M6 13l6 6 6-6" fill="none" stroke="${C.copper}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="three">${[rep, `<div class="ccard big"><svg viewBox="0 0 24 24"><path d="M5 20v-8a5 5 0 015-5h9M15 3l4 4-4 4"/></svg>TURN RIGHT</div>`, rep].map((h, i) => h.replace('class="ccard big', `style="--d:${1.5 + i * 0.4}s" class="ccard big`)).join('')}</div></div>`,
-  });
+  const repCard = (d) => `<div class="paper2 rise" style="--d:${d}s;padding:22px 26px;display:grid;gap:14px;background:#fff"><span style="font:600 28px Mono;letter-spacing:.1em;color:${C.copper}">REPEAT 4</span><span style="margin-left:18px;padding:14px 18px;border-left:3px solid ${C.sage};font:600 26px Mono;letter-spacing:.08em;color:${C.forest}">↑ FORWARD</span></div>`;
+  S.push(beatScene(ctx, {
+    n, seconds: 7, lines: [['Nine cards become three.', 0.05], ['Then: repeats inside repeats.', 3.2, true]],
+    extra: `${kit.css}.nine{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;animation:dim .7s ${EASE} 1.1s both}@keyframes dim{to{opacity:.28;transform:scale(.96);filter:blur(1px)}}`,
+    sfx: [[1.1, 'swell', 0.5], [1.5, 'paper', 0.5], [1.9, 'paper', 0.5], [2.3, 'paper', 0.5], [3.2, 'click', 0.6]],
+    visual: `<div class="nine">${PROG_FIX.map((c) => kit.card(c)).join('')}</div>
+      <div style="display:grid;gap:14px">${repCard(1.5)}<div class="paper2 rise" style="--d:1.9s;padding:22px 26px;font:600 28px Mono;letter-spacing:.1em;color:${C.forest}">↱ TURN RIGHT</div>${repCard(2.3)}</div>`,
+  }));
 
-  // 5. The proof, in three quick beats that replace each other.
-  const beat = (i, from, to, html) => `<div class="beat" style="animation:beatin .35s ease ${from}s both${to ? `, beatout .3s ease ${to}s forwards` : ''}">${html}</div>`;
-  S.push({
-    seconds: 8.6,
-    sfx: [[0.05, 'whoosh', 0.5], [2.7, 'whoosh', 0.5], [5.4, 'whoosh', 0.6], [5.6, 'pop', 0.6]],
-    extra: `
-.beats{position:relative;height:1200px}
-.beat{position:absolute;inset:0;display:grid;align-content:center;gap:30px}
-@keyframes beatin{from{opacity:0;transform:translateY(40px)}}
-@keyframes beatout{to{opacity:0;transform:translateY(-40px)}}
-.beat h2{font:800 84px/1.06 Jakarta;letter-spacing:-.03em}
-.codes{display:grid;gap:18px}.codes div{display:flex;gap:18px;align-items:baseline;font:700 40px/1.3 Jakarta}`,
-    html: `${lockup()}<div class="scene" style="padding-top:150px"><div class="beats">
-      ${beat(0, 0.05, 2.4, `<div class="eyebrow">Aligns with Ontario Grade 4 Math</div><div class="codes"><div><span class="code">C3.1</span>“…writing and executing code…”</div><div><span class="code">C3.2</span>“…describe how changes to the code affect the outcomes”</div></div>`)}
-      ${beat(1, 2.7, 5.1, `<div class="eyebrow">Why it works</div><h2>Every bit of thinking happens <em class="hl">out loud</em>.</h2>`)}
-      ${beat(2, 5.4, null, `<div class="eyebrow">The core truth of AI</div><h2 style="color:${C.copper}">A program only does what a human told it to.</h2>`)}
-    </div></div>`,
-  });
-
-  // 6. End card: share prompt, the logo building in the middle, the free lesson.
-  S.push({ seconds: 8, html: verticalOutro('Grade 4 teacher'), sfx: [[0.15, 'pop', 0.6], [0.4, 'shimmer', 1.1], [1.4, 'tick', 0.6], [1.8, 'tick', 0.6]] });
+  S.push(proofScene(ctx, { n, course: 'Ontario Grade 4 Math', codes: [['C3.1', 'writing and executing code'], ['C3.2', 'describe how changes to the code affect the outcomes']], why: 'Every bit of thinking happens <span class="hl2" style="--d:3s">out loud</span>.', truth: 'A program only does what a human told it to.' }));
+  S.push(outroScene(ctx, 'Grade 4 teacher'));
   return S;
 }

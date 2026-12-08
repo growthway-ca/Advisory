@@ -28,6 +28,14 @@ const SOUNDS = {
   chime: () => tone(1.4, (t) => (Math.sin(2 * Math.PI * 1046.5 * t) * env(t, 0.004, 0.45) + Math.sin(2 * Math.PI * 1568 * Math.max(0, t - 0.12)) * (t > 0.12 ? env(t - 0.12, 0.004, 0.6) : 0) * 0.8) * 0.28),
   // A dizzy twinkle.
   twinkle: () => tone(0.35, (t) => Math.sin(2 * Math.PI * (2400 + 600 * Math.sin(t * 60)) * t) * env(t, 0.003, 0.09) * 0.16),
+  // A cinematic hit: a deep sub boom with a soft transient (less cartoon than thud).
+  hit: () => { const n = rng(21); let ph = 0, lp = 0; return tone(1.1, (t) => { ph += (2 * Math.PI * (70 * Math.exp(-t * 3) + 38)) / SR; lp += 0.08 * (n() - lp); return Math.sin(ph) * env(t, 0.004, 0.35) * 0.9 + lp * env(t, 0.001, 0.05) * 1.4; }); },
+  // A soft swell: filtered noise rising into the next beat.
+  swell: () => { const n = rng(9); let lp = 0; return tone(0.9, (t) => { const x = t / 0.9; lp += (0.02 + 0.1 * x) * (n() - lp); return lp * Math.pow(x, 1.6) * (1 - Math.pow(x, 8)) * 0.9; }); },
+  // A soft interface click.
+  click: () => { const n = rng(13); return tone(0.06, (t) => (n() * 0.35 + Math.sin(2 * Math.PI * 900 * t) * 0.25) * env(t, 0.0008, 0.008)); },
+  // Paper sliding across a desk.
+  paper: () => { const n = rng(17); let lp = 0; return tone(0.35, (t) => { lp += 0.25 * (n() - lp); return lp * Math.sin(Math.PI * Math.min(1, t / 0.35)) * 0.5; }); },
   // The logo build: a soft rising shimmer.
   shimmer: () => tone(1.1, (t) => [784, 988, 1175, 1568].reduce((a, f, i) => a + (t > i * 0.09 ? Math.sin(2 * Math.PI * f * (t - i * 0.09)) * env(t - i * 0.09, 0.01, 0.35) : 0), 0) * 0.12),
 };

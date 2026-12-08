@@ -1,91 +1,148 @@
-// Shared pieces for the hand-cut 9:16 reels (the Robot Teacher format): a 4 s exaggerated hook close-up, a setup
-// beat, the core action, a level-up beat, three quick proof beats, and the Sage end card. ~43 s with sound cues.
-export const T = 1.2; // impact time in every hook
+// Premium design system for the hand-cut 9:16 reels. Editorial, not clip art: masked type reveals, soft-shadowed
+// paper cards with hairline borders, thin line icons, highlighter sweeps, a camera punch with hairline impact lines,
+// and a big type verdict instead of cartoon bursts. Oat/Forest/Sage/Copper only; Jakarta + Newsreader italic + Mono.
+export const EASE = 'cubic-bezier(.16,1,.3,1)';
+
+const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.24 0 0 0 0 0.17 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
+
+export const ICON = {
+  check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+  cross: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  q: '<path d="M9.2 9a2.9 2.9 0 115 2c-.9.8-2.2 1.4-2.2 2.9M12 17.6h.01"/>',
+  doc: '<path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 15.5h6"/>',
+  pin: '<path d="M12 21s6.5-6.4 6.5-11.2a6.5 6.5 0 10-13 0C5.5 14.6 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.2"/>',
+  chat: '<path d="M20 12a7.5 7.5 0 01-10.9 6.7L4 20l1.3-4.6A7.5 7.5 0 1120 12z"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 017 0v2.7"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  spark: '<path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2-5.2-1.8 5.2-1.8z"/>',
+};
+export const ico = (k, size = 28, color = 'currentColor', sw = 1.7) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
 
 export function hcCss(C) {
   return `
-.zoom{position:relative;width:960px;height:1020px;justify-self:center;background:#EFEBDF;border-radius:28px;overflow:hidden;animation:shake .42s linear ${T}s both}
-@keyframes shake{0%,100%{transform:none}15%{transform:translate(-22px,10px) rotate(-1deg)}30%{transform:translate(18px,-12px) rotate(1deg)}45%{transform:translate(-14px,6px)}60%{transform:translate(10px,-6px)}80%{transform:translate(-5px,3px)}}
-.hookhead{display:grid;gap:22px;padding-top:30px}
-.hookhead h1{font:800 96px/1 Jakarta;letter-spacing:-.04em;text-transform:uppercase}
-.hookhead h1 em{font-style:normal;color:${C.copper}}
-.hookhead p{font:700 42px/1.25 Jakarta;color:${C.forest}}
-.abs{position:absolute}
-.starb{position:absolute;transform:scale(0);animation:burst .5s cubic-bezier(.2,1.8,.4,1) ${T}s both}
-@keyframes burst{from{transform:rotate(-24deg) scale(0)}to{transform:rotate(-10deg) scale(1)}}
-.stamp{position:absolute;padding:10px 34px;border:12px solid ${C.copper};border-radius:18px;font:900 120px/1 Jakarta;letter-spacing:.04em;color:${C.copper};background:rgba(247,245,238,.85);animation:stamp .32s cubic-bezier(.3,1.4,.5,1) ${T + 0.1}s both}
-@keyframes stamp{from{opacity:0;transform:rotate(-14deg) scale(2.6)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
-.slam{animation:slam .3s cubic-bezier(.6,0,.9,.6) ${T - 0.3}s both}
-@keyframes slam{from{opacity:0;transform:translateY(-700px) rotate(-12deg)}to{opacity:1;transform:rotate(-4deg)}}
-.qs3 span{position:absolute;font:900 120px Jakarta;color:${C.copper};animation:qpop .4s cubic-bezier(.3,1.8,.5,1) both}
-@keyframes qpop{from{opacity:0;transform:scale(0) rotate(-20deg)}}
-.lines{display:grid;gap:10px}.lines div{font:800 50px/1.15 Jakarta;letter-spacing:-.02em}
-.lines .sub{font-size:42px;color:${C.mute}}
-.ex{font:600 24px Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.mute};opacity:.8}
-.pcard2{background:#fff;border:4px solid ${C.forest};border-radius:18px;box-shadow:0 6px 0 ${C.forest};padding:16px 22px;font:800 40px Jakarta;display:flex;align-items:center;gap:16px}
-.pcard2 small{font:600 22px Mono;color:${C.mute};text-transform:uppercase}
-.row2{display:flex;align-items:center;gap:18px}
-.row2 .pcard2{flex:1;font-size:34px}
-.mk{flex:none;width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font:900 44px Jakarta;border:4px solid ${C.forest}}
-.mk.y{background:${C.forest};color:${C.sage}}.mk.n{background:${C.copper};color:#fff}.mk.q{background:${C.sage};color:${C.forest}}
-.bubble2{background:#fff;border:4px solid ${C.forest};border-radius:30px;padding:26px 30px;font:700 40px/1.3 Jakarta;box-shadow:0 6px 0 ${C.forest}}
-.bubble2 b{display:block;font:700 22px Mono;color:${C.copper};letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.bubble2.q{background:${C.forest};color:${C.oat};justify-self:end;max-width:86%}
-.chip2{display:inline-block;padding:16px 26px;border-radius:40px;background:${C.forest};color:${C.oat};font:800 36px Jakarta}
-.beats{position:relative;height:1200px}
+body{background:${C.oat} radial-gradient(1200px 900px at 70% 18%, #fffdf7 0%, ${C.oat} 55%, #efebe0 100%)}
+body::after{content:'';position:fixed;inset:0;background-image:${GRAIN};opacity:.18;pointer-events:none;mix-blend-mode:multiply;z-index:20}
+.series{position:absolute;z-index:6;top:58px;left:64px;display:flex;align-items:center;gap:14px;font:600 22px/1 Mono;letter-spacing:.14em;text-transform:uppercase;color:${C.forest};opacity:.7}
+.series i{display:block;width:1px;height:22px;background:${C.forest};opacity:.35}
+/* type */
+.kick{font:600 24px/1 Mono;letter-spacing:.16em;text-transform:uppercase;color:${C.copper}}
+.mk-line{display:block;overflow:hidden;padding-bottom:.08em}
+.mk-line>span{display:block;animation:mrise .9s ${EASE} calc(var(--d,0s) * var(--k,1)) both}
+@keyframes mrise{from{transform:translateY(105%)}}
+.h-xl{font:800 104px/.98 Jakarta;letter-spacing:-.045em;color:${C.forest}}
+.h-xl em{font-style:normal;color:${C.copper}}
+.h-l{font:800 70px/1.04 Jakarta;letter-spacing:-.035em;color:${C.forest}}
+.serif{font:500 italic 46px/1.25 Newsreader;color:${C.forest};opacity:.85}
+.rise{animation:rise .8s ${EASE} calc(var(--d,0s) * var(--k,1)) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(10px)}}
+.fadein{animation:fadein .6s ease calc(var(--d,0s) * var(--k,1)) both}
+@keyframes fadein{from{opacity:0}}
+/* paper */
+.paper2{background:#fff;border:1px solid rgba(31,61,44,.10);border-radius:24px;box-shadow:0 1px 1px rgba(31,61,44,.04),0 14px 34px -14px rgba(31,61,44,.22),0 46px 90px -46px rgba(31,61,44,.30)}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 20px/1 Mono;letter-spacing:.12em;text-transform:uppercase;color:${C.mute}}
+.tag i{width:8px;height:8px;border-radius:50%;background:${C.copper};display:block}
+.ml{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;background:${C.forest};color:${C.sage};font:500 22px/1 Mono;letter-spacing:.14em;text-transform:uppercase}
+.ex{font:500 18px/1 Mono;letter-spacing:.16em;text-transform:uppercase;color:${C.mute};opacity:.75}
+/* rows and verdicts */
+.vrow{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:26px 28px}
+.vrow .t{font:700 36px/1.25 Jakarta;color:${C.forest}}
+.vrow .s{display:block;margin-top:8px;font:500 20px/1.3 Mono;letter-spacing:.06em;color:${C.mute};text-transform:uppercase}
+.verdict{display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 14px;border-radius:999px;font:600 21px/1 Mono;letter-spacing:.12em;text-transform:uppercase;clip-path:inset(0 100% 0 0 round 999px);animation:wipe .55s ${EASE} calc(var(--d,0s) * var(--k,1)) forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 999px)}}
+.verdict.y{background:${C.forest};color:${C.sage}}.verdict.n{background:${C.copper};color:#fff}.verdict.q{background:${C.sage};color:${C.forest}}
+/* highlighter and strike */
+.hl2{background:linear-gradient(${C.sage},${C.sage}) no-repeat 0 92%/0% 62%;animation:hlsweep .7s ${EASE} calc(var(--d,0s) * var(--k,1)) forwards;padding:0 4px}
+@keyframes hlsweep{to{background-size:100% 62%}}
+.strike{position:relative;display:inline}
+.strike::after{content:'';position:absolute;left:-4px;right:-4px;top:54%;height:6px;border-radius:3px;background:${C.copper};transform:scaleX(0);transform-origin:left;animation:strike .45s ${EASE} calc(var(--d,0s) * var(--k,1)) forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+/* chat */
+.chat2{padding:28px 30px;display:grid;gap:10px}
+.chat2 .who{display:flex;align-items:center;gap:12px;font:600 20px/1 Mono;letter-spacing:.12em;text-transform:uppercase;color:${C.copper}}
+.chat2 .who b{width:34px;height:34px;border-radius:50%;background:${C.forest};display:grid;place-items:center}
+.chat2 .msg{font:700 44px/1.22 Jakarta;letter-spacing:-.015em;color:${C.forest}}
+.ask{justify-self:end;max-width:82%;padding:22px 28px;border-radius:26px 26px 8px 26px;background:${C.forest};color:${C.oat};font:600 34px/1.3 Jakarta}
+/* documents */
+.docc{padding:30px 32px;display:grid;gap:16px}
+.docc .src{display:flex;align-items:center;gap:12px;font:600 20px/1 Mono;letter-spacing:.12em;text-transform:uppercase;color:${C.mute}}
+.docc .bar{height:12px;border-radius:6px;background:#ECE8DD}
+.docc .line{font:600 36px/1.35 Newsreader;color:${C.forest}}
+.slidein{animation:slidein .7s ${EASE} calc(var(--d,0s) * var(--k,1)) both}
+@keyframes slidein{from{opacity:0;transform:translateY(140px) rotate(3deg);filter:blur(6px)}}
+/* impact: camera punch, hairlines, type verdict */
+.stage{position:relative;width:952px;height:1000px;justify-self:center;border-radius:34px;background:linear-gradient(180deg,#fbf9f3,#f1ede3);border:1px solid rgba(31,61,44,.08);overflow:hidden}
+.punch{animation:punch .55s ${EASE} var(--t) both}
+@keyframes punch{0%{transform:none}22%{transform:scale(1.035) translate(-6px,4px)}45%{transform:scale(1.02) translate(5px,-3px)}100%{transform:none}}
+.hair{position:absolute;width:0;height:0}
+.hair span{position:absolute;left:0;top:0;width:150px;height:4px;border-radius:2px;background:${C.copper};transform-origin:0 50%;opacity:0;animation:hair .6s ${EASE} var(--t) both}
+@keyframes hair{0%{opacity:0;transform:rotate(var(--a)) translateX(30px) scaleX(.2)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(170px) scaleX(1)}}
+.bigword{position:absolute;font:800 210px/.9 Jakarta;letter-spacing:-.06em;color:${C.copper};overflow:hidden;padding:0 10px .06em}
+.bigword span{display:block;animation:mrise .6s ${EASE} var(--t) both}
+.dots{position:absolute;width:0;height:0}
+.dots span{position:absolute;width:14px;height:14px;border-radius:50%;background:${C.copper};opacity:0;animation:orb 1.4s linear var(--t2) 2}
+@keyframes orb{0%{opacity:.9;transform:rotate(0deg) translateX(80px) scale(.8)}100%{opacity:.9;transform:rotate(360deg) translateX(80px) scale(.8)}}
+/* proof */
+.beats{position:relative;height:1180px}
 .beat{position:absolute;inset:0;display:grid;align-content:center;gap:30px}
-@keyframes beatin{from{opacity:0;transform:translateY(40px)}}
-@keyframes beatout{to{opacity:0;transform:translateY(-40px)}}
-.beat h2{font:800 84px/1.06 Jakarta;letter-spacing:-.03em}
-.codes{display:grid;gap:18px}.codes div{display:flex;gap:18px;align-items:baseline;font:700 40px/1.3 Jakarta}`;
+@keyframes beatin{from{opacity:0;transform:translateY(40px);filter:blur(8px)}}
+@keyframes beatout{to{opacity:0;transform:translateY(-40px);filter:blur(8px)}}
+.codes2{display:grid;gap:22px}
+.codes2 div{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:baseline;font:500 italic 40px/1.3 Newsreader;color:${C.forest}}
+.codes2 b{font:600 24px/1 Mono;letter-spacing:.1em;padding:10px 14px;border-radius:10px;background:${C.forest};color:${C.sage};font-style:normal}`;
 }
 
-export const starburst = (C, text, { x, y, w = 520, fs = 40 }) =>
-  `<div class="starb" style="left:${x}px;top:${y}px;width:${w}px;height:${w * 0.9}px"><svg viewBox="0 0 200 180" width="${w}" height="${w * 0.9}"><polygon points="100,4 120,52 172,30 150,78 198,96 148,112 168,166 116,138 96,178 82,132 28,158 52,110 2,92 52,74 26,24 78,50" fill="${C.copper}" stroke="${C.forest}" stroke-width="5" stroke-linejoin="round"/><text x="100" y="106" text-anchor="middle" font-family="Jakarta" font-weight="800" font-size="${fs}" fill="#fff">${text}</text></svg></div>`;
+// Hairline impact lines around (x, y), at time t.
+export const hairlines = (x, y, t, n = 12) => `<div class="hair" style="left:${x}px;top:${y}px;--t:${t}s">${Array.from({ length: n }, (_, i) => `<span style="--a:${(360 / n) * i + 8}deg"></span>`).join('')}</div>`;
+export const bigWord = (w, { x, y, t, size }) => `<div class="bigword" style="left:${x}px;top:${y}px;--t:${t}s${size ? `;font-size:${size}px` : ''}"><span>${w}</span></div>`;
+export const masked = (text, d, cls = '') => `<span class="mk-line ${cls}"><span style="--d:${d}s">${text}</span></span>`;
+export const verdict = (kind, label, d) => `<span class="verdict ${kind}" style="--d:${d}s">${ico({ y: 'check', n: 'cross', q: 'q' }[kind], 22, 'currentColor', 2.4)}${label}</span>`;
 
-const IMPACT = [[T - 0.3, 'whoosh', 0.9], [T, 'thud', 1.25], [T + 0.02, 'snap', 0.5]];
+export const seriesTag = (logo, C, n) => `<div class="series">${logo(C.forest, { size: 30 })}<span>Growthway</span><i></i><span>AI-Ready Classrooms · #${String(n).padStart(2, '0')}</span></div>`;
 
-// The hook scene: uppercase hook (first line copper), the sub line, and the close-up stage.
-export function hookScene({ C, lockup }, { line1, line2, sub, stage, extra = '', sfx = [] }) {
-  return {
-    seconds: 4,
-    extra: hcCss(C) + extra,
-    sfx: [...IMPACT, ...sfx],
-    html: `${lockup()}<div class="scene" style="align-content:start;padding-top:150px;gap:50px">
-      <div class="hookhead"><h1><em>${line1}</em><br>${line2}</h1><p>${sub}</p></div>
-      <div class="zoom">${stage}</div></div>`,
-  };
-}
-
-// A beat with lines on top and a visual underneath.
-export function linesScene({ C, lockup }, { seconds, lines, visual, extra = '', sfx = [] }) {
+// The hook: kicker + masked two-line headline + serif sub, then the stage.
+export function hookScene({ C, logo }, { n, kicker, line1, line2, sub, stage, seconds = 4, extra = '', sfx = [] }) {
   return {
     seconds,
     extra: hcCss(C) + extra,
     sfx,
-    html: `${lockup()}<div class="scene" style="align-content:start;padding-top:150px;gap:44px">
-      <div class="lines">${lines.map(([t, d, cls = '']) => `<div class="up ${cls}" style="--d:${d}s${cls === 'cop' ? `;color:${C.copper}` : ''}">${t}</div>`).join('')}</div>
+    html: `${seriesTag(logo, C, n)}<div class="scene" style="align-content:start;padding-top:150px;gap:46px">
+      <div style="display:grid;gap:18px"><div class="kick fadein" style="--d:0s">${kicker}</div>
+      <div class="h-xl">${masked(`<em>${line1}</em>`, 0)}${masked(line2, 0.08)}</div>
+      <div class="serif rise" style="--d:.25s">${sub}</div></div>
+      <div class="stage">${stage}</div></div>`,
+  };
+}
+
+// A beat: masked lines (last can be copper), then the visual.
+export function beatScene({ C, logo }, { n, seconds, lines, visual, label, extra = '', sfx = [] }) {
+  return {
+    seconds,
+    extra: hcCss(C) + extra,
+    sfx,
+    html: `${seriesTag(logo, C, n)}<div class="scene" style="align-content:start;padding-top:150px;gap:40px">
+      ${label ? `<div class="fadein" style="--d:${label[1]}s;justify-self:start"><span class="ml">${ico('spark', 22, C.sage, 2)}${label[0]}</span></div>` : ''}
+      <div class="h-l" style="display:grid;gap:4px">${lines.map(([t, d, cop]) => masked(cop ? `<span style="color:${C.copper}">${t}</span>` : t, d)).join('')}</div>
       <div style="display:grid;gap:22px">${visual}</div></div>`,
   };
 }
 
-// Three quick beats: the curriculum flash, why it works, the core truth.
-export function proofScene({ C, lockup, esc }, { course, codes, why, truth }) {
-  const beat = (from, to, html) => `<div class="beat" style="animation:beatin .35s ease ${from}s both${to ? `, beatout .3s ease ${to}s forwards` : ''}">${html}</div>`;
+// Three quick proof beats that replace each other.
+export function proofScene({ C, logo, esc }, { n, course, codes, why, truth, seconds = 8.2 }) {
+  const beat = (from, to, html) => `<div class="beat" style="animation:beatin .5s ${EASE} ${from}s both${to ? `, beatout .4s ${EASE} ${to}s forwards` : ''}">${html}</div>`;
   return {
-    seconds: 8.6,
+    seconds,
     extra: hcCss(C),
-    sfx: [[0.05, 'whoosh', 0.5], [2.7, 'whoosh', 0.5], [5.4, 'whoosh', 0.6], [5.6, 'pop', 0.6]],
-    html: `${lockup()}<div class="scene" style="padding-top:150px"><div class="beats">
-      ${beat(0.05, 2.4, `<div class="eyebrow">Aligns with ${esc(course)}</div><div class="codes">${codes.map(([c, q]) => `<div><span class="code">${c}</span>“…${esc(q)}…”</div>`).join('')}</div>`)}
-      ${beat(2.7, 5.1, `<div class="eyebrow">Why it works</div><h2>${why}</h2>`)}
-      ${beat(5.4, null, `<div class="eyebrow">The core truth of AI</div><h2 style="color:${C.copper}">${esc(truth)}</h2>`)}
+    sfx: [[0.05, 'swell', 0.6], [2.6, 'click', 0.7], [5.2, 'swell', 0.7]],
+    html: `${seriesTag(logo, C, n)}<div class="scene" style="padding-top:150px"><div class="beats">
+      ${beat(0.05, 2.3, `<div class="kick">Aligns with ${esc(course)}</div><div class="codes2">${codes.map(([c, q]) => `<div><b>${c}</b><span>“…${esc(q)}…”</span></div>`).join('')}</div>`)}
+      ${beat(2.6, 4.9, `<div class="kick">Why it works</div><div class="h-l" style="font-size:80px">${why}</div>`)}
+      ${beat(5.2, null, `<div class="kick">The core truth of AI</div><div class="h-l" style="font-size:84px;color:${C.copper}">${esc(truth)}</div>`)}
     </div></div>`,
   };
 }
 
 export const outroScene = ({ verticalOutro }, shareTo) => ({
-  seconds: 8,
-  html: verticalOutro(shareTo),
-  sfx: [[0.15, 'pop', 0.6], [0.4, 'shimmer', 1.1], [1.4, 'tick', 0.6], [1.8, 'tick', 0.6]],
+  seconds: 3.4,
+  html: verticalOutro(shareTo, { fast: true }),
+  sfx: [[0.1, 'shimmer', 1.0]],
 });
