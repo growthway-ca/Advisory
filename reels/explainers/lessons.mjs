@@ -3,14 +3,17 @@
 // runs: names, claims and data in them are examples, and say so on screen.
 
 // Shared demo layout: caption beside (16:9) or above (9:16) the illustration.
-const demoShell = ({ P }, caption, visual) => `<div class="scene" style="grid-template-columns:${P ? '1fr' : '0.8fr 1.2fr'};align-items:center;gap:${P ? 56 : 70}px">
-  <div style="display:grid;gap:20px">${caption}</div>
-  <div class="vis">${visual}</div>
-</div>`;
+const demoShell = ({ P, V, hook }, caption, visual) => V
+  ? `<div class="scene" style="align-content:start;padding-top:150px;gap:44px">
+      <div class="hook"><div class="eyebrow">Free lesson</div><h1>${hook}</h1></div>
+      <div class="vis">${visual}</div></div>`
+  : `<div class="scene" style="grid-template-columns:0.8fr 1.2fr;align-items:center;gap:70px">
+      <div style="display:grid;gap:20px">${caption}</div>
+      <div class="vis">${visual}</div></div>`;
 const cap = (eyebrow, title, lead, d = 0) => `<div class="eyebrow up">${eyebrow}</div><h2 class="up" style="--d:.2s">${title}</h2>${lead ? `<p class="lead up" style="--d:${0.6 + d}s">${lead}</p>` : ''}`;
 const exampleTag = (P) => `<div class="small fade" style="--d:.4s;font:600 ${P ? 24 : 20}px Mono;letter-spacing:.06em;text-transform:uppercase;opacity:.7">Example</div>`;
 
-const DEMO_CSS = ({ C, T, P }) => `
+const DEMO_CSS = ({ C, P }) => `
 .vis{display:grid;gap:${P ? 22 : 20}px;align-content:center}
 .bins{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .bin{border:3px dashed ${C.ink};border-radius:22px;padding:18px;display:grid;gap:12px;align-content:start;min-height:${P ? 330 : 300}px;background:rgba(255,255,255,.55)}
@@ -24,22 +27,92 @@ const DEMO_CSS = ({ C, T, P }) => `
 .msg{max-width:88%;padding:16px 22px;border-radius:22px;font:600 ${P ? 30 : 26}px/1.35 Jakarta}
 .msg.q{justify-self:end;background:${C.ink};color:#fff;border-bottom-right-radius:6px}
 .msg.a{justify-self:start;background:${C.paper};border:3px solid ${C.ink};border-bottom-left-radius:6px}
-.msg.a b{display:block;font:700 ${P ? 20 : 17}px Mono;color:${T.dk};text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.msg.a b{display:block;font:700 ${P ? 20 : 17}px Mono;color:${C.copper};text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .tbl{display:grid;gap:10px}
 .tr{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:12px 16px;border-radius:14px;background:${C.paper};border:2px solid ${C.line}}
 .tr span{font:700 ${P ? 28 : 24}px/1.3 Jakarta}
 .tr small{display:block;font:600 ${P ? 21 : 18}px Jakarta;color:${C.mute}}
-.rule{padding:24px 28px;font:800 ${P ? 36 : 32}px/1.35 Jakarta;background:${T.bg}}
+.rule{padding:24px 28px;font:800 ${P ? 36 : 32}px/1.35 Jakarta;background:${C.sage}}
 .chart{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:${P ? 360 : 330}px;padding:0 20px;border-left:5px solid ${C.ink};border-bottom:5px solid ${C.ink};position:relative}
-.bar{border:4px solid ${C.ink};border-bottom:0;border-radius:10px 10px 0 0;background:repeating-linear-gradient(-45deg,${T.c} 0 12px,color-mix(in srgb,${T.c} 70%,#fff) 12px 22px);transform-origin:bottom;animation:grow 1s cubic-bezier(.3,1.2,.5,1) var(--d) both}
+.bar{border:4px solid ${C.ink};border-bottom:0;border-radius:10px 10px 0 0;background:${C.sage};transform-origin:bottom;animation:grow 1s cubic-bezier(.3,1.2,.5,1) var(--d) both}
 @keyframes grow{from{transform:scaleY(0)}}
 .xl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 20px;text-align:center;font:700 ${P ? 26 : 22}px Jakarta;color:${C.mute}}
 .qs{display:flex;flex-wrap:wrap;gap:12px}
 .qs span{padding:12px 18px;border-radius:30px;background:${C.ink};color:#fff;font:700 ${P ? 28 : 24}px Jakarta}
 `;
 
+
+// Debug the Robot Teacher: the floor-grid demo, in two beats (the bug, then the fix).
+const PROG_BUG = ['F', 'F', 'F', 'R', 'F', 'F', 'F', 'F'];
+const PROG_FIX = ['F', 'F', 'F', 'F', 'R', 'F', 'F', 'F', 'F'];
+function robotStage({ P, V, kit }, run, cards, cls, burst) {
+  // 16:9: grid beside the cards. 9:16: a big grid with the cards in rows underneath.
+  return V
+    ? `<style>${run.css}</style><div style="display:grid;gap:26px;justify-items:center">${kit.floor(run.token + burst)}<div class="cards ${cls}" style="grid-template-columns:repeat(3,1fr);width:100%">${cards}</div></div>`
+    : `<style>${run.css}</style><div style="display:flex;gap:40px;align-items:center;justify-content:center">${kit.floor(run.token + burst)}<div class="cards ${cls}" style="width:300px">${cards}</div></div>`;
+}
+const ROBOT_BUG = {
+  seconds: 7.5, wSeconds: 7.5, wK: 1, vSeconds: 7.5, vK: 1,
+  html: ({ P, V, hook, kit }) => {
+    // Vertical: start mid-run, so the BUMP lands within the first second.
+    const r = kit.run('bug', PROG_BUG, 0.6, V ? -2.6 : 0.6, 'bugcards');
+    const [bx, by] = kit.xy(r.bumped);
+    const burst = `<div class="burst pop" style="left:${bx - 20}px;top:${by + 18}px;--d:${(r.end + 0.05).toFixed(2)}s">BUMP!</div>`;
+    const stage = robotStage({ P, V, kit }, r, PROG_BUG.map((c) => kit.card(c)).join(''), 'bugcards', burst);
+    return V
+      ? `<div class="scene" style="align-content:start;padding-top:150px;gap:56px"><div class="hook"><div class="eyebrow">Free lesson · Grade 4 Math</div><h1>${hook}</h1></div>${stage}</div>`
+      : `<div class="scene" style="grid-template-columns:auto 1fr;gap:70px;align-items:center">${stage}<div style="display:grid;gap:20px"><div class="eyebrow up">Run it</div><h2 class="up" style="--d:.1s">The robot follows every card exactly.</h2><h2 class="up" style="--d:${(r.end + 0.4).toFixed(2)}s;color:#C4632A">Even the wrong ones.</h2></div></div>`;
+  },
+  css: ({ V }) => (V ? '' : ''),
+};
+const ROBOT_FIX = {
+  seconds: 8, wSeconds: 8, wK: 1, vSeconds: 7, vK: 0.75,
+  html: ({ P, V, kit }) => {
+    const r = kit.run('fix', PROG_FIX, 0.42, 2.2, 'fixcards');
+    const [cx, cy] = kit.xy(kit.CHARGER);
+    const burst = `<div class="burst ok pop" style="left:${cx - 200}px;top:${cy - 100}px;--d:${(r.end + 0.05).toFixed(2)}s">CHARGED ✓</div>`;
+    const cards = PROG_FIX.map((c, i) => kit.card(c, i === 3 ? 'newcard' : '')).join('');
+    const stage = robotStage({ P, V, kit }, r, cards, 'fixcards', burst);
+    const note = `<div class="bubble tail up" style="--d:.2s">The bug was <span class="fill">one FORWARD missing</span>. It made the robot <span class="fill">turn too early</span>.</div>`;
+    return V
+      ? `<div class="scene" style="align-content:start;padding-top:150px;gap:40px"><div class="eyebrow up">Debug it · C3.2</div>${note}${stage}</div>`
+      : `<div class="scene" style="grid-template-columns:auto 1fr;gap:70px;align-items:center">${stage}<div style="display:grid;gap:22px"><div class="eyebrow up">Debug it · C3.2</div>${note}<p class="lead up" style="--d:1.2s">Add the card. Run it again.</p></div></div>`;
+  },
+  css: () => `.newcard{animation:newc .5s cubic-bezier(.3,1.6,.5,1) calc(1.4s * var(--k,1)) both, lit .45s ease calc(var(--hl) * var(--k,1)) both}@keyframes newc{from{opacity:0;transform:translateX(-120px) scale(.6)}}`,
+};
+
 export const LESSONS = {
+  'debug-the-robot-teacher': {
+    tier: 'learn', glyph: 'math', mood: 'bright',
+    vhook: 'Teach Grade 4 coding &amp; AI literacy with <em>zero screens</em>', shareTo: 'Grade 4 teacher',
+    vsteps: ['Tape a 6 × 6 grid on the floor.', 'Groups write code on cards.', 'The teacher is the robot. Find the bug.'],
+    title: 'Debug the Robot Teacher',
+    gradeText: 'Grade 4', subject: 'Math',
+    hook: 'The teacher becomes a robot that does exactly what the code says. No screens.',
+    facts: ['45 to 60 min', 'No screens', 'AI-resistant'],
+    courseLine: 'Ontario Grade 4 Mathematics · C3 Coding',
+    expectations: [
+      { code: 'C3.1', course: 'Grade 4 Mathematics', quote: 'solve problems and create computational representations of mathematical situations by [[writing and executing code]], including code that involves sequential, concurrent, repeating, and nested events' },
+      { code: 'C3.2', course: 'Grade 4 Mathematics', quote: 'read and alter existing code, including code that involves sequential, concurrent, repeating, and nested events, and [[describe how changes to the code affect the outcomes]]' },
+    ],
+    goal: ['Students write and fix code with [[sequences, repeats and nested repeats]],', 'and learn that a program only does what a person told it to.'],
+    time: '45 to 60 minutes', stepsTitle: 'Set up in five minutes',
+    steps: ['Tape a 6 × 6 grid on the floor.', 'Add a charging station and a few chairs.', 'Groups write code on cards.', 'The teacher plays the robot, exactly.', 'Swap one card. Find the bug. Explain it.'],
+    demo: ROBOT_BUG,
+    demo2: ROBOT_FIX,
+    human: 'Writing the code, finding the bug, and [[explaining what the change did]].',
+    skills: ['Sequencing steps in order', 'Repeats and nested repeats', 'Finding and fixing bugs', 'Explaining cause and effect', 'Working as a team'],
+    why: [
+      { b: 'Concrete', s: 'Every step walks across the floor, so cause and effect is impossible to miss.' },
+      { b: 'Visible', s: 'No device. All the thinking happens out loud, where you can assess it.' },
+      { b: 'Foundational', s: 'Every program is a list of human decisions. AI is made by people too.' },
+    ],
+    evidence: { lead: 'Each group’s final code cards, and one sentence:', frame: 'The bug was <span class="fill">___</span>. It made the robot <span class="fill">___</span>.' },
+  },
+
   'ex-sorting-machine': {
+    vhook: "Teach Grade 2 <em>AI literacy</em> with a game and zero screens", shareTo: "Grade 2 teacher",
+    vsteps: ["A student plays the Machine.", "The class teaches it with labelled cards.", "Then come the tricky ones."],
     tier: 'learn', glyph: 'science', mood: 'calm',
     title: 'Teach the Sorting Machine',
     gradeText: 'Grades 2–3', subject: 'Science',
@@ -52,7 +125,7 @@ export const LESSONS = {
     steps: ['A student plays the Machine, back to the class.', 'The class shows labelled cards: “has fur” or “no fur”.', 'The Machine sorts new cards with no label.', 'Save the tricky ones for last.', 'Ask: why did the Machine get it wrong?'],
     demo: {
       seconds: 15,
-      html: ({ P }) => demoShell({ P },
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
         cap('The game', 'It only knows the examples we show it.', 'Then the class tests it with animals it has never seen.', 6),
         `<div class="bins">
           <div class="bin"><h4>Has fur</h4>${['Bear', 'Cat', 'Rabbit'].map((a, i) => `<div class="paper acard drop" style="--d:${0.5 + i * 0.5}s">${a}<em>labelled</em></div>`).join('')}</div>
@@ -74,6 +147,8 @@ export const LESSONS = {
   },
 
   'ex-be-the-recommender': {
+    vhook: "Build a <em>recommendation algorithm</em> by hand in Grade 6 math", shareTo: "Grade 6 teacher",
+    vsteps: ["Survey the class.", "Write the rule on paper.", "Find who it fails."],
     tier: 'engage', glyph: 'math', mood: 'focus',
     title: 'Be the Recommender',
     gradeText: 'Grades 5–7', subject: 'Math',
@@ -89,7 +164,7 @@ export const LESSONS = {
     steps: ['Survey the class: five books or games each.', 'Groups write a rule on paper.', 'Test it on three classmates.', 'Find the classmate it served worst.', 'Explain why the data led there.'],
     demo: {
       seconds: 15,
-      html: ({ P }) => demoShell({ P },
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
         cap('The rule', 'Every suggestion comes from data and a rule someone chose.', 'So who does the rule leave out?', 7),
         `${exampleTag(P)}
         <div class="paper rule up" style="--d:.5s">If you liked <span class="fill">a dragon book</span>, you will like <span class="fill">another fantasy series</span> because <span class="fill">both have magic</span>.</div>
@@ -108,6 +183,8 @@ export const LESSONS = {
   },
 
   'ex-mission-control-bot': {
+    vhook: "Grade 6s catch an AI <em>being confidently wrong</em>", shareTo: "Grade 6 teacher",
+    vsteps: ["Quiz the teacher’s bot.", "Check every answer.", "Write the trust rules."],
     tier: 'engage', glyph: 'science', mood: 'bright',
     title: 'Catch Mission Control',
     gradeText: 'Grade 6', subject: 'Science',
@@ -120,7 +197,7 @@ export const LESSONS = {
     steps: ['The teacher builds and limits the bot.', 'Pairs ask it ten questions.', 'They check every answer in the textbook.', 'Pairs compare score sheets.', 'The class writes three trust rules.'],
     demo: {
       seconds: 16,
-      html: ({ P }) => demoShell({ P },
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
         cap('Check every answer', 'Confident is not the same as correct.', 'Each answer gets a score: correct, wrong, or couldn’t check.', 8),
         `${exampleTag(P)}
         <div class="chat">
@@ -144,6 +221,8 @@ export const LESSONS = {
   },
 
   'ex-defend-your-data': {
+    vhook: "Grade 9 science with data <em>no AI has ever seen</em>", shareTo: "Grade 9 science teacher",
+    vsteps: ["Measure the schoolyard.", "Graph it by hand.", "Defend it live."],
     tier: 'build', glyph: 'science', mood: 'focus',
     title: 'Defend Your Data, Live',
     gradeText: 'Grade 9', subject: 'Science',
@@ -159,7 +238,7 @@ export const LESSONS = {
     steps: ['Measure one indicator at three sites.', 'Graph it by hand, in class.', 'Write one claim.', 'Defend it: five minutes of live questions.'],
     demo: {
       seconds: 15,
-      html: ({ P }) => demoShell({ P },
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
         cap('Defend it live', 'Their data. Their graph. Their claim.', 'Then the class and the teacher ask the hard questions.', 7),
         `${exampleTag(P)}
         <div class="chart">${[[0.85, 0.6], [0.55, 1.1], [0.25, 1.6]].map(([h, d]) => `<div class="bar" style="height:${h * 100}%;--d:${d}s"></div>`).join('')}</div>
@@ -179,6 +258,8 @@ export const LESSONS = {
   },
 
   'fact-check-the-civic-bot': {
+    vhook: "Grade 10s <em>fact-check a chatbot</em> on a real local issue", shareTo: "civics teacher",
+    vsteps: ["Ask a chatbot about a local issue.", "Check every claim.", "Find who it left out."],
     tier: 'build', glyph: 'social', mood: 'bright',
     title: 'Fact-Check the Civic Bot',
     gradeText: 'Grade 10', subject: 'Civics',
@@ -195,7 +276,7 @@ export const LESSONS = {
     steps: ['Pairs pick a live local issue.', 'They ask a chatbot who wants what.', 'They check every claim against primary sources.', 'They find who the AI left out.', 'They propose two actions and argue which is better.'],
     demo: {
       seconds: 16,
-      html: ({ P }) => demoShell({ P },
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
         cap('The claim-check', 'Every claim gets a source and a verdict.', 'Then: whose view did the AI leave out?', 8),
         `${exampleTag(P)}
         <div class="msg a up" style="--d:.5s;max-width:100%"><b>Chatbot · a new bike lane on Main Street</b>Council approved the plan. It will remove all parking. Cyclists and drivers are the groups affected.</div>

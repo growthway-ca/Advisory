@@ -55,10 +55,20 @@ Two free classroom projects a week. Each one is a full lesson on growthway.ca/pr
 9. **LinkedIn** (when a `platform = 'linkedin'` account exists): queue a second post on that account with
    `kind = 'document'`, the same slides (the uploader builds the PDF), a LinkedIn caption (first two lines carry it;
    the link `https://growthway.ca/projects/project/<id>` goes in the text, it is clickable there), `category = 'project'`.
-10. **Explainer video** (every project): add the lesson to `reels/explainers/lessons.mjs` (curriculum quotes word for
-    word with `[[highlights]]`, and one demo scene that shows the lesson happening, with examples labelled "Example"),
-    then run `node reels/explainers/lesson.mjs <id>` and `... --portrait`. The title frame carries the Growthway logo
-    and name automatically. Copy the 16:9 `explainer.mp4` and `poster.png` to growthway-platform
-    `public/projects/media/<id>.mp4` / `<id>.jpg` (jpg via ffmpeg), add `video: { src, poster, length }` to the project,
-    and queue the vertical one as a reel (`kind = 'reel'`, `category = 'project'`, after-school slot on another day).
+10. **Explainer videos** (every project): add the lesson to `reels/explainers/lessons.mjs`. Curriculum quotes go in
+    word for word with `[[highlights]]`. Add one demo scene that shows the lesson happening, with examples labelled
+    "Example". For the vertical cut, add `vhook` (the scroll-stopping line, e.g. "Teach Grade 4 coding & AI literacy
+    with <em>zero screens</em>"), `vsteps` (three short beats) and `shareTo` ("Grade 4 teacher").
+    Run `node reels/explainers/lesson.mjs <id>` and `... --portrait`. The template handles the rest:
+    - Growthway palette only (Forest #1F3D2C, Sage #DCEAC9, Oat #F7F5EE, Copper #C4632A), with the logo and name on
+      the opening frame.
+    - **16:9 (lesson page), about 60-75 s, instructional:** title, where it fits, goal, how it runs, demo, what stays
+      human, skills, why it works, evidence. It closes on "Want AI-resistant lessons like this built for your faculty?
+      Book a PD day at growthway.ca" (viewers are already on the free lesson page).
+    - **9:16 (Instagram/LinkedIn), 40-45 s, hook first:** opens on the demo's payoff under `vhook`, then how it runs,
+      the curriculum proof, why it works. It closes on "The full lesson is free · growthway.ca/projects" and "Send this
+      to a <shareTo>".
+    Copy the 16:9 `explainer.mp4` and `poster.png` to growthway-platform `public/projects/media/<id>.mp4` / `<id>.jpg`
+    (jpg via ffmpeg) and add `video: { src, poster, length }` to the project. Queue the vertical one as a reel
+    (`kind = 'reel'`, `category = 'project'`, after-school slot, on a different day from the carousel).
 11. Copy the out folder and spec to `social` under `projects/<date>-<id>/`, and list the project in the brief.
