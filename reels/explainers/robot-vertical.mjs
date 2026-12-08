@@ -13,7 +13,8 @@ export function robotVertical({ C, logo, lockup, verticalOutro }) {
   const T = 1.25;
   S.push({
     seconds: 4,
-    extra: `
+    sfx: [[0.12, 'tick'], [0.45, 'tick'], [0.78, 'tick'], [T - 0.3, 'whoosh', 0.9], [T, 'thud', 1.25], [T + 0.02, 'snap', 0.5], [T + 0.45, 'twinkle'], [T + 0.8, 'twinkle'], [T + 1.15, 'twinkle']],
+    extra: `${kit.css}
 .zoom{position:relative;width:960px;height:1020px;justify-self:center;background:#EFEBDF;border-radius:28px;overflow:hidden;animation:shake .42s linear ${T}s both}
 .zoom .tl{position:absolute;background:${C.forest};opacity:.75}
 .zoom .tl.v{top:0;bottom:0;width:10px}.zoom .tl.h{left:0;right:0;height:10px}
@@ -54,7 +55,8 @@ export function robotVertical({ C, logo, lockup, verticalOutro }) {
   // 2. Setup snaps into place.
   S.push({
     seconds: 6,
-    extra: `
+    sfx: [[0.15, 'pop'], [0.6, 'drop'], [0.8, 'drop'], [0.95, 'drop'], [1.1, 'pop', 0.7], ...PROG_FIX.map((_, i) => [1.4 + i * 0.12, 'flick', 0.8])],
+    extra: `${kit.css}
 .snap .floor{animation:snapin .35s cubic-bezier(.3,1.5,.5,1) .15s both}
 @keyframes snapin{from{opacity:0;transform:scale(.7)}}
 .snap .obj{animation:dropin .4s cubic-bezier(.3,1.6,.5,1) both}
@@ -75,14 +77,17 @@ ${PROG_FIX.map((_, i) => `.snap .ccard:nth-child(${i + 1}){animation-delay:${(1.
     const [cx, cy] = kit.xy(kit.CHARGER);
     S.push({
       seconds: 9.4,
-      extra: `${r.css}
-.fixv .ccard:nth-child(4){animation:snapcard .4s cubic-bezier(.3,1.8,.5,1) 3.5s both, lit .45s ease var(--hl) both}
+      sfx: [[3.5, 'snap', 1.1], ...PROG_FIX.map((_, i) => [4.2 + i * 0.4 + 0.06, 'tick', 0.9]), [r.end + 0.05, 'chime', 1.1]],
+      extra: `${kit.css}${r.css}
+.fixv .ccard:nth-child(4){grid-area:2/1;z-index:1;animation:snapcard .4s cubic-bezier(.3,1.8,.5,1) 3.5s both, lit .45s ease var(--hl) both}
+.ghost{grid-area:2/1;display:grid;place-items:center;border:3px dashed ${C.copper};border-radius:11px;font:700 23px Mono;color:${C.copper};animation:ghost .2s ease 3.5s forwards}
+@keyframes ghost{to{opacity:0}}
 @keyframes snapcard{from{opacity:0;transform:translateX(-160px) scale(.5) rotate(-12deg)}}
 .lines{display:grid;gap:10px}.lines div{font:800 50px/1.15 Jakarta;letter-spacing:-.02em}`,
       html: `${lockup()}<div class="scene" style="align-content:start;padding-top:150px;gap:40px">
         <div class="lines"><div class="up" style="--d:.1s">Follow every card literally.</div><div class="up" style="--d:.7s;color:${C.copper}">Even the bad ones.</div><div class="up" style="--d:2.4s;font-size:42px;color:${C.mute}">They find the bug, add the missing step, and run it again.</div></div>
         <div style="display:grid;gap:22px;justify-items:center">${kit.floor(r.token + `<div class="burst ok pop" style="left:${cx - 230}px;top:${cy - 110}px;--d:${(r.end + 0.05).toFixed(2)}s">CHARGED ✓</div>`)}
-        <div class="cards fixv" style="grid-template-columns:repeat(3,1fr);width:100%">${PROG_FIX.map((c) => kit.card(c)).join('')}</div></div></div>`,
+        <div class="cards fixv" style="grid-template-columns:repeat(3,1fr);width:100%">${PROG_FIX.map((c) => kit.card(c)).join('')}<div class="ghost">MISSING?</div></div></div></div>`,
     });
   }
 
@@ -90,7 +95,8 @@ ${PROG_FIX.map((_, i) => `.snap .ccard:nth-child(${i + 1}){animation-delay:${(1.
   const rep = `<div class="ccard big rep"><span class="rh">REPEAT 4</span><span class="rb"><span class="ccard mini"><svg viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></svg>FORWARD</span></span></div>`;
   S.push({
     seconds: 7,
-    extra: `
+    sfx: [[1.1, 'whoosh', 0.7], [1.5, 'pop'], [1.9, 'pop'], [2.3, 'pop']],
+    extra: `${kit.css}
 .nine{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;animation:dim .5s ease 1.1s both}
 @keyframes dim{to{opacity:.3;transform:scale(.94)}}
 .three{display:grid;gap:16px;justify-items:stretch}
@@ -113,6 +119,7 @@ ${PROG_FIX.map((_, i) => `.snap .ccard:nth-child(${i + 1}){animation-delay:${(1.
   const beat = (i, from, to, html) => `<div class="beat" style="animation:beatin .35s ease ${from}s both${to ? `, beatout .3s ease ${to}s forwards` : ''}">${html}</div>`;
   S.push({
     seconds: 8.6,
+    sfx: [[0.05, 'whoosh', 0.5], [2.7, 'whoosh', 0.5], [5.4, 'whoosh', 0.6], [5.6, 'pop', 0.6]],
     extra: `
 .beats{position:relative;height:1200px}
 .beat{position:absolute;inset:0;display:grid;align-content:center;gap:30px}
@@ -128,6 +135,6 @@ ${PROG_FIX.map((_, i) => `.snap .ccard:nth-child(${i + 1}){animation-delay:${(1.
   });
 
   // 6. End card: share prompt, the logo building in the middle, the free lesson.
-  S.push({ seconds: 8, html: verticalOutro('Grade 4 teacher') });
+  S.push({ seconds: 8, html: verticalOutro('Grade 4 teacher'), sfx: [[0.15, 'pop', 0.6], [0.4, 'shimmer', 1.1], [1.4, 'tick', 0.6], [1.8, 'tick', 0.6]] });
   return S;
 }

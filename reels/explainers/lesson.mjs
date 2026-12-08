@@ -19,6 +19,7 @@ import { fonts, logo } from '../growthway/style.mjs';
 import { hashSeed, musicBed } from '../growthway/music.mjs';
 import { LESSONS } from './lessons.mjs';
 import { robotKit } from './robot-kit.mjs';
+import { mix } from './sfx.mjs';
 
 const run = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -122,7 +123,8 @@ em.hl{font-style:normal;background:linear-gradient(transparent 56%,${C.sage} 56%
 .url{font:700 ${P ? 52 : 50}px Mono;color:${C.copper}}
 .share{display:inline-flex;align-items:center;gap:16px;padding:18px 28px;border-radius:40px;background:${C.sage};color:${C.forest};font:800 ${P ? 40 : 34}px Jakarta}
 .share svg{width:40px;height:40px;fill:none;stroke:${C.forest};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.prompt{font:700 ${P ? 34 : 30}px Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.copper}}
+.prompt{font:700 ${P ? 34 : 30}px Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.sage}}
+.dark .url{color:${C.sage}}
 .lockup{position:absolute;z-index:6;top:56px;left:56px;display:flex;align-items:center;gap:12px;font:800 28px Jakarta;color:${C.forest};opacity:.55}
 ${kit.css}
 ${L.css ? L.css({ C, P }) : ''}
@@ -286,8 +288,12 @@ try {
     const silent = path.join(tmp, 'silent.mp4');
     await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-c', 'copy', silent]);
     const wav = path.join(tmp, 'music.wav');
-    await writeFile(wav, musicBed(total, { mood: L.mood ?? 'bright', seed: hashSeed(ID) }));
-    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-filter_complex', `[1:a]volume=0.55,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[a]`, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', path.join(OUT, 'explainer.mp4')]);
+    // Sound effects: each scene can list [seconds-into-scene, sound, gain?] cues.
+    const cues = [];
+    let at = 0;
+    for (const sc of list) { for (const [t, name, g] of sc.sfx ?? []) cues.push([at + t, name, g]); at += sc.seconds; }
+    await writeFile(wav, mix(musicBed(total + 1, { mood: L.mood ?? 'bright', seed: hashSeed(ID) }), cues, total, { musicGain: cues.length ? 0.4 : 0.55 }));
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', path.join(OUT, 'explainer.mp4')]);
     await rm(tmp, { recursive: true, force: true });
   }
   console.log(`${ID}${P ? ' (vertical)' : ''}: ${total.toFixed(1)}s${STILLS ? ' (stills)' : ''}`);
