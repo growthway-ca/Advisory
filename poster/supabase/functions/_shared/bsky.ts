@@ -31,14 +31,42 @@ export async function signIn(identifier: string, password: string, host?: string
 
 type Facet = { index: { byteStart: number; byteEnd: number }; features: Record<string, string>[] };
 
+export const URL_RE = /https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/g;
+
+// Links show shortened in the post, the way the Bluesky app writes them ("cbc.ca/news/canada/britis..."), while the
+// facet keeps the full address. So a long news URL costs about 30 characters of the 300, not 120.
+export function shortUrl(u: string): string {
+  const s = u.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+  return s.length > 30 ? `${s.slice(0, 27)}...` : s;
+}
+export function displayText(text: string): { text: string; links: { start: number; end: number; uri: string }[] } {
+  let out = "", last = 0;
+  const links: { start: number; end: number; uri: string }[] = [];
+  for (const m of text.matchAll(URL_RE)) {
+    out += text.slice(last, m.index!);
+    const short = shortUrl(m[0]);
+    links.push({ start: out.length, end: out.length + short.length, uri: m[0] });
+    out += short;
+    last = m.index! + m[0].length;
+  }
+  return { text: out + text.slice(last), links };
+}
+// A link alone on the last line is the post's "card link": it comes out of the text and is attached as the preview card,
+// so it costs no characters (what you get in the Bluesky app by pasting a link and deleting it). On a post with images,
+// which can't also carry a card, it goes in a reply under the post instead ("Source:" + the card).
+export function splitCardLink(text: string): { text: string; card?: string } {
+  const m = text.match(/\n[ \t]*(https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?])[ \t]*$/);
+  if (!m || !text.slice(0, m.index).trim()) return { text };
+  return { text: text.slice(0, m.index).trimEnd(), card: m[1] };
+}
+// What counts toward Bluesky's 300: the post as it will show, card link removed and other links shortened.
+export const postLength = (text: string) => graphemes(displayText(splitCardLink(text).text).text);
+
 // Links and #hashtags need "facets" (byte ranges) to be clickable on Bluesky.
-function facets(text: string): Facet[] {
+function facets(text: string, links: { start: number; end: number; uri: string }[]): Facet[] {
   const enc = new TextEncoder();
   const byteAt = (i: number) => enc.encode(text.slice(0, i)).length;
-  const out: Facet[] = [];
-  for (const m of text.matchAll(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/g)) {
-    out.push({ index: { byteStart: byteAt(m.index!), byteEnd: byteAt(m.index! + m[0].length) }, features: [{ $type: "app.bsky.richtext.facet#link", uri: m[0] }] });
-  }
+  const out: Facet[] = links.map((l) => ({ index: { byteStart: byteAt(l.start), byteEnd: byteAt(l.end) }, features: [{ $type: "app.bsky.richtext.facet#link", uri: l.uri }] }));
   for (const m of text.matchAll(/(^|\s)(#[\p{L}\p{N}_]*\p{L}[\p{L}\p{N}_]*)/gu)) {
     const start = m.index! + m[1].length;
     out.push({ index: { byteStart: byteAt(start), byteEnd: byteAt(start + m[2].length) }, features: [{ $type: "app.bsky.richtext.facet#tag", tag: m[2].slice(1) }] });
@@ -135,13 +163,28 @@ async function imagesEmbed(s: Session, imgs: Img[]) {
 }
 
 export async function postText(s: Session, text: string, replyTo?: string | null, imgs: Img[] = []): Promise<{ uri: string; cid: string; url: string }> {
-  if (graphemes(text) > MAX_GRAPHEMES) throw new Error(`Bluesky posts are ${MAX_GRAPHEMES} characters at most (this is ${graphemes(text)})`);
-  const record: Record<string, unknown> = { $type: "app.bsky.feed.post", text, createdAt: new Date().toISOString(), langs: ["en"] };
+  const split = splitCardLink(text);
+  const shown = displayText(split.text);
+  const n = graphemes(shown.text);
+  if (n > MAX_GRAPHEMES) throw new Error(`Bluesky posts are ${MAX_GRAPHEMES} characters at most (this is ${n})`);
+  const record: Record<string, unknown> = { $type: "app.bsky.feed.post", text: shown.text, createdAt: new Date().toISOString(), langs: ["en"] };
   if (replyTo) record.reply = await replyRefs(replyTo);
-  const f = facets(text); if (f.length) record.facets = f;
-  // Images win over a link card (a post can show one or the other); the link stays clickable in the text.
-  const embed = imgs.length ? await imagesEmbed(s, imgs) : await linkCard(s, text); if (embed) record.embed = embed;
+  const f = facets(shown.text, shown.links); if (f.length) record.facets = f;
+  // Images win over a link card (a post can show one or the other); in-text links stay clickable.
+  const embed = imgs.length ? await imagesEmbed(s, imgs) : await linkCard(s, split.card ?? text); if (embed) record.embed = embed;
   const r = await xrpc(s.pds, "com.atproto.repo.createRecord", { jwt: s.jwt, body: { repo: s.did, collection: "app.bsky.feed.post", record } });
+  if (imgs.length && split.card) {
+    // The source as a reply under the image post, best effort: the main post is already up.
+    try {
+      const me = { uri: r.uri, cid: r.cid };
+      const root = (record.reply as { root?: { uri: string; cid: string } } | undefined)?.root ?? me;
+      const card = await linkCard(s, split.card);
+      const src = card ? { text: "Source:", links: [] } : displayText(`Source: ${split.card}`);
+      const reply: Record<string, unknown> = { $type: "app.bsky.feed.post", text: src.text, createdAt: new Date().toISOString(), langs: ["en"], reply: { root, parent: me } };
+      if (card) reply.embed = card; else reply.facets = facets(src.text, src.links);
+      await xrpc(s.pds, "com.atproto.repo.createRecord", { jwt: s.jwt, body: { repo: s.did, collection: "app.bsky.feed.post", record: reply } });
+    } catch { /* the post is up; the source reply is a bonus */ }
+  }
   return { uri: r.uri, cid: r.cid, url: `https://bsky.app/profile/${s.handle}/post/${String(r.uri).split("/").pop()}` };
 }
 

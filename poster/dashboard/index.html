@@ -315,6 +315,12 @@ const isBsky = (p) => acct(p.account_id).platform === "bluesky";
 const isLi = (p) => acct(p.account_id).platform === "linkedin";
 const isSlides = (p) => p.kind === "carousel" || p.kind === "document";
 const graphemes = (t) => [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(t ?? "")].length;
+// Bluesky shows links shortened (the publisher writes them as "site.com/path..." and keeps the full link clickable), so
+// a link counts about 30 characters toward the 300, however long the address is.
+const shortUrl = (u) => { const s = u.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""); return s.length > 30 ? `${s.slice(0, 27)}...` : s; };
+// A link alone on the last line becomes the preview card (or, on a post with images, a "Source:" reply) and costs nothing.
+const cardSplit = (t) => (t ?? "").replace(/\n[ \t]*https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?][ \t]*$/, "");
+const bskyLen = (t) => graphemes(cardSplit(t).replace(/https?:\/\/[^\s<>"')\]]+[^\s<>"')\].,;:!?]/g, shortUrl));
 const netName = (a) => ({ bluesky: "Bluesky", linkedin: "LinkedIn" })[a.platform] ?? "Instagram";
 const onNet = (a) => a.platform && a.platform !== "instagram" ? ` on ${netName(a)}` : "";
 function openSheet(html) { $("#sheet-body").innerHTML = html; $("#sheet").hidden = false; document.body.style.overflow = "hidden"; }
@@ -463,7 +469,7 @@ function postCard(p) {
       ${p.reply_to ? `<div class="replyctx">Replying to <b>@${esc(p.reply_context?.author ?? "")}</b>${p.reply_context?.likes != null ? ` · ♥ ${nfmt(p.reply_context.likes)}` : ""}<br>${esc((p.reply_context?.text ?? "").slice(0, 400))}${p.reply_context?.url ? `<br><a href="${esc(p.reply_context.url)}" target="_blank" rel="noopener">Open the post</a>` : ""}</div>` : ""}
       <textarea data-f="caption" ${editable ? "" : "disabled"}>${esc(p.caption)}</textarea>
       ${isLi(p) ? `<div class="muted"><span data-count>${p.caption.length}</span>/3000 characters · the first two lines show before "see more"; links and #hashtags are clickable</div>`
-        : p.kind === "text" ? `<div class="muted"><span data-count>${graphemes(p.caption)}</span>/300 characters · links and #hashtags become clickable, and the first link gets a preview card</div>`
+        : p.kind === "text" ? `<div class="muted"><span data-count>${bskyLen(p.caption)}</span>/300 characters · a link on its own last line becomes the preview card and costs nothing; other links count about 30</div>`
         : `<div class="muted"><span data-count>${p.caption.length}</span>/2200 characters · ${(p.caption.match(/#\w+/g) ?? []).length}/30 hashtags</div>`}
       ${p.error ? `<p class="err">${esc(p.error)}</p>` : ""}
       ${p.kind === "text" || isLi(p) ? "" : `<div class="row">
@@ -534,7 +540,7 @@ function wirePost(p) {
   paintImages();
   const extra = () => (text || isLi(p) ? {} : { location_id: loc.value || null, trial: trial.value || null });
   cap.oninput = () => {
-    root.querySelector("[data-count]").textContent = text && !isLi(p) ? graphemes(cap.value) : cap.value.length;
+    root.querySelector("[data-count]").textContent = text && !isLi(p) ? bskyLen(cap.value) : cap.value.length;
     if (text) repaintPreview();
   };
   const upd = async (patch, msg) => {
@@ -549,7 +555,7 @@ function wirePost(p) {
     }
     if (text) {
       if (!cap.value.trim()) { toast("The post is empty"); return false; }
-      if (graphemes(cap.value) > 300) { toast(`Bluesky posts are 300 characters at most (this is ${graphemes(cap.value)})`); return false; }
+      if (bskyLen(cap.value) > 300) { toast(`Bluesky posts are 300 characters at most (this is ${bskyLen(cap.value)})`); return false; }
       return true;
     }
     if (cap.value.length > 2200) { toast("Caption is over Instagram's 2,200 characters"); return false; }
