@@ -139,11 +139,11 @@ with the card under the post. Prefer a Canadian outlet's article over a wire cop
 didn't open. Other links inside the text count about 30 characters each.
 **Images:** posts with an image get about 5× the likes on Matt's account, so give 2–4 posts in the set an image card
 made with `node social/bsky-card.mjs <spec.json> <out dir>`. Matt's personal brand (Dec. 8): cream paper, forest ink,
-one coral signal colour, editorial serif headlines, never Growthway's look. **The card must add something the post
+one coral signal colour, editorial serif headlines, never Growthway's look. No header chip, date or name on the card: it is about the content, not Matt. **The card must add something the post
 doesn't say**: the comparison, the context rows, the full result table. Pick the type that carries the most information:
 `compare` (two numbers that tell the story), `stat` (one number plus 2–3 context rows), `results` (votes, rankings,
 scorecards), `facts` (2–4 numbered facts), `quote` (word for word, with a context line), and `statement` only when
-nothing else fits. Give every card a `topic` chip, a `date` and a `source`. Same sourcing rules, quotes word for word.
+nothing else fits. Give every card a `source` (a small line at the bottom). Same sourcing rules, quotes word for word.
 Look at each card before queuing; fix overflow warnings. For a post with a card, insert it with
 `status 'uploading'` and `media_alt` (a JSON array with one plain description per image, saying what the card says), take
 the returned `id, upload_token`, and run `node social/queue-reel.mjs <id> <upload_token> <out dir>`; it uploads 01.jpg…

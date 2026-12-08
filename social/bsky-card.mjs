@@ -2,7 +2,8 @@
 // editorial serif headlines. Every card must carry information the post text doesn't (a comparison, the context, the
 // full result), not just repeat it. 1600x900 (16:9 shows uncropped on Bluesky).
 // Usage: node social/bsky-card.mjs <spec.json> <out dir>
-// spec: an array of up to 4 cards. Every card takes `topic` (chip, e.g. "Ontario · Education"), `date`, `source`.
+// spec: an array of up to 4 cards. Every card takes `source` (a small line at the bottom). No header, date or name:
+// the card is about the content, not Matt.
 //   { "type": "stat",    "value": "2", "unit": "inspectors", "headline": "…", "context": [["2013", "…"], ["Now", "…"]] }
 //   { "type": "compare", "headline": "…", "left": {"value": "2", "label": "…"}, "right": {"value": "408", "label": "…"}, "note": "…" }
 //   { "type": "quote",   "text": "…", "who": "…", "role": "…", "context": "…" }
@@ -43,21 +44,21 @@ body::before{content:"";position:absolute;inset:0;background:radial-gradient(120
 .chip{background:${C.ink};color:${C.paper};padding:12px 18px 11px;border-radius:999px;display:flex;align-items:center;gap:12px}
 .chip i{width:10px;height:10px;border-radius:50%;background:${C.coral};display:block}
 .date{color:${C.mute}}
-.main{position:absolute;left:96px;right:96px;top:150px;bottom:170px;display:flex;flex-direction:column;justify-content:center}
+.main{position:absolute;left:110px;right:110px;top:80px;bottom:120px;display:flex;flex-direction:column;justify-content:center}
 .h{font-family:News,serif;font-weight:600;letter-spacing:-.02em;line-height:1.04}
 mark{background:linear-gradient(transparent 62%,${C.coral} 62%,${C.coral} 92%,transparent 92%);color:inherit;padding:0 .04em}
 .sub{margin-top:26px;font:italic 500 40px/1.25 News,serif;color:${C.mute};max-width:1250px}
 .foot{position:absolute;left:0;right:0;bottom:0;height:120px;background:${C.ink};color:${C.paper};display:flex;align-items:center;padding:0 96px;gap:22px}
 .mono{width:58px;height:58px;border-radius:50%;background:${C.coral};color:${C.ink};display:grid;place-items:center;font:800 23px/1 Jakarta;letter-spacing:-.02em;flex:none}
 .name{font:800 30px/1 Jakarta;letter-spacing:-.01em}.name span{display:block;font:500 19px/1 Mono;letter-spacing:.06em;opacity:.65;margin-top:9px}
-.src{margin-left:auto;font:500 19px/1.4 Mono,monospace;letter-spacing:.04em;opacity:.7;text-align:right;max-width:760px}
+.src{position:absolute;left:110px;right:110px;bottom:52px;font:500 19px/1.4 Mono,monospace;letter-spacing:.04em;color:${C.mute}}
 /* stat */
 .stat{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center}
 .big{font:800 330px/.82 Jakarta;letter-spacing:-.06em;position:relative}
 .big small{display:block;font:500 24px/1.4 Mono;letter-spacing:.12em;text-transform:uppercase;margin-top:34px;color:${C.mute};max-width:340px}
 .big::after{content:"";position:absolute;left:4px;top:-30px;width:90px;height:14px;background:${C.coral}}
 .ctx{margin-top:34px;border-top:2px solid ${C.ink}}
-.ctx div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid ${C.line};font:600 30px/1.3 Jakarta}
+.ctx div{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid ${C.line};font:600 34px/1.3 Jakarta}
 .ctx b{font:500 22px/1.7 Mono;letter-spacing:.12em;text-transform:uppercase;color:${C.coral}}
 /* compare */
 .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:end;margin-top:46px}
@@ -69,17 +70,17 @@ mark{background:linear-gradient(transparent 62%,${C.coral} 62%,${C.coral} 92%,tr
 .q{font-family:News,serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;position:relative;padding-left:110px}
 .q::before{content:"“";position:absolute;left:-6px;top:-38px;font:600 230px/1 News;color:${C.coral}}
 .who{margin-top:34px;padding-left:110px;font:800 32px/1 Jakarta}.who span{font:500 22px/1 Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.mute};margin-left:16px}
-.qctx{margin:30px 0 0 110px;padding:16px 22px;border-left:6px solid ${C.coral};background:rgba(15,58,43,.05);font:600 27px/1.35 Jakarta;max-width:1200px}
+.qctx{margin:30px 0 0 110px;padding:16px 22px;border-left:6px solid ${C.coral};background:rgba(15,58,43,.05);font:600 31px/1.35 Jakarta;max-width:1250px}
 /* facts */
 .facts{margin-top:34px;display:grid;gap:0;border-top:2px solid ${C.ink}}
 .facts div{display:grid;grid-template-columns:90px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid ${C.line};font:600 33px/1.3 Jakarta}
 .facts b{font:500 26px/1 Mono;color:${C.coral};letter-spacing:.06em}
 /* results */
 .res{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;border-top:2px solid ${C.ink}}
-.res div{display:flex;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid ${C.line};font:600 28px/1.2 Jakarta}
+.res div{display:flex;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid ${C.line};font:600 34px/1.2 Jakarta}
 .res em{font-style:normal;margin-left:auto;font:500 21px/1 Mono;letter-spacing:.1em;padding:9px 12px 8px;border-radius:6px;border:2px solid ${C.ink}}
 .res .hot em{background:${C.coral};border-color:${C.coral};color:${C.ink}}
-.res small{display:block;font:500 19px/1.3 Mono;color:${C.mute};letter-spacing:.04em;margin-top:6px}`;
+.res small{display:block;font:500 22px/1.3 Mono;color:${C.mute};letter-spacing:.04em;margin-top:6px}`;
 
 function page(c) {
   let body = '';
@@ -99,9 +100,8 @@ function page(c) {
     body = `${H(c.headline ?? c.text, [[50, 112], [90, 92], [140, 76], [220, 62]])}${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}`;
   }
   return `<!doctype html><html><head><meta charset="utf-8"><style>${fontCss}${CSS}</style></head><body>
-<div class="top"><div class="chip"><i></i>${esc(c.topic ?? 'Matt Parreira')}</div><div class="date">${esc(c.date ?? '')}</div></div>
 <div class="main">${body}</div>
-<div class="foot"><div class="mono">MP</div><div class="name">Matt Parreira<span>@mattparreira.bsky.social</span></div>${c.source ? `<div class="src">Source: ${esc(c.source)}</div>` : ''}</div></body></html>`;
+${c.source ? `<div class="src">Source: ${esc(c.source)}</div>` : ''}</body></html>`;
 }
 
 const cards = JSON.parse(await readFile(specFile, 'utf8'));
