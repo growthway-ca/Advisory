@@ -1,3 +1,5 @@
+import { robotVertical } from './robot-vertical.mjs';
+
 // Lesson content for the explainer template (lesson.mjs). Curriculum quotes are word for word from the Ontario
 // Ministry site (ellipses mark cuts); [[...]] highlights a phrase. Demo scenes are illustrations of how the lesson
 // runs: names, claims and data in them are examples, and say so on screen.
@@ -100,6 +102,7 @@ export const LESSONS = {
     steps: ['Tape a 6 × 6 grid on the floor.', 'Add a charging station and a few chairs.', 'Groups write code on cards.', 'The teacher plays the robot, exactly.', 'Swap one card. Find the bug. Explain it.'],
     demo: ROBOT_BUG,
     demo2: ROBOT_FIX,
+    vertical: robotVertical,
     human: 'Writing the code, finding the bug, and [[explaining what the change did]].',
     skills: ['Sequencing steps in order', 'Repeats and nested repeats', 'Finding and fixing bugs', 'Explaining cause and effect', 'Working as a team'],
     why: [

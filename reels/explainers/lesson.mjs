@@ -122,7 +122,8 @@ em.hl{font-style:normal;background:linear-gradient(transparent 56%,${C.sage} 56%
 .url{font:700 ${P ? 52 : 50}px Mono;color:${C.copper}}
 .share{display:inline-flex;align-items:center;gap:16px;padding:18px 28px;border-radius:40px;background:${C.sage};color:${C.forest};font:800 ${P ? 40 : 34}px Jakarta}
 .share svg{width:40px;height:40px;fill:none;stroke:${C.forest};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.logo .ring,.logo .bar,.logo .leaf{}
+.prompt{font:700 ${P ? 34 : 30}px Mono;letter-spacing:.08em;text-transform:uppercase;color:${C.copper}}
+.lockup{position:absolute;z-index:6;top:56px;left:56px;display:flex;align-items:center;gap:12px;font:800 28px Jakarta;color:${C.forest};opacity:.55}
 ${kit.css}
 ${L.css ? L.css({ C, P }) : ''}
 `;
@@ -135,7 +136,17 @@ const page = (fontCss, body, { k = 1, extra = '' } = {}) =>
   `<!doctype html><html><head><meta charset="utf-8"><style>${css(fontCss)}${LOGO_CSS}${extra}</style></head><body style="--k:${k}">${body}</body></html>`;
 
 const brand = (d = 0.05) => `<div class="brandbar fade" style="--d:${d}s">${logo(C.oat, { size: P ? 72 : 60, build: true, delay: d })}Growthway</div>`;
-const ctx = { C, P, esc, rich, kit, icon };
+// The vertical end card: copper share prompt, the logo building in the centre, the free-lesson line.
+function verticalOutro(shareTo) {
+  return `<div class="scene dark outro" style="gap:46px">
+      <div class="prompt up" style="--d:.15s">Send to a ${esc(shareTo)}</div>
+      <div class="pop" style="--d:.3s">${logo(C.oat, { size: 260, build: true, delay: 0.35 })}</div>
+      <div class="cta up" style="--d:1.4s">The full lesson is free.</div>
+      <div class="url up" style="--d:1.8s">growthway.ca/projects</div></div>`;
+}
+// A faint Growthway Projects lockup that stays in the corner, so a swipe-away still sees the brand.
+const lockup = () => `<div class="lockup">${logo(C.forest, { size: 40 })}Growthway Projects</div>`;
+const ctx = { C, P, esc, rich, kit, icon, logo, lockup, verticalOutro };
 
 // ---------- 16:9: instructional, for the lesson page ----------
 function wide() {
@@ -203,11 +214,8 @@ function vertical() {
       <div class="eyebrow up">Why it works in ${esc(L.gradeText)}</div>
       <div class="tierbar up" style="--d:.15s">${esc(T.name)}: ${esc(T.rule)}</div>
       <div class="why">${L.why.map((w, i) => `<div class="up" style="--d:${0.5 + i * 0.5}s"><b>${esc(w.b)}</b><span>${esc(w.s)}</span></div>`).join('')}</div></div>` });
-  // 5. Free lesson + share nudge.
-  S.push({ seconds: 6.5, html: `${brand(0.05)}<div class="scene dark outro">
-      <div class="cta up" style="--d:.3s">The full lesson is free.</div>
-      <div class="url up" style="--d:.7s">growthway.ca/projects</div>
-      <div class="share pop" style="--d:1.3s"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>Send this to a ${esc(L.shareTo)}</div></div>` });
+  // 5. Free lesson + share nudge, logo building in the middle of the card.
+  S.push({ seconds: 7, html: verticalOutro(L.shareTo) });
   return S;
 }
 
@@ -247,7 +255,7 @@ async function still(browser, html, at, file) {
 }
 
 const fontCss = await fonts();
-const list = (P ? vertical() : wide()).map((s) => ({ ...s, page: page(fontCss, s.html, { k: s.k ?? 1, extra: s.extra ?? '' }) }));
+const list = (P ? (L.vertical ? L.vertical(ctx) : vertical()) : wide()).map((s) => ({ ...s, page: page(fontCss, s.html, { k: s.k ?? 1, extra: s.extra ?? '' }) }));
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch(CHROMIUM ? { executablePath: CHROMIUM } : {});

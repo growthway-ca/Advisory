@@ -1,7 +1,7 @@
 // Floor-grid robot kit for the Debug the Robot Teacher demo: tape grid, START, charger, chairs, code cards, and a
 // robot token whose moves are simulated from the program and turned into CSS keyframes.
-export function robotKit({ C, P }) {
-  const CELL = P ? 150 : 100, N = 6, GRID = CELL * N;
+export function robotKit({ C, P, cell }) {
+  const CELL = cell ?? (P ? 150 : 100), N = 6, GRID = CELL * N;
   const START = [0, 5], CHARGER = [4, 1], CHAIRS = [[2, 2], [3, 4], [5, 3]];
   const xy = ([x, y]) => [x * CELL, y * CELL];
   const TOK = CELL - 14;
