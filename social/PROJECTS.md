@@ -55,4 +55,10 @@ Two free classroom projects a week. Each one is a full lesson on growthway.ca/pr
 9. **LinkedIn** (when a `platform = 'linkedin'` account exists): queue a second post on that account with
    `kind = 'document'`, the same slides (the uploader builds the PDF), a LinkedIn caption (first two lines carry it;
    the link `https://growthway.ca/projects/project/<id>` goes in the text, it is clickable there), `category = 'project'`.
-10. Copy the out folder and spec to `social` under `projects/<date>-<id>/`, and list the project in the brief.
+10. **Explainer video** (every project): add the lesson to `reels/explainers/lessons.mjs` (curriculum quotes word for
+    word with `[[highlights]]`, and one demo scene that shows the lesson happening, with examples labelled "Example"),
+    then run `node reels/explainers/lesson.mjs <id>` and `... --portrait`. The title frame carries the Growthway logo
+    and name automatically. Copy the 16:9 `explainer.mp4` and `poster.png` to growthway-platform
+    `public/projects/media/<id>.mp4` / `<id>.jpg` (jpg via ffmpeg), add `video: { src, poster, length }` to the project,
+    and queue the vertical one as a reel (`kind = 'reel'`, `category = 'project'`, after-school slot on another day).
+11. Copy the out folder and spec to `social` under `projects/<date>-<id>/`, and list the project in the brief.

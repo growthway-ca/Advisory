@@ -1,0 +1,215 @@
+// Lesson content for the explainer template (lesson.mjs). Curriculum quotes are word for word from the Ontario
+// Ministry site (ellipses mark cuts); [[...]] highlights a phrase. Demo scenes are illustrations of how the lesson
+// runs: names, claims and data in them are examples, and say so on screen.
+
+// Shared demo layout: caption beside (16:9) or above (9:16) the illustration.
+const demoShell = ({ P }, caption, visual) => `<div class="scene" style="grid-template-columns:${P ? '1fr' : '0.8fr 1.2fr'};align-items:center;gap:${P ? 56 : 70}px">
+  <div style="display:grid;gap:20px">${caption}</div>
+  <div class="vis">${visual}</div>
+</div>`;
+const cap = (eyebrow, title, lead, d = 0) => `<div class="eyebrow up">${eyebrow}</div><h2 class="up" style="--d:.2s">${title}</h2>${lead ? `<p class="lead up" style="--d:${0.6 + d}s">${lead}</p>` : ''}`;
+const exampleTag = (P) => `<div class="small fade" style="--d:.4s;font:600 ${P ? 24 : 20}px Mono;letter-spacing:.06em;text-transform:uppercase;opacity:.7">Example</div>`;
+
+const DEMO_CSS = ({ C, T, P }) => `
+.vis{display:grid;gap:${P ? 22 : 20}px;align-content:center}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bin{border:3px dashed ${C.ink};border-radius:22px;padding:18px;display:grid;gap:12px;align-content:start;min-height:${P ? 330 : 300}px;background:rgba(255,255,255,.55)}
+.bin h4{font:800 ${P ? 32 : 28}px Jakarta;text-align:center}
+.acard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;font:800 ${P ? 30 : 26}px Jakarta}
+.acard em{font:600 ${P ? 20 : 17}px Mono;font-style:normal;color:${C.mute};text-transform:uppercase}
+.row{display:flex;align-items:center;gap:18px}
+.row .paper{flex:1;padding:14px 20px;font:700 ${P ? 30 : 26}px/1.3 Jakarta}
+.guess{font:600 ${P ? 24 : 21}px Mono;color:${C.mute}}
+.chat{display:grid;gap:14px}
+.msg{max-width:88%;padding:16px 22px;border-radius:22px;font:600 ${P ? 30 : 26}px/1.35 Jakarta}
+.msg.q{justify-self:end;background:${C.ink};color:#fff;border-bottom-right-radius:6px}
+.msg.a{justify-self:start;background:${C.paper};border:3px solid ${C.ink};border-bottom-left-radius:6px}
+.msg.a b{display:block;font:700 ${P ? 20 : 17}px Mono;color:${T.dk};text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.tbl{display:grid;gap:10px}
+.tr{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:12px 16px;border-radius:14px;background:${C.paper};border:2px solid ${C.line}}
+.tr span{font:700 ${P ? 28 : 24}px/1.3 Jakarta}
+.tr small{display:block;font:600 ${P ? 21 : 18}px Jakarta;color:${C.mute}}
+.rule{padding:24px 28px;font:800 ${P ? 36 : 32}px/1.35 Jakarta;background:${T.bg}}
+.chart{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:end;height:${P ? 360 : 330}px;padding:0 20px;border-left:5px solid ${C.ink};border-bottom:5px solid ${C.ink};position:relative}
+.bar{border:4px solid ${C.ink};border-bottom:0;border-radius:10px 10px 0 0;background:repeating-linear-gradient(-45deg,${T.c} 0 12px,color-mix(in srgb,${T.c} 70%,#fff) 12px 22px);transform-origin:bottom;animation:grow 1s cubic-bezier(.3,1.2,.5,1) var(--d) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.xl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:0 20px;text-align:center;font:700 ${P ? 26 : 22}px Jakarta;color:${C.mute}}
+.qs{display:flex;flex-wrap:wrap;gap:12px}
+.qs span{padding:12px 18px;border-radius:30px;background:${C.ink};color:#fff;font:700 ${P ? 28 : 24}px Jakarta}
+`;
+
+export const LESSONS = {
+  'ex-sorting-machine': {
+    tier: 'learn', glyph: 'science', mood: 'calm',
+    title: 'Teach the Sorting Machine',
+    gradeText: 'Grades 2–3', subject: 'Science',
+    hook: 'One student plays a machine that can only learn from the examples the class shows it.',
+    facts: ['30 min', 'No screens', 'AI-resistant'],
+    courseLine: 'Ontario Grade 2 Science and Technology',
+    expectations: [{ code: 'B2.1', course: 'Grade 2 Science and Technology', quote: '[[compare physical characteristics of various animals]], including characteristics that are constant and those that change' }],
+    goal: ['Students understand that AI [[learns from examples]] people give it,', 'and that it gets confused by things it has never seen.'],
+    time: '30 minutes', stepsTitle: 'A game, not a worksheet',
+    steps: ['A student plays the Machine, back to the class.', 'The class shows labelled cards: “has fur” or “no fur”.', 'The Machine sorts new cards with no label.', 'Save the tricky ones for last.', 'Ask: why did the Machine get it wrong?'],
+    demo: {
+      seconds: 15,
+      html: ({ P }) => demoShell({ P },
+        cap('The game', 'It only knows the examples we show it.', 'Then the class tests it with animals it has never seen.', 6),
+        `<div class="bins">
+          <div class="bin"><h4>Has fur</h4>${['Bear', 'Cat', 'Rabbit'].map((a, i) => `<div class="paper acard drop" style="--d:${0.5 + i * 0.5}s">${a}<em>labelled</em></div>`).join('')}</div>
+          <div class="bin"><h4>No fur</h4>${['Frog', 'Fish', 'Snake'].map((a, i) => `<div class="paper acard drop" style="--d:${0.75 + i * 0.5}s">${a}<em>labelled</em></div>`).join('')}</div>
+        </div>
+        <div class="row up" style="--d:5.5s"><div class="paper">Whale <span class="guess">· Machine guesses: has fur</span></div><div class="mark n pop" style="--d:6.6s">✗</div></div>
+        <div class="row up" style="--d:7.6s"><div class="paper">Fluffy bird <span class="guess">· Machine guesses: has fur</span></div><div class="mark n pop" style="--d:8.7s">✗</div></div>
+        <div class="bubble tail up" style="--d:10s">“It never saw a whale. It needed more examples!”</div>`),
+    },
+    human: 'Choosing the examples and [[explaining the Machine’s mistakes]]. That explanation is the learning.',
+    skills: ['Comparing characteristics', 'Sorting and classifying', 'Explaining reasoning', 'Asking good questions'],
+    why: [
+      { b: 'Playful', s: 'A game with a classmate as the machine. Seven-year-olds can play it and argue about it.' },
+      { b: 'No screens', s: 'AI is the topic, not a tool. Nothing to log into, nothing to supervise.' },
+      { b: 'Foundational', s: 'An AI is only as good as its examples, and a person is always behind the machine.' },
+    ],
+    evidence: { lead: 'Students say, in their own words:', frame: 'The Machine got <span class="fill">the whale</span> wrong because <span class="fill">it never saw one</span>.' },
+    css: DEMO_CSS,
+  },
+
+  'ex-be-the-recommender': {
+    tier: 'engage', glyph: 'math', mood: 'focus',
+    title: 'Be the Recommender',
+    gradeText: 'Grades 5–7', subject: 'Math',
+    hook: 'Students build a recommendation rule by hand, test it on classmates, then find who it fails.',
+    facts: ['1 to 2 hours', 'No screens', 'AI-resistant'],
+    courseLine: 'Ontario Grade 6 Mathematics · Data',
+    expectations: [
+      { code: 'D1.2', course: 'Grade 6 Mathematics', quote: '[[collect qualitative data]]… to answer questions of interest about a population, and organize the sets of data as appropriate' },
+      { code: 'D1.6', course: 'Grade 6 Mathematics', quote: 'analyse different sets of data… [[challenging preconceived notions, and drawing conclusions]], then make convincing arguments and informed decisions' },
+    ],
+    goal: ['Students understand how a recommendation system [[turns data into suggestions]],', 'and who it leaves out.'],
+    time: '1 to 2 hours', stepsTitle: 'Build the algorithm by hand',
+    steps: ['Survey the class: five books or games each.', 'Groups write a rule on paper.', 'Test it on three classmates.', 'Find the classmate it served worst.', 'Explain why the data led there.'],
+    demo: {
+      seconds: 15,
+      html: ({ P }) => demoShell({ P },
+        cap('The rule', 'Every suggestion comes from data and a rule someone chose.', 'So who does the rule leave out?', 7),
+        `${exampleTag(P)}
+        <div class="paper rule up" style="--d:.5s">If you liked <span class="fill">a dragon book</span>, you will like <span class="fill">another fantasy series</span> because <span class="fill">both have magic</span>.</div>
+        <div class="tbl">${[['Classmate 1', 'Loved it', 'y'], ['Classmate 2', 'Liked it', 'y'], ['Classmate 3', 'Only reads sports comics', 'n']].map(([n, r, m], i) => `<div class="tr up" style="--d:${2.2 + i * 1.1}s"><span>${n}<small>${r}</small></span><div class="mark ${m} pop" style="--d:${2.7 + i * 1.1}s">${m === 'y' ? '✓' : '✗'}</div></div>`).join('')}</div>
+        <div class="bubble tail up" style="--d:7.5s">“Our survey had almost no sports fans, so our rule never learned what they like.”</div>`),
+    },
+    human: 'Writing the rule and [[explaining who it fails]].',
+    skills: ['Collecting and organizing data', 'Drawing conclusions from data', 'Testing a rule', 'Thinking about fairness'],
+    why: [
+      { b: 'Familiar', s: 'Every student has been recommended a video or a game. Now they build the machine behind it.' },
+      { b: 'Teacher-led', s: 'No open AI tools. The data is the class’s own and the rule is on paper, inside the teacher’s limits.' },
+      { b: 'Critical', s: 'Finding who the rule fails turns a math lesson into a lesson about fairness in data.' },
+    ],
+    evidence: { lead: 'The rule, the results table, and the group’s explanation:', frame: 'Our rule failed <span class="fill">a sports fan</span> because our data <span class="fill">had almost none</span>.' },
+    css: DEMO_CSS,
+  },
+
+  'ex-mission-control-bot': {
+    tier: 'engage', glyph: 'science', mood: 'bright',
+    title: 'Catch Mission Control',
+    gradeText: 'Grade 6', subject: 'Science',
+    hook: 'Pairs quiz the teacher’s space chatbot, check every answer, and write the rules for when to trust it.',
+    facts: ['1 to 2 hours', 'Teacher’s chatbot', 'AI-productive'],
+    courseLine: 'Ontario Grade 6 Science and Technology · Space',
+    expectations: [{ code: 'E2.1', course: 'Grade 6 Science and Technology', quote: '[[identify components of the solar system]], including the Sun, Earth and other planets, natural satellites, comets, asteroids, and meteoroids, and describe their main physical characteristics' }],
+    goal: ['Students test an AI tool against trusted sources,', 'and learn that [[a confident answer is not always a correct one]].'],
+    time: '1 to 2 hours', stepsTitle: 'Quiz the bot, then check it',
+    steps: ['The teacher builds and limits the bot.', 'Pairs ask it ten questions.', 'They check every answer in the textbook.', 'Pairs compare score sheets.', 'The class writes three trust rules.'],
+    demo: {
+      seconds: 16,
+      html: ({ P }) => demoShell({ P },
+        cap('Check every answer', 'Confident is not the same as correct.', 'Each answer gets a score: correct, wrong, or couldn’t check.', 8),
+        `${exampleTag(P)}
+        <div class="chat">
+          <div class="msg q up" style="--d:.5s">How many moons does Mars have?</div>
+          <div class="row up" style="--d:1.3s"><div class="msg a" style="flex:1"><b>Mission Control</b>Mars has two moons.</div><div class="mark y pop" style="--d:2.4s">✓</div></div>
+          <div class="msg q up" style="--d:3.4s">Which planet is closest to the Sun?</div>
+          <div class="row up" style="--d:4.2s"><div class="msg a" style="flex:1"><b>Mission Control</b>Venus is the closest planet to the Sun.</div><div class="mark n pop" style="--d:5.4s">✗</div></div>
+          <div class="msg q up" style="--d:6.4s">Our textbook says Mercury.</div>
+        </div>
+        <div class="paper rule up" style="--d:9s;font-size:${P ? 30 : 26}px">Trust rule: if you can’t check it, don’t use it.</div>`),
+    },
+    human: 'Checking the answers and [[writing the trust rules]].',
+    skills: ['Checking facts against sources', 'Asking precise questions', 'Recording evidence', 'Judging when to trust a tool'],
+    why: [
+      { b: 'Safe', s: 'The teacher built the bot and set its limits. Students never touch an open AI tool.' },
+      { b: 'Rigorous', s: 'Every answer is checked against the textbook, so the science still gets learned.' },
+      { b: 'Lasting', s: 'Students learn to verify before they ever use open AI tools themselves.' },
+    ],
+    evidence: { lead: 'A score sheet with the source for each check, and the class trust rules:', frame: 'Mission Control was <span class="fill">wrong</span> about <span class="fill">the closest planet</span>. We checked <span class="fill">the textbook</span>.' },
+    css: DEMO_CSS,
+  },
+
+  'ex-defend-your-data': {
+    tier: 'build', glyph: 'science', mood: 'focus',
+    title: 'Defend Your Data, Live',
+    gradeText: 'Grade 9', subject: 'Science',
+    hook: 'Groups measure their own schoolyard, graph it by hand, and defend their claim live.',
+    facts: ['Multi-day', 'No AI in the room', 'AI-resistant'],
+    courseLine: 'Ontario SNC1W Science, Grade 9',
+    expectations: [
+      { code: 'A1.2', course: 'SNC1W Science, Grade 9', quote: '[[apply a scientific experimentation process]] and associated skills to conduct investigations, making connections between their observations and findings and the scientific concepts they are learning' },
+      { code: 'B2.4', course: 'SNC1W Science, Grade 9', quote: 'investigate factors and processes, including [[biodiversity, air and water quality, soil health]], and succession, and explain how they contribute to ecosystem sustainability' },
+    ],
+    goal: ['Students collect and interpret [[real local ecosystem data]],', 'and defend their reasoning without AI.'],
+    time: 'Multi-day', stepsTitle: 'Data no AI has ever seen',
+    steps: ['Measure one indicator at three sites.', 'Graph it by hand, in class.', 'Write one claim.', 'Defend it: five minutes of live questions.'],
+    demo: {
+      seconds: 15,
+      html: ({ P }) => demoShell({ P },
+        cap('Defend it live', 'Their data. Their graph. Their claim.', 'Then the class and the teacher ask the hard questions.', 7),
+        `${exampleTag(P)}
+        <div class="chart">${[[0.85, 0.6], [0.55, 1.1], [0.25, 1.6]].map(([h, d]) => `<div class="bar" style="height:${h * 100}%;--d:${d}s"></div>`).join('')}</div>
+        <div class="xl"><span>Field</span><span>Edge</span><span>Path</span></div>
+        <div class="paper rule up" style="--d:3s;font-size:${P ? 32 : 28}px">Our claim: plant cover drops where people walk.</div>
+        <div class="qs">${['Why this claim?', 'What else could explain it?', 'What would change your mind?'].map((q, i) => `<span class="pop" style="--d:${5.5 + i * 1.3}s">${q}</span>`).join('')}</div>`),
+    },
+    human: 'Interpreting data the students collected themselves, and [[defending it out loud]].',
+    skills: ['Collecting field data', 'Graphing by hand', 'Making a claim from evidence', 'Defending reasoning out loud'],
+    why: [
+      { b: 'Real', s: 'No model has seen this data. The interpretation can only come from the students.' },
+      { b: 'Observable', s: 'Measured, graphed and defended in the room. The thinking is visible, not just the product.' },
+      { b: 'Grown-up', s: 'Grade 9s can use AI elsewhere. Here they prove they can reason without it.' },
+    ],
+    evidence: { lead: 'The hand-drawn graph, the written claim, and notes on the live defence:', frame: 'Our claim is <span class="fill">___</span>. It would change if <span class="fill">___</span>.' },
+    css: DEMO_CSS,
+  },
+
+  'fact-check-the-civic-bot': {
+    tier: 'build', glyph: 'social', mood: 'bright',
+    title: 'Fact-Check the Civic Bot',
+    gradeText: 'Grade 10', subject: 'Civics',
+    hook: 'Students ask a chatbot about a real local issue, then catch what it got wrong and who it left out.',
+    facts: ['2 to 3 classes', 'Chat AI', 'AI-productive'],
+    courseLine: 'Ontario CHV2O Civics and Citizenship',
+    expectations: [
+      { code: 'C1.5', course: 'CHV2O Civics and Citizenship', quote: 'explain various ways in which people can access information about civic matters, highlighting the importance of [[applying related digital literacy and critical-thinking skills]]…' },
+      { code: 'C2.1', course: 'CHV2O Civics and Citizenship', quote: 'analyse a civic issue of personal interest, [[including how it is viewed by different groups]]' },
+      { code: 'C2.2', course: 'CHV2O Civics and Citizenship', quote: '[[propose different courses of action]] to address a specific civic issue in order to create positive change in their communities, and assess the merits and effectiveness of each' },
+    ],
+    goal: ['Students use AI to get a first picture of a local civic issue, [[verify it against primary sources]],', 'and propose action of their own.'],
+    time: '2 to 3 classes', stepsTitle: 'AI first. Then the real work.',
+    steps: ['Pairs pick a live local issue.', 'They ask a chatbot who wants what.', 'They check every claim against primary sources.', 'They find who the AI left out.', 'They propose two actions and argue which is better.'],
+    demo: {
+      seconds: 16,
+      html: ({ P }) => demoShell({ P },
+        cap('The claim-check', 'Every claim gets a source and a verdict.', 'Then: whose view did the AI leave out?', 8),
+        `${exampleTag(P)}
+        <div class="msg a up" style="--d:.5s;max-width:100%"><b>Chatbot · a new bike lane on Main Street</b>Council approved the plan. It will remove all parking. Cyclists and drivers are the groups affected.</div>
+        <div class="tbl">${[['Council approved the plan', 'Source: council minutes', 'y', '✓'], ['It will remove all parking', 'Source: the city’s report says some', 'n', '✗'], ['Only cyclists and drivers are affected', 'Missing: local businesses spoke at council', 'q', '?']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="qs">${['Speak at council', 'Run a school survey'].map((q, i) => `<span class="pop" style="--d:${8.6 + i * 0.8}s">${q}</span>`).join('')}</div>`),
+    },
+    human: 'Checking the claims against sources, [[finding the missing voices]], and choosing what action is worth taking.',
+    skills: ['Checking claims against sources', 'Analysing different viewpoints', 'Disclosing AI use', 'Proposing civic action'],
+    why: [
+      { b: 'Honest', s: 'Grade 10s use AI anyway. Here they use it openly, and disclose how in a log.' },
+      { b: 'Rigorous', s: 'The AI gives a fast first picture. The learning is in proving which parts hold up.' },
+      { b: 'Civic', s: 'Real local issues and primary sources. They finish with action they could actually take.' },
+    ],
+    evidence: { lead: 'A claim-check table, a one-page brief, the disclosure log and a reflection:', frame: 'The AI left out <span class="fill">___</span>. We found them in <span class="fill">___</span>.' },
+    css: DEMO_CSS,
+  },
+};
