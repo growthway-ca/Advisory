@@ -1,0 +1,5 @@
+# The project library is a Next.js app on Vercel (growthway-ca/growthway-platform, production = main).
+/projects            https://growthway-platform.vercel.app/projects            200!
+/projects/*          https://growthway-platform.vercel.app/projects/:splat     200!
+/_next/*             https://growthway-platform.vercel.app/_next/:splat        200!
+/library/*           /projects/:splat                                          301
