@@ -260,6 +260,7 @@ const fontCss = await fonts();
 const list = (P ? (L.vertical ? L.vertical(ctx) : vertical()) : wide()).map((s) => ({ ...s, page: page(fontCss, s.html, { k: s.k ?? 1, extra: s.extra ?? '' }) }));
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
+if (process.env.DUMP) for (const [i, sc] of list.entries()) await writeFile(path.join(OUT, `scene-${i + 1}.html`), sc.page);
 const browser = await chromium.launch(CHROMIUM ? { executablePath: CHROMIUM } : {});
 try {
   const shots = [];

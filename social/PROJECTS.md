@@ -65,9 +65,14 @@ Two free classroom projects a week. Each one is a full lesson on growthway.ca/pr
     - **16:9 (lesson page), about 60-75 s, instructional:** title, where it fits, goal, how it runs, demo, what stays
       human, skills, why it works, evidence. It closes on "Want AI-resistant lessons like this built for your faculty?
       Book a PD day at growthway.ca" (viewers are already on the free lesson page).
-    - **9:16 (Instagram/LinkedIn), 40-45 s, hook first:** opens on the demo's payoff under `vhook`, then how it runs,
-      the curriculum proof, why it works. It closes on "The full lesson is free · growthway.ca/projects" and "Send this
-      to a <shareTo>".
+    - **9:16 (Instagram/LinkedIn), ~43 s, hand-cut** in the Robot Teacher format, built with the helpers in
+      `reels/explainers/handcut.mjs` (see `handcuts.mjs` for five worked examples) and set as the lesson's `vertical`:
+      0:00-0:04 an exaggerated close-up hook with an impact word (BUMP!, WRONG!, MISS!, a WRONG stamp) under an
+      uppercase hook line; 0:04-0:10 the setup snaps in (four short lines, the last in Copper); 0:10-0:19 the core action;
+      0:19-0:26 a level-up beat; 0:26-0:35 three quick proof beats (curriculum flash, why it works, the core truth of
+      AI); 0:35-0:43 the Sage end card ("Send to a <teacher>", logo building in the centre, "The full lesson is free ·
+      growthway.ca/projects"). A faint Growthway Projects lockup sits top-left, and every beat has sound cues (`sfx`).
+      Keep text out of the bottom ~300 px (Instagram UI). Label example content "Example".
     Copy the 16:9 `explainer.mp4` and `poster.png` to growthway-platform `public/projects/media/<id>.mp4` / `<id>.jpg`
     (jpg via ffmpeg) and add `video: { src, poster, length }` to the project. Queue the vertical one as a reel
     (`kind = 'reel'`, `category = 'project'`, after-school slot, on a different day from the carousel).

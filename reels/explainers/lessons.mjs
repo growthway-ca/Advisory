@@ -1,4 +1,5 @@
 import { robotVertical } from './robot-vertical.mjs';
+import { civicVertical, defendVertical, missionVertical, recommenderVertical, sortingVertical } from './handcuts.mjs';
 
 // Lesson content for the explainer template (lesson.mjs). Curriculum quotes are word for word from the Ontario
 // Ministry site (ellipses mark cuts); [[...]] highlights a phrase. Demo scenes are illustrations of how the lesson
@@ -114,6 +115,7 @@ export const LESSONS = {
   },
 
   'ex-sorting-machine': {
+    vertical: sortingVertical,
     vhook: "Teach Grade 2 <em>AI literacy</em> with a game and zero screens", shareTo: "Grade 2 teacher",
     vsteps: ["A student plays the Machine.", "The class teaches it with labelled cards.", "Then come the tricky ones."],
     tier: 'learn', glyph: 'science', mood: 'calm',
@@ -150,6 +152,7 @@ export const LESSONS = {
   },
 
   'ex-be-the-recommender': {
+    vertical: recommenderVertical,
     vhook: "Build a <em>recommendation algorithm</em> by hand in Grade 6 math", shareTo: "Grade 6 teacher",
     vsteps: ["Survey the class.", "Write the rule on paper.", "Find who it fails."],
     tier: 'engage', glyph: 'math', mood: 'focus',
@@ -186,6 +189,7 @@ export const LESSONS = {
   },
 
   'ex-mission-control-bot': {
+    vertical: missionVertical,
     vhook: "Grade 6s catch an AI <em>being confidently wrong</em>", shareTo: "Grade 6 teacher",
     vsteps: ["Quiz the teacher’s bot.", "Check every answer.", "Write the trust rules."],
     tier: 'engage', glyph: 'science', mood: 'bright',
@@ -224,6 +228,7 @@ export const LESSONS = {
   },
 
   'ex-defend-your-data': {
+    vertical: defendVertical,
     vhook: "Grade 9 science with data <em>no AI has ever seen</em>", shareTo: "Grade 9 science teacher",
     vsteps: ["Measure the schoolyard.", "Graph it by hand.", "Defend it live."],
     tier: 'build', glyph: 'science', mood: 'focus',
@@ -261,6 +266,7 @@ export const LESSONS = {
   },
 
   'fact-check-the-civic-bot': {
+    vertical: civicVertical,
     vhook: "Grade 10s <em>fact-check a chatbot</em> on a real local issue", shareTo: "civics teacher",
     vsteps: ["Ask a chatbot about a local issue.", "Check every claim.", "Find who it left out."],
     tier: 'build', glyph: 'social', mood: 'bright',
