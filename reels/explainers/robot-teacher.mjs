@@ -15,8 +15,10 @@ import { musicBed } from '../growthway/music.mjs';
 
 const run = promisify(execFile);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(HERE, 'out', 'robot-teacher');
-const W = 1920, H = 1080, FPS = 30;
+// --portrait: 1080x1920 for Instagram and LinkedIn; default 1920x1080.
+const P = process.argv.includes('--portrait');
+const OUT = path.join(HERE, 'out', P ? 'robot-teacher-vertical' : 'robot-teacher');
+const W = P ? 1080 : 1920, H = P ? 1920 : 1080, FPS = 30;
 const CHROMIUM = process.env.PW_CHROMIUM ?? (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);
 const STILLS = process.argv.includes('--stills');
 
@@ -24,7 +26,7 @@ const STILLS = process.argv.includes('--stills');
 const C = { bg: '#F2F6F4', ink: '#10211C', mute: '#5B6B66', teal: '#0B9E8C', tealDk: '#077567', tealBg: '#DDF3EF', sun: '#FFC23D', coral: '#F2675A', paper: '#FFFFFF', line: '#D5E1DD', tape: '#3A4A45' };
 
 // ---------- the floor grid ----------
-const CELL = 112, N = 6, GRID = CELL * N;
+const CELL = P ? 106 : 112, N = 6, GRID = CELL * N;
 const START = [0, 5], CHARGER = [4, 1], CHAIRS = [[2, 2], [3, 4], [5, 3]];
 const cellXY = ([x, y]) => [x * CELL, y * CELL];
 
@@ -184,6 +186,45 @@ em.hl{font-style:normal;background:linear-gradient(transparent 58%,${C.sun} 58%)
 .quote{background:${C.paper};border-radius:22px;padding:30px 34px;border-left:10px solid ${C.teal};display:grid;gap:14px}
 .quote p{font:600 30px/1.45 Jakarta;color:${C.ink}}
 .tierbar{display:inline-flex;align-items:center;gap:16px;padding:14px 22px;border-radius:14px;background:${C.tealBg};font:700 30px Jakarta;color:${C.tealDk}}
+.s-title{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.s-goal{display:grid;gap:36px;align-content:center;max-width:1500px}
+.duo{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'f t';gap:110px;align-items:center;padding:110px 120px}
+.trio{display:grid;grid-template-columns:auto 340px 1fr;grid-template-areas:'f c t';gap:70px;align-items:center;padding:90px 110px}
+.quad{display:grid;grid-template-columns:420px 120px 460px 1fr;grid-template-areas:'l a s t';gap:40px;align-items:center;padding:80px 110px}
+.pair{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:center}
+.duo>.floor,.trio>.floor{grid-area:f}.trio>.cards{grid-area:c}.duo>.caption,.trio>.caption,.quad>.caption{grid-area:t}
+.quad>.long{grid-area:l}.quad>svg{grid-area:a}.quad>.cards:not(.long){grid-area:s}
+${P ? `
+.scene{padding:160px 64px}
+.eyebrow{font-size:32px}
+h1{font-size:124px!important}
+h2{font-size:76px!important}
+p.lead{font-size:42px}
+.s-title{grid-template-columns:1fr;align-content:center;gap:50px}
+.s-title>.pop{order:-1;justify-self:start}.s-title>.pop svg{width:440px;height:440px}
+.s-title p{font-size:46px!important}
+.two{grid-template-columns:1fr;gap:34px}
+.quote p{font-size:38px}.code{font-size:32px}
+.s-goal h2{font-size:88px!important}
+.duo{grid-template-columns:1fr;grid-template-areas:'t' 'f';justify-items:center;gap:80px;padding:160px 64px;align-content:center}
+.duo>.caption{justify-self:stretch}
+.step{font-size:42px}.step b{width:62px;height:62px;font-size:30px}
+.trio{grid-template-columns:auto 316px;grid-template-areas:'t t' 'f c';gap:70px 22px;padding:160px 32px;align-content:center}
+.trio>.caption{gap:18px;padding:0 32px}
+.trio .card{font-size:22px;padding:10px 14px;gap:10px}.trio .card svg{width:24px;height:24px}.trio .cards{gap:10px}
+.bubble{font-size:42px}
+.quad{grid-template-columns:350px 90px 400px;grid-template-areas:'t t t' 'l a s';gap:70px 20px;padding:160px 40px;align-content:center}
+.quad>.caption{padding:0 24px}
+.quad>svg{width:84px;height:84px}
+.quad .card{font-size:24px}
+.pair{grid-template-columns:1fr;gap:70px;align-content:center}
+.check{font-size:52px}.check i{width:70px;height:70px}
+.why{grid-template-columns:1fr;gap:26px}.why div{padding:30px 34px;grid-template-columns:70px 1fr;column-gap:24px}.why div svg{grid-row:span 2;width:70px;height:70px}
+.why b{font-size:44px}.why span{font-size:34px}
+.tierbar{font-size:32px;line-height:1.35}
+.tag{font-size:28px}
+` : ''}
 .prog{position:absolute;left:0;bottom:0;height:10px;background:${C.teal};animation:prog var(--len) linear both;transform-origin:left;width:100%}
 @keyframes prog{from{transform:scaleX(var(--from))}to{transform:scaleX(var(--to))}}
 `;
@@ -202,7 +243,7 @@ function scenes() {
   // 1. Title
   list.push({
     seconds: 6,
-    html: `<div class="scene" style="display:grid;grid-template-columns:1.25fr 1fr;align-items:center;background:${C.teal};color:#fff">
+    html: `<div class="scene s-title" style="background:${C.teal};color:#fff">
       <div style="display:grid;gap:30px">
         <div class="eyebrow up" style="color:#CFF5EE;--d:.1s">Free lesson · Grade 4 Math</div>
         <h1 class="up" style="font-size:132px;--d:.3s">Debug the<br>Robot Teacher</h1>
@@ -220,7 +261,7 @@ function scenes() {
     html: `<div class="scene" style="display:grid;gap:40px;align-content:center">
       <div class="eyebrow up">Where it fits</div>
       <h2 class="up" style="--d:.2s">Ontario Grade 4 Mathematics<br><span style="color:${C.teal}">Strand C, Algebra · C3 Coding</span></h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px">
+      <div class="two">
         <div class="quote up" style="--d:1.2s"><span class="code">C3.1</span><p>“…writing and executing code, including code that involves <em class="hl">sequential, concurrent, repeating, and nested events</em>”</p></div>
         <div class="quote up" style="--d:2.4s"><span class="code">C3.2</span><p>“read and alter existing code… and <em class="hl">describe how changes to the code affect the outcomes</em>”</p></div>
       </div>
@@ -231,7 +272,7 @@ function scenes() {
   // 3. Goal
   list.push({
     seconds: 7,
-    html: `<div class="scene" style="display:grid;gap:36px;align-content:center;max-width:1500px">
+    html: `<div class="scene s-goal">
       <div class="eyebrow up">The goal</div>
       <h2 class="up" style="--d:.2s;font-size:76px">Students write and fix code with <em class="hl">sequences, repeats and nested repeats</em>,</h2>
       <h2 class="up" style="--d:1.6s;font-size:76px;color:${C.teal}">and learn that a program only does what a person told it to.</h2>
@@ -241,7 +282,7 @@ function scenes() {
   // 4. Setup
   list.push({
     seconds: 8,
-    html: `<div class="scene" style="display:grid;grid-template-columns:auto 1fr;gap:110px;align-items:center;padding:110px 120px">
+    html: `<div class="scene duo">
       ${floor({ build: true, t0: 0.2 })}
       <div class="caption">
         <div class="eyebrow up">Set up · 5 minutes</div>
@@ -255,7 +296,7 @@ function scenes() {
   // 5. Write the code
   list.push({
     seconds: 8,
-    html: `<div class="scene" style="display:grid;grid-template-columns:auto 340px 1fr;gap:70px;align-items:center;padding:90px 110px">
+    html: `<div class="scene trio">
       ${floor({ extra: `<div class="token pop" style="transform:translate(${START[0] * CELL + 7}px,${START[1] * CELL + 7}px);--d:.2s">${''}</div>` })}
       <div class="cards">${PROG_BUG.map((k, i) => card(k, { cls: 'drop', style: `--d:${0.6 + i * 0.28}s` })).join('')}</div>
       <div class="caption">
@@ -275,7 +316,7 @@ function scenes() {
     const [bx, by] = cellXY(sim.bumped.at);
     list.push({
       seconds: 12,
-      html: `<div class="scene" style="display:grid;grid-template-columns:auto 340px 1fr;gap:70px;align-items:center;padding:90px 110px">
+      html: `<div class="scene trio">
         ${floor({ extra: `<div class="token" style="animation:run1 ${k.total}s linear ${t0}s both">${robotToken()}</div><div class="burst pop" style="left:${bx - 10}px;top:${by + 20}px;--d:${t0 + k.total + 0.1}s">BUMP!</div>` })}
         <div class="cards prog1">${PROG_BUG.map((c) => card(c)).join('')}</div>
         <div class="caption">
@@ -296,7 +337,7 @@ function scenes() {
     const [cx, cy] = cellXY(CHARGER);
     list.push({
       seconds: 12,
-      html: `<div class="scene" style="display:grid;grid-template-columns:auto 340px 1fr;gap:70px;align-items:center;padding:70px 110px">
+      html: `<div class="scene trio">
         ${floor({ extra: `<div class="token" style="animation:run2 ${k.total}s linear ${t0}s both">${robotToken()}</div><div class="burst pop" style="background:${C.teal};left:${cx - 230}px;top:${cy - 118}px;--d:${t0 + k.total + 0.1}s">CHARGED ✓</div>` })}
         <div class="cards prog2">${PROG_FIX.map((c, i) => card(c, { cls: i === 3 ? 'newcard' : '' })).join('')}</div>
         <div class="caption">
@@ -312,7 +353,7 @@ function scenes() {
   // 8. Repeats: nine cards become three
   list.push({
     seconds: 9,
-    html: `<div class="scene" style="display:grid;grid-template-columns:420px 120px 460px 1fr;gap:40px;align-items:center;padding:80px 110px">
+    html: `<div class="scene quad">
       <div class="cards long" style="gap:8px">${PROG_FIX.map((c) => card(c, { cls: 'mini' })).join('')}</div>
       <svg class="pop" style="--d:1.4s" viewBox="0 0 24 24" width="110" height="110"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="${C.teal}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="cards">${[{ rep: 4, body: ['F'] }, 'R', { rep: 4, body: ['F'] }].map((c, i) => card(c, { cls: 'pop', style: `--d:${1.8 + i * 0.45}s` })).join('')}</div>
@@ -329,7 +370,7 @@ function scenes() {
   const skills = ['Sequencing steps in order', 'Repeats and nested repeats', 'Finding and fixing bugs', 'Explaining cause and effect', 'Working as a team'];
   list.push({
     seconds: 8,
-    html: `<div class="scene" style="display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center">
+    html: `<div class="scene pair">
       <div style="display:grid;gap:24px"><div class="eyebrow up">Skills learned</div><h2 class="up" style="--d:.2s;font-size:84px">What students practise</h2></div>
       <div style="display:grid;gap:30px">${skills.map((s, i) => `<div class="check up" style="--d:${0.6 + i * 0.55}s"><i><svg viewBox="0 0 24 24"><path d="${ICON.check}"/></svg></i>${s}</div>`).join('')}</div>
     </div>`,
@@ -352,7 +393,7 @@ function scenes() {
   // 11. Evidence
   list.push({
     seconds: 7,
-    html: `<div class="scene" style="display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center">
+    html: `<div class="scene pair">
       <div style="display:grid;gap:26px"><div class="eyebrow up">Evidence of learning</div><h2 class="up" style="--d:.2s;font-size:76px">What the teacher collects</h2>
         <p class="lead up" style="--d:.8s">Each group’s final code cards, and one sentence:</p></div>
       <div class="bubble pop" style="--d:1.3s;font-size:44px">The bug was <span class="fill" style="min-width:220px">&nbsp;</span>.<br>It made the robot <span class="fill" style="min-width:220px">&nbsp;</span>.</div>
