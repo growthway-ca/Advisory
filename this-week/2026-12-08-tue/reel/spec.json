@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-08-private-school-credits",
+  "title": "Ontario was warned about this in 2013",
+  "caption": "One student's Grade 12 math mark went from 40% to 96% after a for-profit online course. Ontario's auditor flagged this risk 13 years ago. 📄\n\nWhat happened: a Globe and Mail investigation found big grade jumps at some for-profit private high schools, with courses costing about $500 (via Ghanaian News Canada, Dec. 2). Education Minister Paul Calandra says \"the buck stops with me,\" has taken over oversight of private schools, hired more inspectors and says at least 300 inspections are done (CP24, Dec. 3). Before this, the Globe reports, there were two full-time and two part-time inspectors. Some universities abroad, including the University of Sydney, no longer accept the Ontario diploma from certain private schools at face value.\n\nWhy it matters: in 2013 Ontario's Auditor General wrote that \"The Ministry provides very little oversight to ensure that private school students are receiving satisfactory instruction.\" At the time, 100 of the 408 private schools offering diploma credits had significant concerns, many about credit integrity: whether a student actually earned the credit.\n\nOur take: a credit should mean the same thing wherever it's earned. Inspections after a scandal are good. Rules that hold before one are better.\n\nIf your teen is taking a private credit: Is the school inspected to grant OSSD credits? Will their target university or college accept it? Does the mark match what they can actually do? 👇\n\nSources: Auditor General of Ontario, 2013 Annual Report, Section 3.06; CP24 (Dec. 3, 2026); The Globe and Mail via Ghanaian News Canada (Dec. 2, 2026).\n\n#OntarioEducation #OntEd #Parents #HighSchool #CanadianEducation #Growthway",
+  "scenes": [
+    { "type": "title", "kicker": "Ontario schools", "text": "Ontario was [[warned]] about this in 2013", "sub": "Inflated grades at for-profit private schools.", "seconds": 5 },
+    { "type": "gap", "kicker": "What happened", "title": "One student's Grade 12 math mark", "bars": [ { "label": "After a for-profit online course", "value": 96, "display": "96%" }, { "label": "Before", "value": 40, "display": "40%" } ], "gapLabel": "+56 points", "source": "The Globe and Mail, via Ghanaian News Canada, Dec. 2, 2026", "seconds": 7 },
+    { "type": "stat", "value": 2, "label": "full-time inspectors for Ontario's private schools (plus two part-time)", "source": "The Globe and Mail, via CP24, Dec. 3, 2026", "seconds": 6 },
+    { "type": "fineprint", "kicker": "The warning", "doc": "Auditor General of Ontario · 2013 Annual Report · Private Schools", "quote": "The Ministry provides very little oversight to ensure that private school students are receiving satisfactory instruction.", "note": "That was 13 years ago.", "source": "Auditor General of Ontario, 2013, Section 3.06", "seconds": 10 },
+    { "type": "stat", "kicker": "Why it matters", "value": 100, "label": "of 408 credit-granting private schools had significant concerns, many about credit integrity", "source": "Auditor General of Ontario, 2013", "seconds": 7 },
+    { "type": "quote", "text": "I'm the minister, so the buck stops with me, full stop.", "name": "Paul Calandra", "role": "Ontario Education Minister, on Newstalk 1010, via CP24", "seconds": 5.5 },
+    { "type": "quote", "text": "Credits must be earned, not purchased.", "name": "Martha Hradowy", "role": "President, OSSTF, via Ghanaian News Canada", "seconds": 5 },
+    { "type": "point", "lead": "Our take:", "text": "A credit should mean the same thing [[wherever it's earned]]", "seconds": 6 },
+    { "type": "notes", "title": "If your teen takes a private credit", "seconds": 9, "notes": [
+      "Is the school inspected to grant OSSD credits?",
+      { "text": "Will their [[target university]] accept it?", "hot": true },
+      "Does the mark match what they can do?"
+    ] },
+    { "type": "outro" }
+  ]
+}
