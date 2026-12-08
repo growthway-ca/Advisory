@@ -1,0 +1,13 @@
+Charities aren't fully exempt from CASL.
+
+Canada's anti-spam rules carve out one thing for charities. Section 3(g) of the Electronic Commerce Protection Regulations excludes a commercial email "sent by or on behalf of a registered charity as defined in subsection 248(1) of the Income Tax Act and the message has as its primary purpose raising funds for the charity." That's registered charities only, and fundraising emails only.
+
+Why it matters: under section 6 of the Act, other commercial emails need consent, must say who sent them and how to reach you, and must include an unsubscribe mechanism. Unsubscribes must take effect within 10 business days (s. 11). The maximum penalty is $1,000,000 per violation for an individual and $10,000,000 for an organization (s. 20(4)). Non-profits that aren't registered charities don't get the 3(g) exclusion. Our take: put your mailing address and an unsubscribe link on every email.
+
+This week: add your address and an unsubscribe link to your email template, keep a record of who said yes and when, and act on unsubscribes within 10 business days.
+
+This is general information, not legal advice.
+
+Sources: Electronic Commerce Protection Regulations, SOR/2013-221, s. 3(g); An Act to promote the efficiency and adaptability of the Canadian economy… (CASL), S.C. 2010, c. 23, ss. 6, 11 and 20 (Justice Laws Website, current to Nov. 12, 2026).
+
+#Nonprofit #CharityCanada #NonprofitLeadership #SimcoeCounty #VolunteerManagement

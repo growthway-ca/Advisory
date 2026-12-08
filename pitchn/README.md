@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Tue, Dec 8
+
+🎬 [reel.mp4](2026-12-08-tue/reel/reel.mp4) · [folder](2026-12-08-tue/reel)
+
+<img src="2026-12-08-tue/reel/cover.png" width="200">
+
+**CASL and charities: the exemption covers registered charities' fundraising emails only.** Kind: tip. Format: `fineprint`. Regular reel (one video, no A/B, per Matt). Hook: "Charities aren't fully exempt from CASL". Score 7.5/10: useful 2, local 1 (federal), fresh 1 (evergreen), sourced rule 2, tension 1.5 (a common misunderstanding). Sources (read in full on the Justice Laws Website, current to Nov. 12, 2026): [Electronic Commerce Protection Regulations, SOR/2013-221, s. 3(g)](https://laws-lois.justice.gc.ca/eng/regulations/SOR-2013-221/FullText.html) for the exemption text, quoted word for word; [CASL, S.C. 2010, c. 23](https://laws-lois.justice.gc.ca/eng/acts/E-1.6/FullText.html): s. 6(1)-(2) for consent, identification and unsubscribe, s. 11(3) for unsubscribes within 10 business days, s. 20(4) for maximum penalties of $1M for an individual and $10M for anyone else. "Non-profits without charity status don't get this exemption" is a plain reading of 3(g), which names only registered charities. CRTC's guidance pages refused automated access, so the CRTC's own interpretation isn't cited. The caption says it's general information, not legal advice.
+
+---
+
 ## Mon, Dec 7
 
 🎬 [reel.mp4](2026-12-07-mon/reel/reel.mp4) · [folder](2026-12-07-mon/reel)
