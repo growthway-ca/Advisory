@@ -16,7 +16,7 @@ feed monthly (public API: app.bsky.feed.getAuthorFeed) and update this file.
 ## Links and images (Matt, Dec. 8)
 - When a post references someone or something specific, give people the article: the source link goes alone on the
   last line, where the poster turns it into a free preview card (no characters used).
-- Image cards use Matt's own brand (cream, forest, coral, editorial serif) and must add information the text doesn't.
+- Image cards use Matt's own brand (cream, forest, coral, editorial serif), carry no header, date or name, and must add information the text doesn't.
 
 ## Voice
 - First person, direct, warm. Clear take in the first line. Short paragraphs or 2–3 short sentences.
