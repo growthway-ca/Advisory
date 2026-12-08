@@ -131,9 +131,20 @@ first. Queue 8–10 posts for Matt to pick from, each 300 characters or fewer:
   `net._http_response` (`content->'posts'`: uri, url, author, text, likes). Pick posts with real engagement from credible
   accounts on Matt's topics; add something (a fact, a Canadian angle, a practical point); never pile on, never reply to
   bait, harassment or minors, and quote the parent post's text exactly in `reply_context`.
+**Source links (Matt's ask, Dec. 8):** when a post names a specific person, company, bill, report or event ("Sam
+Altman", "Bill C-39", "the OpenAI filing"), end it with the news article you opened, alone on the last line. The poster
+pulls that last-line link out of the text and attaches it as the preview card, so it costs **no characters** (the same
+as pasting a link in the Bluesky app and deleting it). On a post with an image card it is posted as a "Source:" reply
+with the card under the post. Prefer a Canadian outlet's article over a wire copy abroad; never link something you
+didn't open. Other links inside the text count about 30 characters each.
 **Images:** posts with an image get about 5× the likes on Matt's account, so give 2–4 posts in the set an image card
-made with `node social/bsky-card.mjs <spec.json> <out dir>` (a `stat`, `quote` or `statement` card, 1600×900, Matt's
-name in the footer; same sourcing rules, and quotes word for word). For a post with a card, insert it with
+made with `node social/bsky-card.mjs <spec.json> <out dir>`. Matt's personal brand (Dec. 8): cream paper, forest ink,
+one coral signal colour, editorial serif headlines, never Growthway's look. **The card must add something the post
+doesn't say**: the comparison, the context rows, the full result table. Pick the type that carries the most information:
+`compare` (two numbers that tell the story), `stat` (one number plus 2–3 context rows), `results` (votes, rankings,
+scorecards), `facts` (2–4 numbered facts), `quote` (word for word, with a context line), and `statement` only when
+nothing else fits. Give every card a `topic` chip, a `date` and a `source`. Same sourcing rules, quotes word for word.
+Look at each card before queuing; fix overflow warnings. For a post with a card, insert it with
 `status 'uploading'` and `media_alt` (a JSON array with one plain description per image, saying what the card says), take
 the returned `id, upload_token`, and run `node social/queue-reel.mjs <id> <upload_token> <out dir>`; it uploads 01.jpg…
 and moves the post to pending. Replies usually go without an image.

@@ -13,6 +13,11 @@ feed monthly (public API: app.bsky.feed.getAuthorFeed) and update this file.
   set should be punchier.
 - **Replies** get a median of 1 like but build relationships; reply to people with an audience, adding something real.
 
+## Links and images (Matt, Dec. 8)
+- When a post references someone or something specific, give people the article: the source link goes alone on the
+  last line, where the poster turns it into a free preview card (no characters used).
+- Image cards use Matt's own brand (cream, forest, coral, editorial serif) and must add information the text doesn't.
+
 ## Voice
 - First person, direct, warm. Clear take in the first line. Short paragraphs or 2–3 short sentences.
 - Canadian, progressive on economics and social policy (housing, health care, child care, income support, tax fairness,
