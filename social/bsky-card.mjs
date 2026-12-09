@@ -62,7 +62,7 @@ mark{background:linear-gradient(transparent 62%,${C.coral} 62%,${C.coral} 92%,tr
 .ctx b{font:500 22px/1.7 Mono;letter-spacing:.12em;text-transform:uppercase;color:${C.coral}}
 /* compare */
 .cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:end;margin-top:46px}
-.cmp .v{font:800 210px/.85 Jakarta;letter-spacing:-.05em}.cmp .r .v{color:${C.coral}}
+.cmp .v{font:800 var(--v,210px)/.85 Jakarta;letter-spacing:-.05em}.cmp .r .v{color:${C.coral}}
 .cmp .l{margin-top:22px;font:600 30px/1.3 Jakarta;max-width:560px}
 .cmp .vs{font:italic 500 56px/1 News;color:${C.mute};padding-bottom:70px}
 .note{margin-top:38px;padding-top:22px;border-top:2px solid ${C.ink};font:italic 500 34px/1.3 News;color:${C.mute}}
@@ -86,10 +86,10 @@ function page(c) {
   let body = '';
   const H = (t, sizes) => `<div class="h" style="font-size:${fit(t, sizes)}px">${mark(t)}</div>`;
   if (c.type === 'stat') {
-    body = `<div class="stat"><div class="big">${esc(c.value)}${c.unit ? `<small>${esc(c.unit)}</small>` : ''}</div><div>${H(c.headline, [[50, 74], [90, 62], [140, 52]])}${
+    body = `<div class="stat"><div class="big" style="font-size:${fit(c.value, [[2, 330], [3, 280], [5, 210], [7, 170]])}px">${esc(c.value)}${c.unit ? `<small>${esc(c.unit)}</small>` : ''}</div><div>${H(c.headline, [[50, 74], [90, 62], [140, 52]])}${
       c.context?.length ? `<div class="ctx">${c.context.map(([k, v]) => `<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>` : ''}</div></div>`;
   } else if (c.type === 'compare') {
-    body = `${H(c.headline, [[50, 72], [90, 60], [140, 50]])}<div class="cmp"><div><div class="v">${esc(c.left.value)}</div><div class="l">${esc(c.left.label)}</div></div><div class="vs">vs.</div><div class="r"><div class="v">${esc(c.right.value)}</div><div class="l">${esc(c.right.label)}</div></div></div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`;
+    body = `${H(c.headline, [[50, 72], [90, 60], [140, 50]])}<div class="cmp" style="--v:${fit(String(c.left.value).length > String(c.right.value).length ? c.left.value : c.right.value, [[3, 210], [5, 160], [7, 128]])}px"><div><div class="v">${esc(c.left.value)}</div><div class="l">${esc(c.left.label)}</div></div><div class="vs">vs.</div><div class="r"><div class="v">${esc(c.right.value)}</div><div class="l">${esc(c.right.label)}</div></div></div>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}`;
   } else if (c.type === 'quote') {
     body = `<div class="q" style="font-size:${fit(c.text, [[60, 86], [110, 70], [170, 58], [240, 48]])}px">${esc(c.text)}</div><div class="who">${esc(c.who)}${c.role ? `<span>${esc(c.role)}</span>` : ''}</div>${c.context ? `<div class="qctx">${esc(c.context)}</div>` : ''}`;
   } else if (c.type === 'facts') {
