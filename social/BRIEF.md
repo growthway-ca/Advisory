@@ -261,6 +261,17 @@ slide), run `npm run carousel:growthway -- <spec>`, check `preview.png`, copy `0
 spec to the day's `carousel/` folder, and queue it like a reel with `kind = 'carousel'` and the `carousel/` folder.
 Same sourcing rules. Carousels are never trial posts.
 
+## Content bank (Tuesdays and Thursdays)
+
+Besides the news reel, build one evergreen carousel (or, when the idea suits motion, a second reel) from
+`social/content-bank.md`: Matt's swipe file of formats that get saved (lists, steps, before/after, myths, mistakes,
+stories, breakdowns, opinions, personal, templates), adapted to Growthway. Find the ideas already used with
+`select source from posts where source like 'social:content-bank/%'`, take the next unused one from a different family
+than the last, and build it with the `item` and `index` slide types (see the bank's "Formats"). Ideas marked **Matt**
+need his real experience: don't invent it; ask for it in the summary instead and take the next idea. Copy the slides,
+`preview.png`, `caption.txt` and the spec to the day's `carousel-b/` folder and queue it like a carousel with
+`source = 'social:content-bank/<id>'` and `format` set to `item` or `index`. Same sourcing rules for any number.
+
 ## Engagement and learning (every day, after the reel)
 
 - **Comments:** `select id, username, text, permalink from comments where status = 'new' and draft is null order by posted_at`.

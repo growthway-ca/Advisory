@@ -1,0 +1,11 @@
+{
+  "slug": "cb-questions-for-school",
+  "caption": "10 questions to ask your school about AI. Save this before your next parent-teacher interview. 📋\n\nMost schools are still working out their AI rules, and parents can help by asking good questions, kindly. You don't need to ask all ten. Pick the two that matter most for your child.\n\nTeachers and principals: which of these do you wish parents asked more? 👇",
+  "hashtags": ["#Parents", "#AIinEducation", "#ParentTeacher", "#CanadianEducation", "#AIliteracy", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Save this", "text": "10 questions to ask your [[school about AI]]", "sub": "Bring two to your next parent-teacher interview." },
+    { "type": "index", "kicker": "The policy", "title": "Start with [[the rules.]]", "sub": "What's allowed, and who decided.", "items": ["Does our school have an [[AI policy]]? Can parents read it?", "Does it change [[class to class]], or is it school-wide?", "Who helped write it? Were [[students and parents]] asked?", "Which AI tools are [[approved]], and what happens to student data?", "How do teachers decide if work was [[done with AI]]?"] },
+    { "type": "index", "kicker": "The learning", "title": "Then ask about [[the learning.]]", "sub": "Rules are the floor, not the plan.", "start": 6, "items": ["Will my child be [[taught]] how to use AI well?", "Have teachers had [[training]] time on AI this year?", "Which assignments are [[AI-free]], and why?", "How can we [[practise at home]] in a way that matches class?", "Who do I contact with an [[AI question]]?"] },
+    { "type": "outro" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "cb-homework-routine",
+  "caption": "AI homework help that actually teaches, in 4 steps. 📚\n\nThe problem isn't that kids use AI for homework. It's that they use it to get the answer instead of to get unstuck. This routine flips that, and it works for any subject from Grade 4 up.\n\n1. Try it first, alone, for 5 minutes.\n2. Ask AI to explain, not answer.\n3. Check it against the textbook or class notes.\n4. Explain it back in your own words.\n\nSave it, print it, stick it by the desk. 👇 Teachers: would you share this with your class?",
+  "hashtags": ["#Homework", "#AIliteracy", "#Parents", "#Teachers", "#StudySkills", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Step by step", "text": "AI homework help that [[actually teaches]]", "sub": "A 4-step routine for any subject, Grade 4 and up." },
+    { "type": "item", "n": 1, "of": 4, "kicker": "Before AI", "text": "Try it [[alone]] for five minutes.", "body": "Stuck is where the learning happens. Write down exactly where you got stuck.", "tip": "\"I got to here, then I didn't know ___.\"" },
+    { "type": "item", "n": 2, "of": 4, "kicker": "With AI", "text": "Ask it to [[explain]], not to answer.", "body": "Paste in where you got stuck, not the whole question.", "tip": "\"Don't give me the answer. Explain the next step and ask me a question.\"" },
+    { "type": "item", "n": 3, "of": 4, "kicker": "After AI", "text": "[[Check it]] against your notes.", "body": "AI can sound sure and still be wrong. The textbook and class notes win.", "tip": "Circle anything that doesn't match. Ask your teacher about it." },
+    { "type": "item", "n": 4, "of": 4, "kicker": "Prove it", "text": "Explain it back in [[your own words.]]", "body": "If you can teach it to someone at home, you learned it. If you can't, go back to step 2.", "tip": "Thirty seconds, out loud, to a parent, a sibling or the dog." },
+    { "type": "outro" }
+  ]
+}

@@ -25,7 +25,7 @@ export const THEMES = {
 // Default theme per scene type, so a spec can leave it out and still get the house rhythm.
 const DEFAULT_THEME = {
   hook: 'forest', stat: 'sage', gap: 'forest', point: 'rust', list: 'cream', outro: 'deep', quote: 'paper', kinetic: 'deep', versus: 'cream',
-  title: 'forest', notes: 'forest', thread: 'deep', mythfact: 'forest', timeline: 'forest', scorecard: 'deep', fineprint: 'forest', search: 'deep',
+  item: 'cream', index: 'cream', title: 'forest', notes: 'forest', thread: 'deep', mythfact: 'forest', timeline: 'forest', scorecard: 'deep', fineprint: 'forest', search: 'deep',
 };
 
 export async function fonts() {
@@ -77,6 +77,7 @@ function counter(value, { prefix = '', suffix = '', t = 0.3, dur = 1.1 } = {}) {
 }
 
 // Static rich text: [[double brackets]] become the marker, drawn at time t (no per-word rise).
+const ital = (text) => esc(text).replace(/\[\[(.*?)\]\]/g, '<em>$1</em>');
 const rich = (text, t = 0) => esc(text).replace(/\[\[(.*?)\]\]/g, (_, x) => `<span class="mk" style="--t:${(+t).toFixed(2)}s">${x}</span>`);
 
 // Timing for the multi-beat formats, shared by the scene markup and the default scene length.
@@ -94,6 +95,8 @@ export function durationOf(s) {
   const t0 = s.title ? 0.9 : 0.4;
   switch (s.type) {
     case 'title': return 3.6;
+    case 'item': return 3 + ((s.text ?? '') + ' ' + (s.body ?? '') + ' ' + (s.tip ?? '')).split(/\s+/).length / 3;
+    case 'index': return 2.5 + s.items.length * 1.6;
     case 'notes': return 2 + (s.title ? 0.5 : 0) + s.notes.length * 1.25;
     case 'thread': return T.thread(s).end + 1.6;
     case 'mythfact': return (s.flipAt ?? 2.8) + 3.4;
@@ -129,6 +132,17 @@ ${source(s.source, 2.6)}</div>`;
 
   list: (s) => `<div class="content mid">${kicker(s.kicker)}<h2 class="title">${words(s.title, { start: 0.2, step: 0.05 })}</h2>
 <ol class="items">${s.items.map((x, k) => `<li style="--t:${0.8 + k * 0.7}s"><span class="ix">${String(k + 1).padStart(2, '0')}</span><span class="it">${esc(x)}</span></li>`).join('')}</ol></div>`,
+
+  // Editorial formats (Matt's swipe file, Dec. 9): [[phrase]] becomes a serif italic in the accent colour, not a marker.
+  // item: one numbered idea per slide (lists, steps, mistakes, myths). Fields: n, of (optional), kicker, text, body, tip.
+  item: (s) => `<div class="content ed">${s.kicker ? `<div class="edk" style="--t:.1s">${esc(s.kicker)}</div>` : ''}
+<div class="edn" style="--t:.2s">${esc(String(s.n).padStart(2, '0'))}${s.of ? `<small>/${esc(String(s.of).padStart(2, '0'))}</small>` : ''}</div>
+<h2 class="edh" style="--t:.35s">${ital(s.text)}</h2>${s.body ? `<p class="edb" style="--t:.6s">${ital(s.body)}</p>` : ''}
+${s.tip ? `<div class="edt" style="--t:.85s"><b>${esc(s.tipLabel ?? 'Try this')}</b><span>${ital(s.tip)}</span></div>` : ''}${source(s.source, 1.1)}</div>`,
+  // index: the contents page, a numbered list with hairlines. Fields: kicker, title, sub, items (up to 10), start.
+  index: (s) => `<div class="content ed">${s.kicker ? `<div class="edk" style="--t:.1s">${esc(s.kicker)}</div>` : ''}
+<h2 class="edti" style="--t:.2s">${ital(s.title)}</h2>${s.sub ? `<p class="edsub" style="--t:.35s">${esc(s.sub)}</p>` : ''}<div class="edrule"></div>
+<ol class="edl">${s.items.slice(0, 10).map((x, k) => `<li style="--t:${(0.5 + k * 0.12).toFixed(2)}s"><span>${(s.start ?? 1) + k}</span><p>${ital(x)}</p></li>`).join('')}</ol></div>`,
 
   // A pull quote: oversized quotation mark, the quote in serif, then a rule and the speaker.
   quote: (s, th) => {
@@ -483,6 +497,29 @@ const FORMAT_CSS = `
 
 // Extra transitions and the notebook highlighter.
 const EXTRA_CSS = `
+
+.content.ed{justify-content:center}
+.ed>*{animation:fadeUp .7s var(--t,0s) both}
+.ed em{font-family:Newsreader,serif;font-style:italic;font-weight:500;color:var(--accent);letter-spacing:-.01em}
+.edk{font:700 26px/1 Mono,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:30px}
+.edn{font-weight:800;font-size:220px;line-height:.85;letter-spacing:-.06em;color:var(--accent);margin-bottom:34px}
+.edn small{font:500 34px/1 Mono,monospace;letter-spacing:.1em;color:var(--text);opacity:.45;margin-left:14px}
+.edh{font-weight:800;font-size:86px;line-height:1.06;letter-spacing:-.03em}
+.edh em{font-size:1.08em}
+.edb{margin-top:40px;font-weight:600;font-size:44px;line-height:1.38;opacity:.82}
+.edt{margin-top:48px;padding-top:30px;border-top:3px solid var(--text);display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:baseline}
+.edt b{font:700 24px/1.4 Mono,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.edt span{font-weight:600;font-size:40px;line-height:1.35}
+.edti{font-weight:800;font-size:88px;line-height:1.02;letter-spacing:-.035em}
+.edti em{font-size:1.08em}
+.edsub{margin-top:24px;font-weight:600;font-size:36px;line-height:1.35;opacity:.72}
+.edrule{width:120px;height:5px;background:var(--text);margin:40px 0 18px;animation:fadeUp .7s .4s both}
+.edl{list-style:none}
+.edl li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding:20px 0;border-bottom:2px solid color-mix(in srgb,var(--text) 14%,transparent);animation:fadeUp .6s var(--t) both}
+.edl span{font-weight:800;font-size:44px;letter-spacing:-.04em;color:var(--accent)}
+.edl p{font-weight:600;font-size:38px;line-height:1.28}
+.edl em{font-size:1.14em}
+.edb em,.edt em{font-size:1.1em}
 .scene.t-fade{animation:fadeScene .7s ease both}
 @keyframes fadeScene{from{opacity:0}to{opacity:1}}
 .scene.t-pop{animation:popScene .55s cubic-bezier(.3,1.35,.5,1) both}

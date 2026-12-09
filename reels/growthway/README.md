@@ -55,6 +55,8 @@ palette throughout; what changes is how the information is presented.
 | `scorecard` | `title` (optional), `rows` (`{label, status: yes\|no\|part, note}`, 3–6), `source` | A checklist where each row gets a stamped ✓, ✗ or ~. Facts only. |
 | `fineprint` | `doc` (document name and date), `quote` (exact words, ≤ ~180 characters), `note`, `source` | A document page; the exact sentence gets highlighted, the page zooms, then what it means. |
 | `search` | `query` (what a parent or teacher would type), `results` (`{label, text, source}`, 1–2) | A question types into a search bar, then answer cards slide up. |
+| `item` | `n`, `of`, `kicker`, `text`, `body`, `tip` (`tipLabel` optional), `source` | Editorial: one numbered idea per slide; `[[phrase]]` turns serif italic in the accent colour. Lists, steps, mistakes, scripts. |
+| `index` | `kicker`, `title`, `sub`, `items` (up to 10), `start` | The numbered contents page with hairlines; checklists and "save this" lists. |
 
 The older scene types below (`stat`, `gap`, `point`, `quote`, `versus`, `kinetic`) are supporting beats: a strong number,
 a pull quote, a takeaway. `list` (numbered rows) is the least interesting way to show anything; use it at most once a week.
