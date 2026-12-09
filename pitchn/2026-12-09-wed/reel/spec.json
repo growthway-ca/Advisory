@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-09-simcoe-food-numbers",
+  "scenes": [
+    { "type": "title", "kicker": "Writing a grant or appeal?", "text": "Use [[Simcoe's own numbers]]", "sub": "Here are two from the health unit.", "seconds": 4.5 },
+    { "type": "search", "query": "how many Simcoe Muskoka households can't afford food", "seconds": 14, "results": [
+      { "label": "2023 to 2024", "text": "26 percent, or about 60,000 households, had some level of food insecurity.", "source": "Public Health Ontario, via Simcoe Muskoka District Health Unit" },
+      { "label": "2025 food costs", "text": "A family of four needs $1,282.89 a month for healthy food.", "source": "Simcoe Muskoka District Health Unit, Nutritious Food Basket" }
+    ] },
+    { "type": "stat", "kicker": "Why it matters", "value": 168, "suffix": "%", "label": "of a single adult's Ontario Works income would go to food and rent", "source": "Simcoe Muskoka District Health Unit (Nov. 3, 2025)", "seconds": 6.5 },
+    { "type": "quote", "text": "When household income is too low, people cannot cover their basic expenses.", "name": "Vanessa Hurley", "role": "Public Health Nutritionist, SMDHU", "seconds": 5.5 },
+    { "type": "point", "lead": "Our take:", "text": "A funder in Barrie remembers [[60,000 local households]] more than a national average", "seconds": 6.5 },
+    { "type": "point", "lead": "And:", "text": "Pair the number with one thing you'll do about it, [[priced to the dollar]]", "seconds": 5.5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before your next ask", "seconds": 10.5, "notes": [
+      "Swap one national stat for a Simcoe one",
+      { "text": "Name the source and year every time", "hot": true },
+      "Price the one thing your gift will buy"
+    ] },
+    { "type": "outro" }
+  ],
+  "caption": "Writing a grant or appeal? Use Simcoe's own numbers.\n\nThe Simcoe Muskoka District Health Unit (Nov. 3, 2025) reports that, according to Public Health Ontario, 26 percent, or about 60,000 households, in Simcoe Muskoka experienced some level of household food insecurity from 2023 to 2024. Its 2025 Nutritious Food Basket survey found a family of four needs $1,282.89 a month to afford healthy food. For a single adult on Ontario Works, food and rent would take 168 percent of their income.\n\nWhy it matters: \"When household income is too low, people cannot cover their basic expenses,\" says Vanessa Hurley, Public Health Nutritionist and Registered Dietitian at SMDHU. Our take: a funder in Barrie remembers 60,000 local households more than a national average. Pair the number with one thing you'll do about it, priced to the dollar.\n\nThis week: swap one national stat for a Simcoe one, name the source and year every time, and price the one thing your gift will buy.\n\nSources: Simcoe Muskoka District Health Unit, \"Local data continues to show high level of household food insecurity\" (Nov. 3, 2025), citing Public Health Ontario and the 2025 Nutritious Food Basket survey.",
+  "hashtags": ["#SimcoeCounty", "#Barrie", "#Orillia", "#Nonprofit", "#NonprofitLeadership"]
+}
