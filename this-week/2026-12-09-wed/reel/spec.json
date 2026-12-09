@@ -1,0 +1,23 @@
+{
+  "slug": "2026-12-09-ai-curriculum-training",
+  "title": "Is AI in your kid's curriculum yet?",
+  "caption": "Is AI part of your kid's curriculum yet? In one province, yes. The bigger question is who's training the teachers. 🍎\n\nWhat's happening: New Brunswick \"has unveiled a school curriculum update that blends in learning about AI\" for its anglophone schools, from kindergarten to Grade 12 (CBC, Sept. 20). In the youngest grades that means basic digital literacy through class discussion, not chatbots. Copilot is open to Grade 9 and up, and the province has released learning modules for teachers.\n\nWhy it matters: the curriculum is moving faster than the training. Canada's national AI strategy promises to reach one million post-secondary students, but only 3,000 of Canada's 420,000 public educators, according to the Canadian Teachers' Federation (June 8). Its president, Clint Johnston: \"Slow down, give proper support and training to educators.\"\n\nOur take: an AI curriculum is only as good as the teacher standing in front of it. Training first, then the rollout.\n\nAsk your school this month: Is AI in my child's curriculum yet? What training have teachers had? Which AI tools are approved for my child's grade? 👇\n\nSources: CBC via Yahoo News (Sept. 20, 2026); Canadian Teachers' Federation (June 8, 2026).\n\n#AIinEducation #AIliteracy #Teachers #Parents #CanadianEducation #Growthway",
+  "scenes": [
+    { "type": "title", "kicker": "AI in schools", "text": "Is AI in your kid's [[curriculum]] yet?", "sub": "One province says yes. Here's the catch.", "seconds": 5 },
+    { "type": "search", "kicker": "What parents are asking", "query": "is AI taught in school in Canada", "seconds": 13, "results": [
+      { "label": "New Brunswick · CBC, Sept. 20, 2026", "text": "A K-12 curriculum update \"that blends in learning about AI.\" K-2: basic digital literacy through class discussion. Copilot: Grade 9 and up.", "source": "CBC via Yahoo News" },
+      { "label": "Teachers · CTF, June 8, 2026", "text": "The national AI strategy reaches \"only 3,000 of Canada's 420,000-strong public educator workforce.\"", "source": "Canadian Teachers' Federation" }
+    ] },
+    { "type": "gap", "kicker": "Why it matters", "title": "Educators the national AI literacy plan will reach", "bars": [ { "label": "Public educators in Canada", "value": 100, "display": "420,000" }, { "label": "Reached by the plan", "value": 1, "display": "3,000" } ], "gapLabel": "under 1%", "source": "Canadian Teachers' Federation, June 8, 2026", "seconds": 7.5 },
+    { "type": "quote", "text": "Slow down, give proper support and training to educators.", "name": "Clint Johnston", "role": "President, Canadian Teachers' Federation, via CBC", "seconds": 5.5 },
+    { "type": "point", "lead": "Our take:", "text": "An AI curriculum is only as good as [[the teacher teaching it]]", "seconds": 6 },
+    { "type": "point", "lead": "So the order matters:", "text": "Training first, [[then the rollout]]", "seconds": 5 },
+    { "type": "notes", "title": "Ask your school this month", "seconds": 9, "notes": [
+      "Is AI in my child's curriculum yet?",
+      { "text": "What [[training]] have teachers had?", "hot": true },
+      "Which AI tools are approved for my child's grade?"
+    ] },
+    { "type": "outro" }
+  ],
+  "titleB": "One province teaches AI. Who trains [[the teachers?]]"
+}
