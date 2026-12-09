@@ -18,6 +18,16 @@ feed monthly (public API: app.bsky.feed.getAuthorFeed) and update this file.
   last line, where the poster turns it into a free preview card (no characters used).
 - Image cards use Matt's own brand (cream, forest, coral, editorial serif), carry no header, date or name, and must add information the text doesn't.
 
+## Personal and funny (Matt, Dec. 9)
+Not everything is business or politics. Every day's set includes 2–3 **personal** posts: funny, quirky or thoughtful,
+and timely (the season, the weather, holidays, Canadian life, work life, something everyone is talking about this week).
+The model Matt likes: a fresh, absurd reading of something familiar (a song, a ritual, a phrase), told in a few lines,
+with a clear punchline. Formats that work: a reframe ("every Christmas song is a status update"), a mock list or
+"skill tree", a translation ("'per my last email' in December means..."), a tiny scene, and the occasional warm,
+thoughtful note. Rules: original jokes only, never a copied one; never an invented personal anecdote ("my kid said...")
+unless Matt gave it; punch at situations, not people; nothing about the news of a tragedy; keep politics out of these.
+Under 300 characters, no hashtags, category `personal`.
+
 ## Voice
 - First person, direct, warm. Clear take in the first line. Short paragraphs or 2–3 short sentences.
 - Canadian, progressive on economics and social policy (housing, health care, child care, income support, tax fairness,

@@ -119,8 +119,10 @@ Every story gets all three text drafts (Matt · Bluesky, Matt · X, Growthway ·
 numbers or quotes; every figure in a draft must appear in a source you opened. Canadian spelling.
 
 **Matt's daily Bluesky set** (every brief, once @mattparreira.bsky.social is connected). Read `social/bluesky-voice.md`
-first. Queue 8–10 posts for Matt to pick from, each 300 characters or fewer:
+first. Queue 10–12 posts for Matt to pick from, each 300 characters or fewer:
 - 2 **conversational** (a question to followers, an observation, light humour; never an invented personal story)
+- 2–3 **personal** (funny, quirky or thoughtful and timely, not business or politics; see "Personal and funny" in
+  `social/bluesky-voice.md`)
 - 2 **thought-leadership** (growth and partnerships for organizations; education and AI; public good)
 - 1–2 **current-events** (Canadian news of the day, with Matt's read on it)
 - 1–2 **politics** (progressive, NDP-adjacent values, not party-branded; policies and records, not people)
