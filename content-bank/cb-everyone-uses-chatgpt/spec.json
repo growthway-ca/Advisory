@@ -1,0 +1,14 @@
+{
+  "slug": "cb-everyone-uses-chatgpt",
+  "caption": "\"But everyone uses ChatGPT.\" Here's what to say next, without a lecture and without a fight. 💬\n\nFive scripts you can use word for word this week. None of them start with \"you're not allowed.\" They start a conversation, because that's what actually changes how kids use AI.\n\nSave this for the next time it comes up at the dinner table, and send it to a parent who's had this argument. 👇 Which one would work in your house?",
+  "hashtags": ["#Parenting", "#AIliteracy", "#ChatGPT", "#ParentsOfTeens", "#CanadianParents", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Save this", "text": "\"Everyone uses ChatGPT.\" [[What to say next.]]", "sub": "Five scripts for parents. No lecture required." },
+    { "type": "item", "n": 1, "of": 5, "kicker": "Get curious first", "text": "\"Show me [[how you use it.]]\"", "body": "Ask to sit beside them for one homework question. You'll learn more in five minutes than from any rule.", "tip": "Ask what they like about it before you say anything about it." },
+    { "type": "item", "n": 2, "of": 5, "kicker": "Name the line", "text": "\"Using it to [[understand]] is fine. Using it to [[skip the thinking]] isn't.\"", "body": "Kids can tell the difference. Give them words for it.", "tip": "Agree on one example of each together." },
+    { "type": "item", "n": 3, "of": 5, "kicker": "Make it a test", "text": "\"Let's [[catch it]] being wrong.\"", "body": "Ask it something you both know well, like a favourite team, show or place. Then check its answer together.", "tip": "Confident isn't the same as correct. Say it out loud." },
+    { "type": "item", "n": 4, "of": 5, "kicker": "Ask about school", "text": "\"What does your [[teacher]] say about it?\"", "body": "Rules change from class to class. If they don't know, that's your question for the school, not a reason to argue.", "tip": "Email the teacher one line: what's allowed in this class?" },
+    { "type": "item", "n": 5, "of": 5, "kicker": "Keep the door open", "text": "\"If it ever says something weird, [[show me.]] You won't be in trouble.\"", "body": "The goal isn't catching them. It's being the person they bring it to.", "tip": "Then keep that promise the first time they do." },
+    { "type": "outro" }
+  ]
+}
