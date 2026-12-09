@@ -87,30 +87,27 @@ coordinator or volunteer asking the question. Highlight key phrases with `[[doub
 a full stop right after a highlight. Put the source on screen (`source` fields) for every number.
 
 Write the spec to `reels/pitchn/specs/<YYYY-MM-DD>-<slug>.json`, build it with
-`npm run reel:pitchn -- reels/pitchn/specs/<file>.json` (run it in the background with a long timeout: an A/B pair takes
-10+ minutes), and look at `preview.png`. Fix anything that wraps badly, runs out of the frame or reads wrong, and rebuild.
+`npm run reel:pitchn -- reels/pitchn/specs/<file>.json` (run it in the background with a long timeout), and look at `preview.png`. Fix anything that wraps badly, runs out of the frame or reads wrong, and rebuild.
 
 **Caption:** the hook line; what's happening with the source named; "Why it matters:" with the take; what to do this week;
 then `Sources: <name> (<date>); …`; then 3–5 hashtags from #SimcoeCounty #Barrie #Orillia #Nonprofit #CharityCanada
 #VolunteerOntario #GiveLocal #NonprofitLeadership #VolunteerManagement. Put the caption in the spec's `caption`.
 
-**Regular reel or A/B pair:** time-sensitive news (a deadline, a rule change, a local story this week): one regular reel.
-Everything else: an A/B hook test (`titleB`, a genuinely different angle), queued as a trial pair. @pitchnlocal is new, so
-trial reels (shown to non-followers first) are how it finds an audience.
+**One regular reel a day, no A/B tests and no trials** (Matt, Dec. 9, 2026: @pitchnlocal can't run trial reels yet).
+Leave `titleB` and `kickerB` out of the spec, so the build makes a single reel.
 
 ## Queue it for approval
 
-1. With the Supabase connector (project "Growthway posting", `gacwxtcdzmxfvxqrrveb`), insert one row per reel. For an A/B
-   pair use one `variant_group` (`select gen_random_uuid()`), variants 'A' and 'B', and `trial = 'SS_PERFORMANCE'`:
+1. With the Supabase connector (project "Growthway posting", `gacwxtcdzmxfvxqrrveb`), insert one row for the reel, with
+   `variant_group`, `variant` and `trial` all null:
    ```sql
    insert into posts (account_id, kind, title, caption, source, format, hook, variant_group, variant, trial)
    select id, 'reel', '<short title> (<Mon d>)', $cap$<the full caption>$cap$, 'pitchn:<YYYY-MM-DD-ddd>/reel',
-          '<format>', '<the title-card text>', <'<uuid>' or null>, <'A'|'B'|null>, <'SS_PERFORMANCE' or null>
+          '<format>', '<the title-card text>', null, null, null
    from ig_accounts where handle = 'pitchnlocal'
    returning id, upload_token;
    ```
-   (`/reel-b` in `source` for variant B.)
-2. `node social/queue-reel.mjs <id> <upload_token> <folder>` for each (`reel/`, and `reel-b/` for variant B). It prints
+2. `node social/queue-reel.mjs <id> <upload_token> <folder>` with the `reel/` folder. It prints
    `queued …: pending`.
 3. If @pitchnlocal isn't connected yet (`select ig_user_id from ig_accounts where handle='pitchnlocal'` is null), still
    queue it; say in the summary that it can't post until Matt links the account and taps Reconnect.
@@ -120,7 +117,7 @@ Never set a post's status to `approved` and never call the publisher: approval i
 ## Publish to `social`
 
 Make today's folder (e.g. in your scratchpad) with:
-- `reel/` (and `reel-b/`): `reel.mp4`, `cover.png`, `caption.txt`, `preview.png`, and the spec as `spec.json`.
+- `reel/`: `reel.mp4`, `cover.png`, `caption.txt`, `preview.png`, and the spec as `spec.json`.
 - `notes.md`: one short paragraph: the topic, why it was picked (the score), the kind (news, stat or tip), every source
   as a link, and anything you couldn't verify.
 - `covered.json`: `[{"topic": "<short topic>", "url": "<main source>"}]`.
