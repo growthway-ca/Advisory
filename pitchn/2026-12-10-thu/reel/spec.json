@@ -1,0 +1,23 @@
+{
+  "slug": "2026-12-10-year-end-appeal",
+  "scenes": [
+    { "type": "title", "kicker": "Year-end appeal going out?", "text": "More charities asking, [[fewer donors]]", "sub": "What Carleton's charity panel is seeing this December.", "seconds": 4.5 },
+    { "type": "notes", "kicker": "What's happening", "title": "Canadian charities, 2026", "seconds": 13, "notes": [
+      { "text": "85% have some concern about their financial stability", "hot": true },
+      "40% have stepped up fundraising",
+      "43% are trying to grow individual donors"
+    ], "source": "Charity Insights Canada Project, Carleton University (Nov. 26, 2026)" },
+    { "type": "stat", "kicker": "Why it matters", "value": 45, "suffix": "%", "label": "relied on reserves or emergency funding to get through the year", "source": "Charity Insights Canada Project, Carleton University", "seconds": 6 },
+    { "type": "quote", "text": "…smaller charities seeking new donors are less likely to meet their fundraising targets", "name": "Christopher Dougherty", "role": "Charity Insights Canada Project, Carleton", "seconds": 6.5 },
+    { "type": "point", "lead": "Where there's growth:", "text": "Monthly giving and [[single-day drives]] like GivingTuesday", "seconds": 5.5 },
+    { "type": "point", "lead": "Our take:", "text": "In a crowded December, name [[the thing, the price and the date]]", "seconds": 5.5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before your appeal goes out", "seconds": 12.5, "notes": [
+      "Thank last year's donors before you ask again",
+      { "text": "Ask for one priced item, not \"support\"", "hot": true },
+      "Offer a monthly option on your donate page"
+    ] },
+    { "type": "outro" }
+  ],
+  "caption": "Year-end appeal going out? More charities are asking, and there are fewer donors.\n\nCarleton University's Charity Insights Canada Project (Nov. 26, 2026) says this December's push \"is likely to be bigger and more competitive,\" with more charities seeking dollars from \"a smaller-than-usual number of donors.\" In its panel, 85% of charities expressed some level of concern with their financial stability, 45% relied on reserves or emergency funding to some extent, 40% increased their fundraising efforts and 43% are trying to grow funding from individual donors.\n\nWhy it matters: CICP expects larger charities to stay better off, \"while smaller charities seeking new donors are less likely to meet their fundraising targets.\" It sees some growth in monthly giving, gifts of securities and single-day drives like GivingTuesday. Our take: in a crowded December, name the thing, the price and the date.\n\nThis week: thank last year's donors before you ask again, ask for one priced item instead of \"support,\" and offer a monthly option on your donate page.\n\nSources: Charity Insights Canada Project, Carleton University, \"Making Budget: What to expect from end of year fundraising\" (Nov. 26, 2026).",
+  "hashtags": ["#Nonprofit", "#NonprofitLeadership", "#CharityCanada", "#SimcoeCounty", "#GiveLocal"]
+}
