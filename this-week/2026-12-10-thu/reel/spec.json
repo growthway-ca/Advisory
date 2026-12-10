@@ -1,0 +1,93 @@
+{
+  "slug": "2026-12-10-caught-using-ai",
+  "title": "Caught using ChatGPT. Now what?",
+  "caption": "Your kid got caught using ChatGPT on an assignment. Before the lecture, try this. 💬\n\nWhat to do first: ask them to walk you through exactly how they used it, and ask to see the chat. \"I used it for ideas\" and \"it wrote my paragraphs\" are very different things, and they know which one it was.\n\nWhy it matters: most of these moments are a skills problem as much as a discipline problem. A kid who doesn't know how to use AI to get unstuck will use it to skip the work instead. And if the class rules weren't clear, that's worth knowing too.\n\nOur take: the goal isn't a kid who never gets caught. It's a kid who tells you next time.\n\nBefore you talk to the teacher: ask what the class AI rules were, in writing. Ask if there's a way to redo it. Then agree on a homework routine together. 👇 Have you had this conversation yet?\n\n#Parenting #AIliteracy #ChatGPT #ParentsOfTeens #Homework #Growthway",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "For parents",
+      "text": "Caught using ChatGPT. [[Now what?]]",
+      "sub": "What to say before the lecture.",
+      "seconds": 5
+    },
+    {
+      "type": "thread",
+      "kicker": "A parent asks",
+      "with": "Parent",
+      "status": "online",
+      "seconds": 17,
+      "messages": [
+        {
+          "from": "them",
+          "text": "My 15-year-old got caught using ChatGPT on an essay. What do I even say?"
+        },
+        {
+          "from": "us",
+          "text": "Start with what happened, not the punishment. Ask how he used it."
+        },
+        {
+          "from": "them",
+          "text": "He says just for \"ideas.\""
+        },
+        {
+          "from": "us",
+          "text": "Ask to see the chat. He knows if it wrote the paragraphs."
+        }
+      ]
+    },
+    {
+      "type": "versus",
+      "title": "Same conversation, two openings",
+      "before": {
+        "label": "Instead of",
+        "items": [
+          "\"You cheated.\"",
+          "\"No more phone.\""
+        ]
+      },
+      "after": {
+        "label": "Try",
+        "items": [
+          "\"Show me how you used it.\"",
+          "\"What were you stuck on?\""
+        ]
+      },
+      "seconds": 7
+    },
+    {
+      "type": "point",
+      "lead": "Why it matters:",
+      "text": "It's a [[skills problem]], not just a discipline problem",
+      "seconds": 5.5
+    },
+    {
+      "type": "point",
+      "lead": "Because",
+      "text": "A kid who can't use AI to get unstuck will use it to [[skip the work]]",
+      "seconds": 6
+    },
+    {
+      "type": "notes",
+      "title": "Before you talk to the teacher",
+      "seconds": 9,
+      "notes": [
+        "Ask what the class AI rules were, in writing",
+        "Ask if there's a way to redo it",
+        {
+          "text": "Agree on a [[homework routine]] together",
+          "hot": true
+        }
+      ]
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "The goal is a kid who [[tells you]] next time",
+      "seconds": 5.5
+    },
+    {
+      "type": "outro"
+    }
+  ],
+  "titleB": "Your kid cheated with AI. Say [[this]] first."
+}

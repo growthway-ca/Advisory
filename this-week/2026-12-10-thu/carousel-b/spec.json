@@ -1,0 +1,14 @@
+{
+  "slug": "cb-mistakes-teachers",
+  "caption": "5 mistakes teachers make with AI in their first year, and the fix for each. 🍎\n\nNone of these come from bad intentions. They come from being handed a new tool with no training and no time. Every fix here takes minutes, not a new unit.\n\nSave this for your next planning period, and send it to the colleague who just asked you about ChatGPT. 👇 Which one did you learn the hard way?",
+  "hashtags": ["#Teachers", "#AIinEducation", "#AIliteracy", "#TeacherLife", "#CanadianTeachers", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Save this", "text": "5 mistakes teachers make with AI, [[and the fix]]", "sub": "Each fix takes minutes, not a new unit." },
+    { "type": "item", "n": 1, "of": 5, "kicker": "Mistake", "text": "One line in the syllabus: [[\"No AI.\"]]", "body": "Students hear \"don't get caught.\" A blanket rule nobody explains gets ignored.", "tipLabel": "The fix", "tip": "Say what AI is allowed for, assignment by assignment." },
+    { "type": "item", "n": 2, "of": 5, "kicker": "Mistake", "text": "Treating a detector score as [[proof.]]", "body": "A number on a screen isn't a conversation, and it can't tell you what a student understands.", "tipLabel": "The fix", "tip": "Ask the student to walk you through their work, out loud." },
+    { "type": "item", "n": 3, "of": 5, "kicker": "Mistake", "text": "Pasting student work into [[any chatbot.]]", "body": "Names, marks and writing are student information. Free tools may keep what you paste.", "tipLabel": "The fix", "tip": "Use your board's approved tools only, and strip names first." },
+    { "type": "item", "n": 4, "of": 5, "kicker": "Mistake", "text": "Letting AI write [[the whole lesson.]]", "body": "It's fast, and it's generic. Your students need your examples, your community, your judgement.", "tipLabel": "The fix", "tip": "Use it for a first draft of questions. Then make them yours." },
+    { "type": "item", "n": 5, "of": 5, "kicker": "Mistake", "text": "Assigning the same essay [[as 2019.]]", "body": "If a chatbot can do the whole task at home, some students will let it.", "tipLabel": "The fix", "tip": "Move the thinking into class: drafts, conferences, a short oral check." },
+    { "type": "outro" }
+  ]
+}
