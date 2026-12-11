@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Fri, Dec 11
+
+🎬 [reel.mp4](2026-12-11-fri/reel/reel.mp4) · [folder](2026-12-11-fri/reel)
+
+<img src="2026-12-11-fri/reel/cover.png" width="200">
+
+**Ontario Seniors Community Grant closes Dec. 17, and a TPON account can take 5 business days.** Kind: news (deadline). Format: `thread`. Regular reel. Hook: "Ontario seniors grant closes Dec. 17". Score 9/10: useful 2 (act today), local 1.5 (Ontario), fresh 2 (deadline in 6 days), sourced rule 2, tension 1.5 (account setup vs deadline). Sources, read in full on ontario.ca: [Seniors Community Grant Program (updated Dec. 3, 2026)](https://www.ontario.ca/page/seniors-community-grant-program) for $1,000–$25,000, $10,000 for unincorporated seniors' groups, the Dec. 17, 5 p.m. EST deadline, the TPON quote and 325 projects funded in 2026–27; [Available funding opportunities from the Ontario government (updated Dec. 10, 2026)](https://www.ontario.ca/page/available-funding-opportunities-ontario-government) for the Summer Employment Opportunities Program (Dec. 17, 5 p.m.) and the Community Sport and Recreation Infrastructure Fund (Dec. 22, 4 p.m.). "Four business days" means Mon. Dec. 14 to Thu. Dec. 17 (our count, from this Friday). The thread is illustrative: no real person is quoted.
+
+---
+
 ## Thu, Dec 10
 
 🎬 [reel.mp4](2026-12-10-thu/reel/reel.mp4) · [folder](2026-12-10-thu/reel)

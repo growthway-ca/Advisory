@@ -1,0 +1,24 @@
+{
+  "slug": "2026-12-11-seniors-grant-dec17",
+  "scenes": [
+    { "type": "title", "kicker": "Serving people 55+?", "text": "Ontario seniors grant closes [[Dec. 17]]", "sub": "$1,000 to $25,000. Register this weekend.", "seconds": 4.5 },
+    { "type": "thread", "with": "Seniors' program coordinator", "status": "volunteer", "seconds": 15, "messages": [
+      { "from": "them", "text": "Is there any grant money we could still apply for this year?" },
+      { "from": "us", "text": "Ontario's Seniors Community Grant: $1,000 to $25,000. Due Dec. 17 at 5 p.m." },
+      { "from": "them", "text": "We're a seniors' group, not incorporated." },
+      { "from": "us", "text": "Unincorporated seniors' groups can apply for up to $10,000." }
+    ], "source": "ontario.ca, Seniors Community Grant Program (updated Dec. 3, 2026)" },
+    { "type": "quote", "text": "Setting up a TPON account may take up to 5 business days, so register at least 1 week before starting the application process.", "name": "Government of Ontario", "role": "Seniors Community Grant Program page", "seconds": 7.5 },
+    { "type": "stat", "kicker": "Why it matters", "value": 325, "label": "community projects got this grant for 2026–27", "source": "ontario.ca, Seniors Community Grant Program", "seconds": 5.5 },
+    { "type": "point", "lead": "Also closing soon:", "text": "Summer student jobs fund, Dec. 17. Sport and rec facilities fund, [[Dec. 22]]", "seconds": 6.5 },
+    { "type": "point", "lead": "Our take:", "text": "Four business days is tight. Pick [[one small project]] and price it", "seconds": 5.5 },
+    { "type": "notes", "kicker": "Do today", "title": "Before Dec. 17", "seconds": 11, "notes": [
+      { "text": "Register for Transfer Payment Ontario today", "hot": true },
+      "Pick one project for people 55+",
+      "Price it line by line"
+    ], "source": "ontario.ca" },
+    { "type": "outro" }
+  ],
+  "caption": "Ontario's seniors grant closes Dec. 17.\n\nThe Seniors Community Grant Program funds projects that help people 55+ live independently, stay safe, stay connected and avoid isolation. Grants run from $1,000 to $25,000. Incorporated not-for-profits, municipalities and Indigenous governing bodies can apply for up to $25,000, and individuals representing local, unincorporated seniors' groups for up to $10,000. The deadline is Thursday, Dec. 17, 2026, at 5 p.m. EST, through Transfer Payment Ontario (TPON). 325 community projects were funded for 2026–27.\n\nWhy it matters: Ontario says \"Setting up a TPON account may take up to 5 business days, so register at least 1 week before starting the application process.\" Also closing soon: the Summer Employment Opportunities Program (Dec. 17, 5 p.m.) and the Community Sport and Recreation Infrastructure Fund (Dec. 22, 4 p.m.). Our take: four business days is tight. Pick one small project and price it.\n\nToday: register for Transfer Payment Ontario, pick one project for people 55+, and price it line by line.\n\nSources: ontario.ca, \"Seniors Community Grant Program\" (updated Dec. 3, 2026) and \"Available funding opportunities from the Ontario government\" (updated Dec. 10, 2026).",
+  "hashtags": ["#SimcoeCounty", "#Barrie", "#Orillia", "#Nonprofit", "#GiveLocal"]
+}
