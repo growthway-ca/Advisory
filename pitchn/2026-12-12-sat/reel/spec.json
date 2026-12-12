@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-12-fewer-donors",
+  "scenes": [
+    { "type": "title", "kicker": "For EDs and fundraisers", "text": "Same money, [[fewer givers]]", "sub": "What Statistics Canada found about donations.", "seconds": 4.5 },
+    { "type": "mythfact", "myth": "Canadians are giving less money than they used to", "verdict": "Not quite", "fact": "Total donations held about steady: $13.4 billion in 2023, vs. $14.0 billion in 2018 (in 2023 dollars).", "source": "Statistics Canada, The Daily, June 23, 2025", "seconds": 12.5 },
+    { "type": "gap", "kicker": "The catch", "title": "Canadians 15+ who made a donation", "seconds": 7.5,
+      "bars": [ { "label": "2018", "value": 68, "display": "68%" },
+                { "label": "2023", "value": 54, "display": "54%" } ],
+      "gapLabel": "FEWER DONORS", "source": "Statistics Canada, The Daily, June 23, 2025" },
+    { "type": "stat", "kicker": "Why it matters", "value": 71, "suffix": "%", "label": "of all donations came from the top 10% of donors", "source": "Statistics Canada, Survey on Giving, Volunteering and Participating, 2023", "seconds": 6 },
+    { "type": "point", "lead": "One bright spot:", "text": "Social service groups got [[20% more]] in donations than in 2018", "seconds": 5.5 },
+    { "type": "point", "lead": "Our take:", "text": "Don't lean harder on the same few. Give new people [[a small, specific ask]]", "seconds": 6 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before year-end", "seconds": 11, "notes": [
+      "Count how much came from your top 10 donors",
+      { "text": "Add one ask under $25", "hot": true },
+      "Thank every first-time donor by name"
+    ] },
+    { "type": "outro" }
+  ],
+  "caption": "Same money, fewer givers.\n\nStatistics Canada (June 23, 2025) found the total value of donations to charities and non-profits in 2023, $13.4 billion, \"was roughly the same as in 2018 ($14.0 billion in 2023 dollars).\" But the share of Canadians 15 and older who made a donation fell from 68% in 2018 to 54% in 2023. The top 10% of donors gave $9.5 billion, 71% of the total.\n\nWhy it matters: StatCan says top donors' giving didn't drop significantly, but \"a decrease in donations from other donors was observed.\" One bright spot: social service organizations received 20% more in donations than in 2018. Our take: don't lean harder on the same few. Give new people a small, specific ask.\n\nThis week: count how much came from your top 10 donors, add one ask under $25, and thank every first-time donor by name.\n\nSources: Statistics Canada, The Daily, \"Volunteering and charitable giving in Canada, 2018 to 2023\" (June 23, 2025).",
+  "hashtags": ["#CharityCanada", "#Nonprofit", "#NonprofitLeadership", "#GiveLocal", "#SimcoeCounty"]
+}

@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Sat, Dec 12
+
+🎬 [reel.mp4](2026-12-12-sat/reel/reel.mp4) · [folder](2026-12-12-sat/reel)
+
+<img src="2026-12-12-sat/reel/cover.png" width="200">
+
+**Same money, fewer givers: the share of Canadians donating fell from 68% to 54%.** Kind: stat. Format: `mythfact`. Regular reel. Hook: "Same money, fewer givers". Score 8/10: useful 2, local 1 (Canada), fresh 1.5 (year-end appeals), sourced numbers 2, tension 1.5. Source: [Statistics Canada, The Daily, "Volunteering and charitable giving in Canada, 2018 to 2023" (June 23, 2025)](https://www150.statcan.gc.ca/n1/daily-quotidien/250623/dq250623b-eng.htm), read in full, for $13.4B in 2023 vs $14.0B in 2018 (2023 dollars), the donor rate falling from 68% to 54%, the top 10% of donors giving $9.5B (71% of the total), the decrease in donations from other donors, and social service organizations getting +20%. No Ontario breakdown in the release. Volunteering figures from the same release were used on Dec. 2; this reel covers giving only.
+
+---
+
 ## Fri, Dec 11
 
 🎬 [reel.mp4](2026-12-11-fri/reel/reel.mp4) · [folder](2026-12-11-fri/reel)
