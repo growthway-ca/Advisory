@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matt Parreira</title>
-<meta name="description" content="Matt Parreira writes and makes videos about building, buying and keeping Canadian businesses alive. Partnerships at Venture for Canada; founder of Growthway.">
+<meta name="description" content="Matt Parreira writes about everyday Canadian businesses worth building, buying and keeping alive. Partnerships at Venture for Canada; founder of Growthway.">
 <link rel="canonical" href="https://parreira.ca/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parreira.ca/">
@@ -15,7 +15,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#F7F6F2;
@@ -26,6 +26,7 @@
   --on-yellow:#111111;
   --raised:#EFEDE6;
   --measure:68rem;
+  --serif:Newsreader,Georgia,"Times New Roman",serif;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -38,7 +39,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{
   margin:0;background:var(--ground);color:var(--ink);
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -50,6 +51,7 @@ a{color:inherit}
 .wrap{width:min(100% - 2rem,var(--measure));margin-inline:auto}
 .skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:var(--on-yellow);padding:.6rem 1rem;z-index:10}
 .skip:focus{left:1rem;top:1rem}
+.u{text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
 
 /* header: plain, scrolls away with the page */
 header{padding:1.25rem 0}
@@ -59,15 +61,15 @@ header{padding:1.25rem 0}
 header nav{display:flex;gap:1.4rem;font-size:.95rem}
 header nav a{text-decoration:none;color:var(--soft)}
 header nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-@media (max-width:520px){header nav a.opt{display:none}}
+@media (max-width:400px){header nav{gap:1rem}}
 
 /* opening: the sentence is the headline, the portrait sits on a caption-box yellow */
 .open{padding:2.5rem 0 4.5rem;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem;align-items:end}
-.open h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:0 0 1.5rem;max-width:17ch}
-.open .who{font-size:1rem;color:var(--soft);margin:0 0 .4rem;font-weight:500}
+.open .who{font-size:1rem;color:var(--soft);margin:0 0 .6rem;font-weight:500}
+.open h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 1.5rem;max-width:16ch}
 .open p.lede{font-size:clamp(1.1rem,2vw,1.25rem);max-width:38ch;margin:0 0 1rem}
 .open p.day{color:var(--soft);max-width:44ch;margin:0 0 2rem}
-.open p.day a{color:var(--ink);text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+.open p.day a{color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}
 .btn{display:inline-block;padding:.85rem 1.3rem;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink);border-radius:10px}
 .btn.solid{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow)}
@@ -81,22 +83,40 @@ header nav a:hover{color:var(--ink);text-decoration:underline;text-underline-off
   .portrait{order:-1;justify-self:start;max-width:220px}
 }
 
-/* three questions: each one carries its own work */
+/* sections */
 section{padding:4rem 0;border-top:1px solid var(--rule)}
-h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 .6rem}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .6rem}
 .intro{color:var(--soft);max-width:52ch;margin:0 0 2.5rem}
-.q{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1rem 1.5rem;padding:2.2rem 0;border-top:1px solid var(--rule)}
+
+/* three pillars: each one carries its own field note */
+.q{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1rem 1.5rem;padding:2.6rem 0;border-top:1px solid var(--rule)}
 .q:first-of-type{border-top:0;padding-top:0}
-.num{font-weight:800;font-size:2.4rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.num{font-weight:800;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
 .num::after{content:"";display:block;width:2.2rem;height:6px;background:var(--yellow);margin-top:.6rem}
-.q h3{font-size:clamp(1.3rem,2.6vw,1.6rem);letter-spacing:-.015em;line-height:1.2;margin:0 0 .4rem;font-weight:700}
-.q p{margin:0;max-width:52ch;color:var(--soft)}
-.q .tag{display:block;font-weight:700;color:var(--ink);margin-bottom:.15rem}
-.soon{margin-top:1rem!important;font-size:.95rem;color:var(--ink)!important}
-.soon b{background:var(--yellow);color:var(--on-yellow);padding:.05em .35em;font-weight:700}
+.q > div > h3{font-size:clamp(1.3rem,2.6vw,1.6rem);letter-spacing:-.015em;line-height:1.2;margin:0 0 .4rem;font-weight:700}
+.q > div > p{margin:0;max-width:52ch;color:var(--soft)}
+.tag{display:block;font-weight:700;color:var(--ink);margin-bottom:.15rem}
 @media (max-width:520px){.q{grid-template-columns:1fr}.num{font-size:2rem}}
 
-.pieces{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+/* a field note: photo, title, opening paragraph, the rest on request */
+.note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.6rem;margin-top:1.8rem;scroll-margin-top:1.5rem}
+.note img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--raised)}
+.note h4{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.8vw,1.9rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .8rem}
+.note h4 a{text-decoration:none}
+.note h4 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:5px}
+.note p{margin:0 0 .9rem;max-width:56ch}
+.note .kind{font-size:.9rem;color:var(--soft);margin:0 0 .4rem}
+.note details summary{cursor:pointer;font-weight:700;list-style:none;display:inline-block;margin-top:.2rem}
+.note details summary::-webkit-details-marker{display:none}
+.note details summary::after{content:" ↓"}
+.note details[open] summary{display:none}
+.note .disclose{font-size:.92rem;color:var(--soft);font-style:italic}
+@media (max-width:760px){.note{grid-template-columns:1fr;gap:1rem}.note img{aspect-ratio:3/2}}
+
+/* published Instagram stories under pillar 01 */
+.ig{margin-top:2.4rem}
+.ig h4{font-size:1rem;font-weight:700;margin:0 0 .8rem}
+.pieces{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
 .pieces a{display:block;text-decoration:none;color:var(--ink)}
 .pieces img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--raised)}
 .pieces strong{display:block;margin-top:.7rem;font-size:1.02rem;line-height:1.3}
@@ -106,18 +126,19 @@ h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;letter-spacing:-.02em;fo
   .pieces{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem;margin-right:-1rem;padding-right:1rem}
   .pieces li{scroll-snap-align:start}
 }
-.more{margin:1.4rem 0 0;font-size:.95rem}
-.more a{font-weight:700;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+.more{margin:1.2rem 0 0;font-size:.95rem;font-weight:700}
 
-/* day jobs: two plain columns, no accordions */
-.jobs{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2rem}
+/* about */
+.about-lede{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.6rem);line-height:1.4;max-width:40ch;margin:0 0 2.6rem}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
 .job h3{font-size:1.35rem;margin:0;letter-spacing:-.015em;font-weight:800}
 .job .role{color:var(--soft);font-size:.95rem;margin:.2rem 0 .9rem}
 .job p{margin:0 0 .9rem;max-width:46ch}
-.job a.out{font-weight:700;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+.job a.out{font-weight:700}
 @media (max-width:760px){.jobs{grid-template-columns:1fr}}
 
 /* contact */
+.talk h2{max-width:18ch}
 .talk p{max-width:50ch}
 .email{display:inline-block;font-size:clamp(1.4rem,4.6vw,2.4rem);font-weight:800;letter-spacing:-.02em;text-decoration:none;margin:.6rem 0 1.8rem;background:linear-gradient(var(--yellow),var(--yellow)) 0 88%/100% .28em no-repeat;word-break:break-all}
 .email:hover{background-size:100% 100%;color:var(--on-yellow)}
@@ -136,8 +157,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   <div class="wrap bar">
     <a class="mark" href="#top" aria-label="Matt Parreira, home">Matt <span>Parreira</span></a>
     <nav aria-label="Main">
-      <a href="#exploring">Work</a>
-      <a class="opt" href="#day-jobs">About</a>
+      <a href="#exploring">Notes</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -146,12 +167,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 <main id="main">
   <div class="wrap open" id="top">
     <div>
-      <p class="who">Matt Parreira</p>
+      <p class="who">Matt Parreira · Simcoe County, Ontario</p>
       <h1>I spend a lot of time thinking about who will own Canada's businesses next.</h1>
-      <p class="lede">I explore business ideas, overlooked industries, buying a business instead of starting one, and what it takes to pass a business from one generation to the next.</p>
-      <p class="day">Professionally, I build partnerships and programs at <a href="https://ventureforcanada.ca">Venture for Canada</a>. I also founded <a href="https://growthway.ca">Growthway</a>, a non-profit doing practical AI literacy work in Canadian education.</p>
+      <p class="lede">I write about everyday businesses worth building, buying and keeping alive.</p>
+      <p class="day">Professionally, I build partnerships and programs at <a class="u" href="https://ventureforcanada.ca">Venture for Canada</a>. I also founded <a class="u" href="https://growthway.ca">Growthway</a>, a non-profit doing practical AI literacy work in Canadian education.</p>
       <div class="acts">
-        <a class="btn solid" href="#exploring">Explore my work</a>
+        <a class="btn solid" href="#exploring">Read the field notes</a>
         <a class="btn line" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -163,31 +184,50 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   <section id="exploring" aria-labelledby="exploring-h">
     <div class="wrap">
       <h2 id="exploring-h">What I'm exploring</h2>
-      <p class="intro">Three questions, mostly about ordinary businesses: the laundromat, the barbershop, the garage on the corner. I post on Instagram and LinkedIn.</p>
+      <p class="intro">Three questions, mostly about ordinary businesses: the laundromat, the barbershop, the garage on the corner. Each one has a field note to start with.</p>
 
       <article class="q" aria-labelledby="q1">
         <div class="num" aria-hidden="true">01</div>
         <div>
           <h3 id="q1"><span class="tag">Building businesses</span>What would I start if I had another lifetime?</h3>
           <p>Overlooked markets, everyday frustrations, and the modern company hiding inside a neglected category.</p>
-          <ul class="pieces">
-            <li><a href="https://instagram.com/parreira.ca">
-              <img src="{{MAISON}}" width="480" height="600" loading="lazy" alt="">
-              <strong>Laundry, upgraded</strong>
-              <span>The laundromat redesigned as Maison Lave: a living room where your laundry happens to get done.</span>
-            </a></li>
-            <li><a href="https://instagram.com/parreira.ca">
-              <img src="{{PARLOUR}}" width="480" height="600" loading="lazy" alt="">
-              <strong>Barbershop, upgraded</strong>
-              <span>The Parlour Guild: a grooming house and members' club where the haircut is the reason to drop by.</span>
-            </a></li>
-            <li><a href="https://instagram.com/parreira.ca">
-              <img src="{{NORDIC}}" width="480" height="600" loading="lazy" alt="">
-              <strong>The Nordic fix</strong>
-              <span>The smartest thing at a $500 Nordic spa was the bracelet on my wrist, and it barely did anything.</span>
-            </a></li>
-          </ul>
-          <p class="more"><a href="https://instagram.com/parreira.ca">More on Instagram</a></p>
+
+          <div class="note" id="window-cleaning">
+            <img src="{{NOTE_WINDOW}}" width="640" height="640" loading="lazy" alt="A yellow van parked on a leafy residential street in autumn.">
+            <div>
+              <p class="kind">Field note</p>
+              <h4><a href="#window-cleaning">I'd start a window cleaning business on one street.</a></h4>
+              <p>The van would be yellow. I've thought about that part more than I should probably admit. But the first thing I'd draw up is a map.</p>
+              <details>
+                <summary>Read the rest</summary>
+                <p>Picture two crews with six houses each. One spends the day crossing Barrie. The other parks once and works its way down a single block. Same number of invoices. Very different workday.</p>
+                <p>I'd try a neighbourhood booking day. Pick a street, offer a handful of time slots and give the first customer a link they can share with neighbours. Put the next available date right on the van.</p>
+                <p>After a month I'd compare travel time, cancellations and repeat bookings against scattered appointments. If people value choosing their own day more than booking together, I'd change the schedule. I'd keep the yellow van.</p>
+              </details>
+            </div>
+          </div>
+
+          <div class="ig">
+            <h4>On Instagram</h4>
+            <ul class="pieces">
+              <li><a href="https://instagram.com/parreira.ca">
+                <img src="{{MAISON}}" width="480" height="600" loading="lazy" alt="">
+                <strong>Laundry, upgraded</strong>
+                <span>The laundromat redesigned as Maison Lave: a living room where your laundry happens to get done.</span>
+              </a></li>
+              <li><a href="https://instagram.com/parreira.ca">
+                <img src="{{PARLOUR}}" width="480" height="600" loading="lazy" alt="">
+                <strong>Barbershop, upgraded</strong>
+                <span>The Parlour Guild: a grooming house and members' club where the haircut is the reason to drop by.</span>
+              </a></li>
+              <li><a href="https://instagram.com/parreira.ca">
+                <img src="{{NORDIC}}" width="480" height="600" loading="lazy" alt="">
+                <strong>The Nordic fix</strong>
+                <span>The smartest thing at a $500 Nordic spa was the bracelet on my wrist, and it barely did anything.</span>
+              </a></li>
+            </ul>
+            <p class="more"><a class="u" href="https://instagram.com/parreira.ca">More on Instagram</a></p>
+          </div>
         </div>
       </article>
 
@@ -196,7 +236,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <div>
           <h3 id="q2"><span class="tag">Buying businesses</span>What if your first business was someone else's?</h3>
           <p>Existing companies seen through a buyer's eyes, and the other paths into owning a business.</p>
-          <p class="soon"><b>New series</b> starting soon.</p>
+
+          <div class="note" id="barbershop">
+            <img src="{{NOTE_BARBER}}" width="640" height="640" loading="lazy" alt="An empty leather barber chair in a sunlit shop with a striped pole by the window.">
+            <div>
+              <p class="kind">Field note</p>
+              <h4><a href="#barbershop">Are you buying the barbershop or the barber?</a></h4>
+              <p>Think about your last haircut. Did you book the first available chair, or did you scroll until you found a particular name?</p>
+              <details>
+                <summary>Read the rest</summary>
+                <p>That little decision is the first thing I'd want to understand if I were buying the shop. A full calendar can tell you how busy the owner is. I'd want to know what happens when they take a holiday.</p>
+                <p>I'd ask to see anonymized booking patterns from a few weeks when the owner was away. Did regulars see another barber? Did they wait? Was there even a spare chair for them to book?</p>
+                <p>If everyone waited, I'd ask the owner how they'd introduce a successor. I'd be much more interested in watching that introduction happen than hearing how loyal the customers are.</p>
+              </details>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -205,27 +259,43 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
         <div>
           <h3 id="q3"><span class="tag">Keeping businesses alive</span>Who takes over when the owner retires?</h3>
           <p>Succession, the handoff between generations, and what small businesses mean to Canadian communities.</p>
-          <p class="soon"><b>New series</b> starting soon.</p>
+
+          <div class="note" id="last-mechanic">
+            <img src="{{NOTE_MECHANIC}}" width="640" height="640" loading="lazy" alt="A mechanic seen from behind, standing in an open garage bay that looks onto a small-town main street.">
+            <div>
+              <p class="kind">Field note · a hypothetical story</p>
+              <h4><a href="#last-mechanic">The last mechanic in town</a></h4>
+              <p>Imagine the only garage in town is closing in June. The owner has told his two employees. He's still figuring out how to tell the people who drop their keys through the slot before sunrise.</p>
+              <details>
+                <summary>Read the rest</summary>
+                <p>At the municipal office, I'd want someone to ask a question months earlier. If this shop closed, where would the school vans go for repairs?</p>
+                <p>That question might surface a whole network of people with a reason to help. The fleet manager knows the demand. A nearby college knows graduates looking for a place to work. One of the mechanics may already be wondering what it would take to run the shop.</p>
+                <p>The owner gets to decide whether to explore a handover. A useful first move for the town is to offer a confidential introduction while there's still time to say yes.</p>
+                <p class="disclose">This story is hypothetical.</p>
+              </details>
+            </div>
+          </div>
         </div>
       </article>
     </div>
   </section>
 
-  <section id="day-jobs" aria-labelledby="jobs-h">
+  <section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <h2 id="jobs-h">Where I work</h2>
+      <h2 id="about-h">About my work</h2>
+      <p class="about-lede">I live in Simcoe County. A window cleaning van can get me thinking about how to build a business. A busy barbershop gets me wondering how much of it could change hands if the owner retired.</p>
       <div class="jobs">
         <div class="job">
           <h3>Venture for Canada</h3>
           <p class="role">Partnerships &amp; Growth Manager · 2026 to present</p>
           <p>A national charity that builds entrepreneurial skills in young and mid-career Canadians. I work on the partnership side: employers, universities and colleges, industry associations, chambers of commerce and government. The job is getting something real off the ground with them, not signing an agreement and walking away.</p>
-          <a class="out" href="https://ventureforcanada.ca">ventureforcanada.ca</a>
+          <a class="out u" href="https://ventureforcanada.ca">ventureforcanada.ca</a>
         </div>
         <div class="job">
           <h3>Growthway</h3>
           <p class="role">Founder · 2024 to present</p>
           <p>A non-profit doing AI literacy and professional development for Canadian K–12 independent schools. I work in the school's own vocabulary, and the standard is to leave something usable behind: a policy draft, a rewritten assessment, a working tool.</p>
-          <a class="out" href="https://growthway.ca">growthway.ca</a>
+          <a class="out u" href="https://growthway.ca">growthway.ca</a>
         </div>
       </div>
     </div>
@@ -233,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
   <section id="contact" class="talk" aria-labelledby="contact-h">
     <div class="wrap">
-      <h2 id="contact-h">Let's connect</h2>
+      <h2 id="contact-h">What's changing hands in your town?</h2>
       <p>I'm always interested in hearing from business owners, aspiring entrepreneurs, researchers, and people working to strengthen Canada's local economies.</p>
       <a class="email" href="mailto:matt@parreira.ca">matt@parreira.ca</a>
       <ul class="links">
@@ -247,9 +317,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
 <footer>
   <div class="wrap">
-    <span>Ontario, Canada · © 2026 Matt Parreira</span>
+    <span>Simcoe County, Ontario · © 2026 Matt Parreira</span>
     <span>Views here are my own, not my employer's.</span>
   </div>
 </footer>
+
+<script>
+// A link to a field note (parreira.ca/#barbershop) opens the whole note.
+function openNote(){
+  var id = decodeURIComponent(location.hash.slice(1));
+  var note = id && document.getElementById(id);
+  if (note && note.classList.contains('note')) {
+    var d = note.querySelector('details');
+    if (d) d.open = true;
+  }
+}
+window.addEventListener('hashchange', openNote);
+openNote();
+</script>
 </body>
 </html>
