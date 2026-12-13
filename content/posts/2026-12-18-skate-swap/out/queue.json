@@ -1,0 +1,53 @@
+{
+  "draft": false,
+  "built": "2026-12-13T09:30:31.991Z",
+  "posts": [
+    {
+      "platform": "instagram",
+      "handle": "parreira.ca",
+      "kind": "carousel",
+      "title": "Would you swap skates at the rink, or buy new?",
+      "caption": "Every January the same pile shows up in garages: skates one size too small, shin pads, a helmet that fit in September.\n\nThe instinct is to build a marketplace. I'd start with a folding table in the rink lobby for one practice and see how many pairs actually change hands.\n\nWould you swap, or buy new?\n\n#Barrie #MinorHockey #SmallBusinessIdeas #SimcoeCounty",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg"
+      ],
+      "source": "parreira:2026-12-18-skate-swap",
+      "format": "question",
+      "hook": "Would you swap skates at the rink, or buy new?",
+      "category": "build",
+      "scheduled_for": "2026-12-18T12:15:00-05:00"
+    },
+    {
+      "platform": "bluesky",
+      "handle": "mattparreira.bsky.social",
+      "kind": "text",
+      "caption": "Somewhere in Barrie a parent has size 3 skates and needs a 4. Across the rink, another has the opposite problem.\n\nBefore anyone builds an app for that: a folding table in the lobby for one practice. Count the trades.",
+      "files": [
+        "bluesky.jpg"
+      ],
+      "media_alt": [
+        "Question card: Would you swap skates at the rink, or buy new?"
+      ],
+      "source": "parreira:2026-12-18-skate-swap",
+      "format": "question",
+      "hook": "Would you swap skates at the rink, or buy new?",
+      "category": "build",
+      "scheduled_for": "2026-12-18T12:15:00-05:00"
+    },
+    {
+      "platform": "linkedin",
+      "kind": "document",
+      "caption": "Most \"build a platform\" ideas can be tested with a folding table.\n\nTake used hockey gear. Parents outgrow it every season, and the obvious idea is an app to match them. Before writing a line of code, I'd run a one-hour skate swap in a rink lobby during practice and count completed trades.\n\nThat hour tells you whether the demand is real, what sizes move, and whether parents will trust each other, all for the cost of a table.\n\nWhat's the cheapest test you've seen someone run before building?",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg"
+      ],
+      "source": "parreira:2026-12-18-skate-swap",
+      "format": "question",
+      "hook": "Would you swap skates at the rink, or buy new?",
+      "category": "build",
+      "scheduled_for": "2026-12-18T12:15:00-05:00"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
 node_modules/
 reels/*/out-draft/
 site/publish/
+content/posts/*/out-draft/

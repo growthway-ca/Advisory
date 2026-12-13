@@ -6,7 +6,8 @@
     "reel:nordic": "node reels/nordic-fix/build.mjs",
     "reel:maison": "node reels/maison-lave/build.mjs",
     "carousel:parlour": "node reels/parlour-guild/build.mjs",
-    "editorial:who": "node reels/who-takes-over/build.mjs"
+    "editorial:who": "node reels/who-takes-over/build.mjs",
+    "studio": "node reels/studio.mjs"
   },
   "dependencies": {
     "@fontsource/anton": "^5.2.7",

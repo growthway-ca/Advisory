@@ -1,0 +1,50 @@
+{
+  "draft": false,
+  "built": "2026-12-13T09:30:53.287Z",
+  "posts": [
+    {
+      "platform": "instagram",
+      "handle": "parreira.ca",
+      "kind": "reel",
+      "title": "Why I'd start a window cleaning business on one street",
+      "caption": "I've given the colour of the van an unreasonable amount of thought. Yellow, obviously.\n\nThe part that matters more: in a route business, the gap between jobs is where the day disappears. Six houses on one block can beat twelve across the county.\n\nIf you run a route business, how far apart are your customers?\n\n#Barrie #SmallBusinessIdeas #WindowCleaning #Entrepreneurship",
+      "files": [
+        "instagram/reel.mp4",
+        "instagram/cover.png"
+      ],
+      "source": "parreira:2026-12-28-yellow-van",
+      "format": "reel",
+      "hook": "Why I'd start a window cleaning business on one street",
+      "category": "build",
+      "scheduled_for": "2026-12-28T11:30:00-05:00"
+    },
+    {
+      "platform": "bluesky",
+      "handle": "mattparreira.bsky.social",
+      "kind": "text",
+      "caption": "If I started a window cleaning business I'd start on one street, not one town.\n\nSix jobs on a block vs six across the county: the driving is where the day goes.\n\n(The van would be yellow. Obviously.)",
+      "files": [
+        "bluesky.jpg"
+      ],
+      "media_alt": [
+        "Text reel: why I'd start a window cleaning business on one street."
+      ],
+      "source": "parreira:2026-12-28-yellow-van",
+      "format": "reel",
+      "hook": "Why I'd start a window cleaning business on one street",
+      "category": "build",
+      "scheduled_for": "2026-12-28T11:30:00-05:00"
+    },
+    {
+      "platform": "linkedin",
+      "kind": "text",
+      "caption": "In route businesses (window cleaning, lawn care, snow removal, pest control), revenue per customer gets the attention. Distance between customers decides the day.\n\nIf I were starting one, I'd compare six jobs on a single block with six spread across a county, and track the driving, the setup and the ladder time before choosing which route to repeat.\n\nIt's also the first thing I'd look at if I were buying one: a customer list that fits on one neighbourhood map is worth more than its length suggests.\n\nIf you run a route business, what share of your day is driving?",
+      "files": [],
+      "source": "parreira:2026-12-28-yellow-van",
+      "format": "reel",
+      "hook": "Why I'd start a window cleaning business on one street",
+      "category": "build",
+      "scheduled_for": "2026-12-28T11:30:00-05:00"
+    }
+  ]
+}

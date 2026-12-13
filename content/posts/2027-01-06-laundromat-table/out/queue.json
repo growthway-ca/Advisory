@@ -1,0 +1,59 @@
+{
+  "draft": false,
+  "built": "2026-12-13T09:30:54.002Z",
+  "posts": [
+    {
+      "platform": "instagram",
+      "handle": "parreira.ca",
+      "kind": "carousel",
+      "title": "The laundromat upgrade I'd test before a café",
+      "caption": "I keep coming back to the laundromat. An hour to kill, a basket of clothes and nowhere comfortable to sit.\n\nBefore anyone spends on an espresso machine, I'd spend two Saturdays watching what people actually do with that hour. The checklist is on slide 3. Save it for the next one you walk into.\n\n#SmallBusinessIdeas #Laundromat #Barrie #Entrepreneurship",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg"
+      ],
+      "source": "parreira:2027-01-06-laundromat-table",
+      "format": "fieldtest",
+      "hook": "The laundromat upgrade I'd test before a café",
+      "category": "build",
+      "scheduled_for": "2027-01-06T11:30:00-05:00"
+    },
+    {
+      "platform": "bluesky",
+      "handle": "mattparreira.bsky.social",
+      "kind": "text",
+      "caption": "Laundromat thought: before adding a café, add a big table, six good chairs and a power bar for two Saturdays.\n\nCount who stays for the whole cycle. They might not want a latte. They might want somewhere to fold a duvet.",
+      "files": [
+        "bluesky.jpg"
+      ],
+      "media_alt": [
+        "Field test carousel: the laundromat upgrade I'd test before a café."
+      ],
+      "source": "parreira:2027-01-06-laundromat-table",
+      "format": "fieldtest",
+      "hook": "The laundromat upgrade I'd test before a café",
+      "category": "build",
+      "scheduled_for": "2027-01-06T11:30:00-05:00"
+    },
+    {
+      "platform": "linkedin",
+      "kind": "document",
+      "caption": "The most expensive mistake in a small-business upgrade is solving the problem you imagined instead of the one customers have.\n\nTake a laundromat. The tempting upgrade is a café. The cheaper question is whether people would stay at all. I'd put in one big folding table, six good chairs and a power bar for two Saturdays, and count how many people stay for the full cycle instead of leaving.\n\nIf they stay, the café conversation gets real. If they don't, you've saved the cost of an espresso machine.\n\nWhat would you watch for in those two Saturdays?",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg"
+      ],
+      "source": "parreira:2027-01-06-laundromat-table",
+      "format": "fieldtest",
+      "hook": "The laundromat upgrade I'd test before a café",
+      "category": "build",
+      "scheduled_for": "2027-01-06T11:30:00-05:00"
+    }
+  ]
+}

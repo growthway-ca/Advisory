@@ -1,0 +1,33 @@
+{
+  "date": "2027-01-06",
+  "pillar": "build",
+  "template": "fieldtest",
+  "title": "The laundromat upgrade I'd test *before* a café",
+  "sub": "You have an hour, a basket of clothes and nowhere to sit.",
+  "scene": [
+    "Most laundromats have plastic chairs, one outlet and nowhere to fold.",
+    "The obvious upgrade is a café. I'd want proof people would stay before spending on one."
+  ],
+  "checks": [
+    "Where people stand while the dryers run",
+    "How many leave and come back",
+    "Who carries a warm load home to fold",
+    "Which outlets are already taken"
+  ],
+  "test": [
+    ["The test", "One big folding table, six good chairs, a power bar"],
+    ["How long", "Two Saturdays"],
+    ["Cost", "A used table and chairs"],
+    ["I'd count", "People who stay for the whole cycle"],
+    ["It works if", "More people stay than leave"]
+  ],
+  "close": "They might not want a latte. They might want *somewhere to fold a duvet*.",
+  "cta": "Send this to the friend who keeps saying they'd open a laundromat.",
+  "captions": {
+    "instagram": "I keep coming back to the laundromat. An hour to kill, a basket of clothes and nowhere comfortable to sit.\n\nBefore anyone spends on an espresso machine, I'd spend two Saturdays watching what people actually do with that hour. The checklist is on slide 3. Save it for the next one you walk into.",
+    "linkedin": "The most expensive mistake in a small-business upgrade is solving the problem you imagined instead of the one customers have.\n\nTake a laundromat. The tempting upgrade is a café. The cheaper question is whether people would stay at all. I'd put in one big folding table, six good chairs and a power bar for two Saturdays, and count how many people stay for the full cycle instead of leaving.\n\nIf they stay, the café conversation gets real. If they don't, you've saved the cost of an espresso machine.\n\nWhat would you watch for in those two Saturdays?",
+    "bluesky": "Laundromat thought: before adding a café, add a big table, six good chairs and a power bar for two Saturdays.\n\nCount who stays for the whole cycle. They might not want a latte. They might want somewhere to fold a duvet."
+  },
+  "hashtags": ["SmallBusinessIdeas", "Laundromat", "Barrie", "Entrepreneurship"],
+  "alt": "Field test carousel: the laundromat upgrade I'd test before a café."
+}

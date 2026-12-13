@@ -1,0 +1,7 @@
+Most "build a platform" ideas can be tested with a folding table.
+
+Take used hockey gear. Parents outgrow it every season, and the obvious idea is an app to match them. Before writing a line of code, I'd run a one-hour skate swap in a rink lobby during practice and count completed trades.
+
+That hour tells you whether the demand is real, what sizes move, and whether parents will trust each other, all for the cost of a table.
+
+What's the cheapest test you've seen someone run before building?
