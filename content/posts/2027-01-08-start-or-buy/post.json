@@ -9,7 +9,15 @@
   },
   "footnote": "A hypothetical choice",
   "images": {
-    "keys": "Overhead flat-lay photograph shot from directly above. The entire frame, edge to edge, is one continuous sheet of warm cream paper (hex #EFE8DA) with a subtle texture; no borders, no bands, no table edge. Lying on it, slightly below the centre of the frame: a folded architectural floor plan drawn in thin blue lines, a yellow pencil laid diagonally across it, and a ring of three old brass shop keys with a blank yellow plastic key tag. Soft daylight from the upper left with gentle natural shadows. No writing on the tag."
+    "keys": "Overhead flat-lay photograph shot from directly above. The entire frame, edge to edge, is one continuous sheet of warm cream paper (hex #EFE8DA) with a subtle texture; no borders, no bands, no table edge. Lying on it, slightly below the centre of the frame: a folded architectural floor plan drawn in thin blue lines, a yellow pencil laid diagonally across it, and a ring of three old brass shop keys with a blank yellow plastic key tag. Soft daylight from the upper left with gentle natural shadows. No writing on the tag.",
+    "blank": {
+      "ratio": "16:9",
+      "prompt": "Overhead flat-lay photograph shot from directly above. The entire frame, edge to edge, is one continuous sheet of warm cream paper (hex #EFE8DA) with a subtle texture; no borders, no table edge. Soft daylight from the upper left with gentle natural shadows. Arranged in a loose row across the middle: one brand-new shiny key on a plain steel ring, an unused blank notebook closed with an elastic band, and a still-wrapped roll of receipt paper. Everything new and untouched. No writing anywhere."
+    },
+    "worn": {
+      "ratio": "16:9",
+      "prompt": "Overhead flat-lay photograph shot from directly above. The entire frame, edge to edge, is one continuous sheet of warm cream paper (hex #EFE8DA) with a subtle texture; no borders, no table edge. Soft daylight from the upper left with gentle natural shadows. Arranged in a loose row across the middle: a heavy ring of old, worn brass keys, a thick ledger notebook with soft dog-eared pages, and a small stack of folded paper receipts held with a black bulldog clip. Everything well used. No legible writing."
+    }
   },
   "slides": [
     {
@@ -27,62 +35,77 @@
       "sub": "It's everything you've saved. Here's what it does each way."
     },
     {
-      "type": "option",
+      "type": "pick",
+      "photo": "blank",
       "letter": "A",
       "name": "Start from scratch",
-      "gets": [
-        "A lease, equipment and a website",
-        "Months of runway to find customers"
-      ],
-      "good": [
-        "Every decision is yours",
-        "No one else's debts or habits"
-      ],
-      "risk": [
-        "No revenue until people find you",
-        "The money runs out quietly"
-      ]
+      "plus": "Every decision is yours.",
+      "minus": "Rent starts Monday. *When does revenue start?*",
+      "bh": 52
     },
     {
-      "type": "option",
+      "type": "pick",
+      "photo": "worn",
       "letter": "B",
       "name": "Take over the keys",
-      "gets": [
-        "A down payment on a business that already runs",
-        "Customers, staff and a track record"
-      ],
-      "good": [
-        "Revenue from the first week",
-        "Years of numbers you can check"
-      ],
-      "risk": [
-        "Loan payments from the first week",
-        "Customers who were loyal to the last owner"
-      ]
+      "plus": "Revenue from *week one.*",
+      "minus": "Payments start Monday. *Will the regulars stay?*",
+      "bh": 52
     },
     {
-      "type": "verdict",
+      "type": "money",
+      "title": "Same $100,000. *Two different jobs.*",
+      "max": 400000,
+      "rows": [
+        {
+          "letter": "A",
+          "name": "Start from scratch",
+          "parts": [
+            [
+              "$100k",
+              100000,
+              "own"
+            ]
+          ],
+          "text": "Every dollar goes into the business. **Nothing owed.**"
+        },
+        {
+          "letter": "B",
+          "name": "Take over the keys",
+          "parts": [
+            [
+              "$100k",
+              100000,
+              "own"
+            ],
+            [
+              "$300k borrowed",
+              300000,
+              "owe"
+            ]
+          ],
+          "text": "A down payment on a $400,000 business. **You owe the other $300,000.**"
+        }
+      ],
+      "note": "Hypothetical: the rest from a lender and the seller."
+    },
+    {
+      "type": "outcomes",
       "tone": "ink",
-      "title": "A spends the money. *B borrows against it.*",
-      "text": [
-        "In A, every dollar goes into the business, and you find out slowly whether anyone wants it.",
-        "In B, the $100,000 is a down payment. You control something bigger than you could build with it, and **you owe on it from day one.**"
-      ]
-    },
-    {
-      "type": "points",
-      "title": "So which one is riskier?",
-      "items": [
+      "title": "So which one is *riskier?*",
+      "lead": "You find out…",
+      "rows": [
         [
-          "A",
-          "Will anyone buy what I build? You find out slowly."
+          "A: Will anyone buy what you build?",
+          "slowly."
         ],
         [
-          "B",
-          "Will customers stay without the owner? You find out fast, with a loan."
+          "B: Will customers stay without the owner?",
+          "fast.",
+          "With a loan running."
         ]
       ],
-      "note": "Neither is safe. They fail in different ways."
+      "size": 130
     },
     {
       "type": "verdict",

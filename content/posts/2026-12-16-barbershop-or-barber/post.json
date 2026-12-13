@@ -10,7 +10,15 @@
   "footnote": "A hypothetical shop",
   "images": {
     "chair": "A single vintage barber chair with worn oxblood leather and a chrome base, a white towel with a thin red stripe over one arm, in a well-kept old barbershop at golden hour. Warm low sun through tall windows, long shadows across a wooden floor, a barber pole softly out of focus at the left edge. Dark, moody, rich tones. The top 40% of the frame is dark wall with little detail.",
-    "busy": "Inside a busy small-town barbershop on a Saturday morning, seen from the back of the room: four barber chairs all occupied, barbers working, customers waiting on a wooden bench with coats on their laps. Warm tungsten light, slightly grainy film look, faces turned away or out of focus. The bottom 40% of the frame is darker floor and shadow."
+    "busy": "Inside a busy small-town barbershop on a Saturday morning, seen from the back of the room: four barber chairs all occupied, barbers working, customers waiting on a wooden bench with coats on their laps. Warm tungsten light, slightly grainy film look, faces turned away or out of focus. The bottom 40% of the frame is darker floor and shadow.",
+    "away": {
+      "ratio": "16:9",
+      "prompt": "Documentary photograph in a warm, dark old barbershop: one barber's station at the end of the day, the chair empty and turned to face the mirror, scissors and combs laid neatly on a folded white towel, the lights off, only soft grey window light. A sense of someone being away. Rich, moody tones."
+    },
+    "walkout": {
+      "ratio": "16:9",
+      "prompt": "Documentary photograph, warm dark tones: a barber in a dark apron seen from behind, carrying a leather tool roll and a small duffel bag, pushing open the glass front door of a barbershop onto a snowy small-town main street at dusk. No face visible."
+    }
   },
   "slides": [
     {
@@ -96,43 +104,49 @@
       ]
     },
     {
-      "type": "points",
-      "kicker": "The holiday test",
-      "title": "What happened the last time he took two weeks off?",
-      "items": [
+      "type": "outcomes",
+      "photo": "away",
+      "title": "He took two weeks off. *Where did his regulars go?*",
+      "lead": "You're buying…",
+      "rows": [
         [
-          "1",
-          "Clients booked another chair. You're buying a shop."
+          "They booked another barber.",
+          "a shop."
         ],
         [
-          "2",
-          "They waited for him. You're buying a person who's leaving."
+          "They waited for him.",
+          "a person.",
+          "And he's leaving."
         ],
         [
-          "3",
-          "They went elsewhere. You're buying a lease and four chairs."
+          "They went somewhere else.",
+          "a lease.",
+          "And four chairs."
         ]
-      ]
+      ],
+      "bh": 36
     },
     {
-      "type": "points",
-      "tone": "paper",
+      "type": "band",
+      "photo": "walkout",
       "kicker": "The catch",
       "title": "Loyalty to the team can walk out *with the team.*",
+      "size": 80,
       "items": [
         [
           "?",
-          "Are the barbers employees, or renting their chairs?"
+          "Employees, or renting their chairs?"
         ],
         [
           "?",
-          "Who owns the booking system and the clients' phone numbers?"
+          "Who owns the client list?"
         ],
         [
           "?",
-          "Would the best barber stay for a new owner, or open across the street?"
+          "Would the best barber stay?"
         ]
-      ]
+      ],
+      "bh": 42
     },
     {
       "type": "verdict",

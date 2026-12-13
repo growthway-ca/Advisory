@@ -17,6 +17,10 @@
 //   option    { letter, name, gets: [..], good: [..], risk: [..] }
 //   choice    { title, a, b, cta }                            the vote
 //   day       { title, start?, hours?, rows: [{ letter, name, end, segs: [[label, minutes, 'work'|'drive']] }], note? }
+//   band      { photo, kicker?, title, items: [[mark, text]], bh? }  photo across the top, a short loud list under it
+//   outcomes  { photo?, title, lead, rows: [[if, result, tail?]] }  one question, each answer and what it means
+//   pick      { photo, letter, name, plus, minus }        one option: a still life, what you gain, what you risk
+//   money     { title, max, rows: [{ letter, name, parts: [[label, amount, 'own'|'owe']], text }], note? }
 //   verdict   { title, text: [..], ask }                      Matt's judgement, his reasoning, and the real question
 // Any slide can set tone: 'paper' | 'ink' | 'yellow' to change background within the look. **bold** works in text.
 // *phrase* gets the look's accent (yellow italic, black highlight, white italic or italic).
@@ -43,21 +47,21 @@ export async function seriesFonts() {
 
 const Y = '#FFD60A';
 const LOOKS = {
-  buy: { bg: '#15110D', fg: '#F4EEE3', soft: '#C9BFAF', line: 'rgba(244,238,227,.22)', card: '#211B15', photo: 'saturate(.95) contrast(1.05)' },
-  build: { bg: Y, fg: '#111', soft: '#3A3200', line: 'rgba(17,17,17,.25)', card: '#111', photo: 'none' },
-  owner: { bg: '#0C0C0C', fg: '#FFFFFF', soft: '#BDBDBD', line: 'rgba(255,255,255,.2)', card: '#1A1A1A', photo: 'grayscale(1) contrast(1.12) brightness(.92)' },
-  decide: { bg: '#EFE8DA', fg: '#111', soft: '#55524B', line: 'rgba(17,17,17,.9)', card: '#FFFFFF', photo: 'none' },
+  buy: { acc: '#FFD60A', bg: '#15110D', fg: '#F4EEE3', soft: '#C9BFAF', line: 'rgba(244,238,227,.22)', card: '#211B15', photo: 'saturate(.95) contrast(1.05)' },
+  build: { acc: '#111', bg: Y, fg: '#111', soft: '#3A3200', line: 'rgba(17,17,17,.25)', card: '#111', photo: 'none' },
+  owner: { acc: '#FFD60A', bg: '#0C0C0C', fg: '#FFFFFF', soft: '#BDBDBD', line: 'rgba(255,255,255,.2)', card: '#1A1A1A', photo: 'grayscale(1) contrast(1.12) brightness(.92)' },
+  decide: { acc: '#111', bg: '#EFE8DA', fg: '#111', soft: '#55524B', line: 'rgba(17,17,17,.9)', card: '#FFFFFF', photo: 'none' },
 };
 
 const CSS = (k) => { const L = LOOKS[k]; return `
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000}
-:root{--bg:${L.bg};--fg:${L.fg};--soft:${L.soft};--line:${L.line};--card:${L.card}}
+:root{--acc:${L.acc};--bg:${L.bg};--fg:${L.fg};--soft:${L.soft};--line:${L.line};--card:${L.card}}
 .s{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:var(--bg);color:var(--fg);font-family:Inter,sans-serif;break-after:page;
   display:flex;flex-direction:column;padding:72px 80px 0}
 .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:${L.photo};z-index:0}
 .scrim{position:absolute;inset:0;z-index:1}
-.s>*:not(.bgimg):not(.scrim):not(svg.route){position:relative;z-index:2}
+.s>*:not(.bgimg):not(.scrim):not(svg.route):not(img.band){position:relative;z-index:2}
 svg.route{position:absolute;inset:0;z-index:1;pointer-events:none}
 .lab{align-self:flex-start;font-weight:800;font-size:30px;line-height:1;padding:10px 14px;margin-bottom:34px}
 .lab i{font-style:normal;opacity:.55;margin:0 .35em}
@@ -91,6 +95,40 @@ svg.route{position:absolute;inset:0;z-index:1;pointer-events:none}
 .c.open{border:4px solid var(--line)}
 .c.part{background:linear-gradient(to top,${Y} 35%,transparent 35%);border:4px solid ${Y}}
 .note{margin-top:auto;padding-top:24px;font-size:28px;font-weight:500;color:var(--soft);line-height:1.35}
+/* Photo band: a photo across the top that fades into the slide, the words underneath. */
+img.band{position:absolute;top:0;left:0;width:100%;height:calc(var(--bh,46) * 1%);object-fit:cover;filter:${L.photo};z-index:0;
+  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.banded .fit{padding-top:calc(var(--bh,46) * 13.5px - 190px)}
+.pick .fit{justify-content:flex-end;padding-bottom:30px}
+.outcomes:not(.banded) .fit{justify-content:center;padding-bottom:60px}
+.outcomes:not(.banded) .if{font-size:46px}
+.mn .bar{height:150px}
+.bl{list-style:none;margin-top:30px;display:flex;flex-direction:column}
+.bl li{display:grid;grid-template-columns:90px 1fr;align-items:baseline;padding:26px 0;border-top:3px solid var(--line);font-weight:700;font-size:62px;line-height:1.08;letter-spacing:-.025em}
+.bl li b{font-family:News;font-style:italic;font-weight:600;color:var(--acc)}
+.bl li em{font-style:normal;color:var(--acc)}
+.out{margin-top:34px;display:flex;flex-direction:column}
+.out .lead{font-family:News;font-style:italic;font-size:44px;color:var(--soft);text-align:right;margin-bottom:6px}
+.out .r{display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px;padding:24px 0;border-top:3px solid var(--line)}
+.out .r:last-child{border-bottom:3px solid var(--line)}
+.out .if{font-weight:600;font-size:40px;line-height:1.15;color:var(--soft)}
+.out .res{text-align:right;font-family:News;font-style:italic;font-weight:600;font-size:118px;line-height:.9;letter-spacing:-.03em;color:var(--acc)}
+.out .res small{display:block;font-family:Inter;font-style:normal;font-weight:600;font-size:32px;letter-spacing:0;color:var(--fg);margin-top:12px}
+.pk{display:flex;align-items:flex-end;gap:26px}
+.pk b{font-family:News;font-weight:700;font-size:300px;line-height:.72;letter-spacing:-.04em}
+.pk h3{font-family:News;font-weight:600;font-size:92px;line-height:.95;letter-spacing:-.035em;padding-bottom:6px}
+.pm{margin-top:48px;border-top:4px solid var(--fg)}
+.pm p{display:grid;grid-template-columns:80px 1fr;align-items:baseline;padding:28px 0;border-bottom:2px solid var(--line);font-weight:700;font-size:58px;line-height:1.08;letter-spacing:-.025em}
+.pm p i{font-style:normal;font-family:News;font-weight:700;font-size:80px;line-height:.6}
+.mn{margin-top:56px;display:flex;flex-direction:column;gap:56px}
+.mn h4{display:flex;align-items:baseline;gap:18px;font-family:News;font-weight:600;font-size:54px;letter-spacing:-.02em;margin-bottom:18px}
+.mn h4 span{font-weight:700;font-size:76px}
+.mn .bar{display:flex;height:120px}
+.mn .seg{display:flex;align-items:center;padding:0 20px;font-weight:800;font-size:34px;white-space:nowrap;overflow:visible}
+.mn .own{background:var(--fg);color:var(--bg)}
+.mn .owe{background:repeating-linear-gradient(135deg,var(--fg) 0 5px,transparent 5px 16px);border:5px solid var(--fg);border-left:0}
+.mn .owe span{background:var(--bg);padding:4px 12px}
+.mn .tx{font-weight:600;font-size:40px;line-height:1.25;margin-top:20px}
 .maps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
 .map{min-height:0;justify-content:center;background:var(--card);color:${k === 'build' ? Y : 'var(--fg)'};padding:28px;display:flex;flex-direction:column;gap:16px}
 .t-paper .map{color:#111;border:4px solid #111}
@@ -118,9 +156,9 @@ td.w{font-weight:900}
 .ab li:last-child{border-bottom:4px solid currentColor}
 .ab b{font-weight:900;font-size:52px}
 /* Per-slide tones, so a carousel can change background for rhythm without leaving the look. */
-.s.t-paper{--bg:#F7F6F2;--fg:#111;--soft:#55524B;--line:rgba(17,17,17,.18);--card:#FFFFFF}
-.s.t-ink{--bg:#111;--fg:#F7F6F2;--soft:#B4B2AB;--line:rgba(247,246,242,.2);--card:#1E1E1E}
-.s.t-yellow{--bg:${Y};--fg:#111;--soft:#3A3200;--line:rgba(17,17,17,.25);--card:#111}
+.s.t-paper{--bg:#F7F6F2;--fg:#111;--soft:#55524B;--line:rgba(17,17,17,.18);--card:#FFFFFF;--acc:#111}
+.s.t-ink{--bg:#111;--fg:#F7F6F2;--soft:#B4B2AB;--line:rgba(247,246,242,.2);--card:#1E1E1E;--acc:#FFD60A}
+.s.t-yellow{--bg:${Y};--fg:#111;--soft:#3A3200;--line:rgba(17,17,17,.25);--card:#111;--acc:#111}
 .day{display:flex;flex-direction:column;gap:56px;margin-top:64px}
 .day .who{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
 .day .who b{font-weight:900;font-size:46px;letter-spacing:-.03em}
@@ -169,6 +207,9 @@ td.w{font-weight:900}
 .lab{background:none;padding-left:0;color:${Y}}
 .hl{font-family:Osw;font-weight:700;font-size:124px;line-height:1;letter-spacing:-.01em;color:${Y}}
 .hl em,.big em,.story em{display:block;font-family:News;font-style:italic;font-weight:500;color:#fff;letter-spacing:-.02em;font-size:.86em;margin-top:.12em}
+.bl li{font-family:Osw;font-weight:700;font-size:84px;line-height:1;letter-spacing:0;color:${Y};grid-template-columns:80px 1fr}
+.bl li b{font-size:60px;color:#fff}
+.bl li em{display:block;font-family:News;font-style:italic;font-weight:500;color:#fff;font-size:.72em;margin-top:6px}
 .big{font-family:Osw;font-weight:700;letter-spacing:-.005em;line-height:1.02;color:${Y};font-size:124px}
 .story{font-family:News;font-weight:500;letter-spacing:-.02em;color:#fff}
 .story em{display:inline;color:${Y};font-size:1em}
@@ -263,6 +304,18 @@ function slide(s, i, n, ctx) {
     case 'verdict':
       body = `<div class="fit"><p class="big">${rich(s.title)}</p>${(s.text ?? []).map((t) => `<p class="vt">${rich(t)}</p>`).join('')}${s.ask ? `<p class="ask">${rich(s.ask)}</p>` : ''}</div>`;
       break;
+    case 'band':
+      body = `<div class="fit">${s.kicker ? `<p class="kick">${esc(s.kicker)}</p>` : ''}<p class="big" style="font-size:${s.size ?? 92}px">${rich(s.title)}</p><ul class="bl">${s.items.map(([m, t]) => `<li><b>${esc(m)}</b><span>${rich(t)}</span></li>`).join('')}</ul></div>`;
+      return `<section class="s band banded${s.tone ? ` t-${s.tone}` : ''}" style="--bh:${s.bh ?? 46}">${s.photo ? `<img class="band" src="${photo(s.photo)}" alt="">` : ''}${body}${foot}</section>`;
+    case 'outcomes':
+      body = `<div class="fit">${s.kicker ? `<p class="kick">${esc(s.kicker)}</p>` : ''}<p class="big" style="font-size:${s.size ?? 84}px">${rich(s.title)}</p><div class="out">${s.lead ? `<p class="lead">${rich(s.lead)}</p>` : ''}${s.rows.map(([a, r, t]) => `<div class="r"><p class="if">${rich(a)}</p><p class="res">${rich(r)}${t ? `<small>${rich(t)}</small>` : ''}</p></div>`).join('')}</div></div>`;
+      return `<section class="s outcomes${s.photo ? ' banded' : ''}${s.tone ? ` t-${s.tone}` : ''}" style="--bh:${s.bh ?? 40}">${s.photo ? `<img class="band" src="${photo(s.photo)}" alt="">` : ''}${body}${foot}</section>`;
+    case 'pick':
+      body = `<div class="fit"><div class="pk"><b>${esc(s.letter)}</b><h3>${rich(s.name)}</h3></div><div class="pm"><p><i>+</i><span>${rich(s.plus)}</span></p><p><i>−</i><span>${rich(s.minus)}</span></p></div></div>`;
+      return `<section class="s pick banded${s.tone ? ` t-${s.tone}` : ''}" style="--bh:${s.bh ?? 44}">${s.photo ? `<img class="band" src="${photo(s.photo)}" alt="">` : ''}${body}${foot}</section>`;
+    case 'money':
+      body = `<div class="fit"><p class="big" style="font-size:${s.size ?? 104}px">${rich(s.title)}</p><div class="mn">${s.rows.map((r) => `<div><h4><span>${esc(r.letter)}</span>${rich(r.name)}</h4><div class="bar">${r.parts.map(([l, a, k]) => `<div class="seg ${k}" style="width:${(a / s.max) * 100}%"><span>${esc(l)}</span></div>`).join('')}</div><p class="tx">${rich(r.text)}</p></div>`).join('')}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+      break;
     case 'option':
       body = `<div class="fit"><div class="opt"><div class="ol"><b>${esc(s.letter)}</b><h3>${rich(s.name)}</h3></div><dl>${[['What you get', s.gets], ['The upside', s.good], ['The risk', s.risk]]
         .filter(([, v]) => v?.length).map(([k, v]) => `<dt>${k}</dt><dd>${v.map((x) => `<span class="it">${rich(x)}</span>`).join('')}</dd>`).join('')}</dl></div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
@@ -299,7 +352,7 @@ export function matchBackdrop() {
 
 export function fitAll() {
   for (const box of document.querySelectorAll('.fit')) {
-    const els = [...box.querySelectorAll('.hl,.big,.story,.sub,.pts li,.ln,td,th,.opt h3,.opt dd,.ab li,.swipe,.map h4,.map li,.vt,.ask,.day .who b,.day .who em')];
+    const els = [...box.querySelectorAll('.hl,.big,.story,.sub,.pts li,.ln,td,th,.opt h3,.opt dd,.ab li,.swipe,.map h4,.map li,.vt,.ask,.day .who b,.day .who em,.bl li,.out .res,.out .if,.pm p,.pk h3,.mn .tx')];
     // Shrink only while it helps: a few pixels of overflow from something that isn't text must not shrink the text.
     let guard = 0;
     let before = Infinity;

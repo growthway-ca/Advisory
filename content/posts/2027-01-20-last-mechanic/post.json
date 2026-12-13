@@ -12,7 +12,12 @@
     "mechanic": "Black-and-white documentary photograph from inside a dark rural Ontario auto repair garage, looking out through the open bay door. An older mechanic in work coveralls and a cap stands in the doorway with his back to the camera, hands in pockets, looking out at fields and a treeline. Tool chests and hanging tools silhouetted on either side. High contrast, film grain. The bottom 35% of the frame is dark garage floor.",
     "bay": "Black-and-white documentary photograph of an empty small-town auto repair bay early in the morning: a car lift with no car, a rolling tool chest, a creeper on the concrete floor, light coming through a small high window. Quiet and still. Film grain. The bottom 35% of the frame is dark floor.",
     "farm": "Black-and-white documentary photograph of an old pickup truck parked at the edge of a snowy farm field in rural Ontario, hood up, a farmer in a heavy coat seen from behind looking at the engine. Grey winter sky, bare trees. Film grain. The bottom 35% of the frame is darker snow and shadow.",
-    "plow": "Black-and-white documentary photograph of a municipal snowplow truck parked in a small township works yard at dusk, a plow blade on the front, snow piled along a fence, a single yard light. Film grain, quiet and lonely. The bottom 35% of the frame is dark ground."
+    "plow": "Black-and-white documentary photograph of a municipal snowplow truck parked in a small township works yard at dusk, a plow blade on the front, snow piled along a fence, a single yard light. Film grain, quiet and lonely. The bottom 35% of the frame is dark ground.",
+    "shut": {
+      "ratio": "16:9",
+      "prompt": "Black-and-white documentary photograph: the closed steel roll-up bay door of a small rural auto repair garage in winter, a heavy chain and padlock through the handle, snow drifted against the bottom, grey overcast morning. High contrast, film grain. No signs, no text."
+    },
+    "two": "Full-bleed black-and-white documentary photograph filling the entire frame edge to edge, no border, no frame, no white margin. From inside a small rural auto repair garage: two mechanics in work coveralls, seen from behind, standing side by side in the open bay door looking out at a snowy yard and a pickup truck. High contrast, film grain. The bottom 40% of the frame is dark garage floor and shadow."
   },
   "slides": [
     {
@@ -40,25 +45,29 @@
       "text": "The garage was making money. *That wasn't the problem.*"
     },
     {
-      "type": "points",
+      "type": "band",
+      "photo": "shut",
       "title": "Why nobody bought it",
+      "size": 64,
+      "bh": 40,
       "items": [
         [
           "1",
-          "He told almost no one he was retiring."
+          "He kept it quiet. *Almost no one knew he was retiring.*"
         ],
         [
           "2",
-          "Only he knew the fleet customers by name."
+          "The customers lived in his head. *Only he knew the fleet accounts.*"
         ],
         [
           "3",
-          "His two mechanics had worked there for years. Nobody asked if they wanted to buy it."
+          "Nobody asked the mechanics. *Two of them, years in the building.*"
         ]
       ]
     },
     {
-      "type": "statement",
+      "type": "photo",
+      "photo": "two",
       "text": "The likeliest buyer was already *in the building.*"
     },
     {
