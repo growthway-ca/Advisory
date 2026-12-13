@@ -16,6 +16,9 @@
 //   table     { title, cols: [..], rows: [[..]], win?: 'a'|'b', note? }
 //   option    { letter, name, gets: [..], good: [..], risk: [..] }
 //   choice    { title, a, b, cta }                            the vote
+//   day       { title, start?, hours?, rows: [{ letter, name, end, segs: [[label, minutes, 'work'|'drive']] }], note? }
+//   verdict   { title, text: [..], ask }                      Matt's judgement, his reasoning, and the real question
+// Any slide can set tone: 'paper' | 'ink' | 'yellow' to change background within the look. **bold** works in text.
 // *phrase* gets the look's accent (yellow italic, black highlight, white italic or italic).
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -87,6 +90,8 @@ svg.route{position:absolute;inset:0;z-index:1;pointer-events:none}
 .note{margin-top:auto;padding-top:24px;font-size:28px;font-weight:500;color:var(--soft);line-height:1.35}
 .maps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
 .map{min-height:0;justify-content:center;background:var(--card);color:${k === 'build' ? Y : 'var(--fg)'};padding:28px;display:flex;flex-direction:column;gap:16px}
+.t-paper .map{color:#111;border:4px solid #111}
+.map ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:32px}
 .map h4{font-weight:900;font-size:44px;letter-spacing:-.03em;display:flex;gap:14px;align-items:baseline}
 .map h4 span{font-family:News;font-style:italic;font-weight:600}
 .map p{font-weight:600;font-size:34px;opacity:.85}
@@ -108,6 +113,26 @@ td.w{font-weight:900}
 .ab li{display:grid;grid-template-columns:84px 1fr;align-items:center;font-weight:600;font-size:50px;padding:20px 0;border-top:4px solid currentColor;letter-spacing:-.02em}
 .ab li:last-child{border-bottom:4px solid currentColor}
 .ab b{font-weight:900;font-size:52px}
+/* Per-slide tones, so a carousel can change background for rhythm without leaving the look. */
+.s.t-paper{--bg:#F7F6F2;--fg:#111;--soft:#55524B;--line:rgba(17,17,17,.18);--card:#FFFFFF}
+.s.t-ink{--bg:#111;--fg:#F7F6F2;--soft:#B4B2AB;--line:rgba(247,246,242,.2);--card:#1E1E1E}
+.s.t-yellow{--bg:${Y};--fg:#111;--soft:#3A3200;--line:rgba(17,17,17,.25);--card:#111}
+.day{display:flex;flex-direction:column;gap:56px;margin-top:64px}
+.day .who{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.day .who b{font-weight:900;font-size:46px;letter-spacing:-.03em}
+.day .who b span{font-family:News;font-style:italic;font-weight:600;margin-right:14px}
+.day .who em{font-style:normal;font-weight:900;font-size:58px;letter-spacing:-.03em}
+.day .bar{position:relative;height:96px;display:flex;background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 12.5%)}
+.day .seg{height:100%;display:flex;align-items:center;padding:0 18px;font-weight:700;font-size:28px;white-space:nowrap;overflow:hidden}
+.day .seg.work{background:var(--fg);color:var(--bg)}
+.day .seg.drive{background:${Y};color:#111;border:4px solid var(--fg)}
+.day .ticks{display:flex;justify-content:space-between;font-weight:600;font-size:26px;color:var(--soft);margin-top:12px}
+.day .key{display:flex;gap:36px;font-weight:600;font-size:30px;margin-top:8px}
+.day .key i{display:inline-block;width:30px;height:30px;vertical-align:-5px;margin-right:12px}
+.verdict .vt{font-size:44px;line-height:1.35;font-weight:500;margin-top:34px;max-width:32ch}
+.verdict .vt b{font-weight:800}
+.verdict .ask{margin-top:auto;padding-top:30px;border-top:4px solid var(--fg);font-weight:800;font-size:54px;line-height:1.12;letter-spacing:-.025em}
+td.w{font-weight:900}
 ` + {
   buy: `
 .lab{background:${Y};color:#111}
@@ -122,10 +147,12 @@ td.w{font-weight:900}
   -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 8%,#000 94%,transparent);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 8%,#000 94%,transparent);mask-composite:intersect}
 .lab{background:none;padding-left:0;color:#111}
-.hl{font-weight:900;font-size:142px;line-height:.9;letter-spacing:-.06em}
-.big{font-weight:900;letter-spacing:-.055em;font-size:118px;line-height:1.08}
+.hl{font-weight:900;font-size:150px;line-height:.98;letter-spacing:-.045em}
+.big{font-weight:900;letter-spacing:-.04em;font-size:112px;line-height:1.08}
+.t-ink .hl em,.t-ink .big em{background:${Y};color:#111}
+.t-paper .big em{background:${Y};color:#111}
 .story{font-weight:800;letter-spacing:-.04em}
-.hl em,.big em,.story em{font-style:normal;background:#111;color:${Y};padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl em,.big em,.story em,.ln em{font-style:normal;background:#111;color:${Y};padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ln{font-weight:900;font-size:56px;letter-spacing:-.03em;line-height:1.05}
 .photo .scrim{background:linear-gradient(180deg,rgba(255,214,10,0) 45%,rgba(255,214,10,.95) 85%)}`,
   owner: `
@@ -147,7 +174,7 @@ td.w{font-weight:900}
 
 const ARROW = '<svg viewBox="0 0 52 24" aria-hidden="true"><path d="M2 12h44M36 3l11 9-11 9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+const rich = (s) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 
 // A small deterministic route map: a home pin and six jobs, close together or spread out, joined by a dashed path.
 function routeMap(spread, seed) {
@@ -163,7 +190,7 @@ function routeMap(spread, seed) {
   const home = [40, 300];
   const path = [home, ...pts].map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(0)} ${p[1].toFixed(0)}`).join(' ');
   return `<svg viewBox="0 0 440 340"><path d="${path}" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 10" opacity=".75"/>
-  ${pts.map((p) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="13" fill="currentColor"/>`).join('')}
+  ${pts.map((p) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="15" fill="#FFD60A" stroke="currentColor" stroke-width="5"/>`).join('')}
   <rect x="${home[0] - 16}" y="${home[1] - 16}" width="32" height="32" fill="none" stroke="currentColor" stroke-width="5"/></svg>`;
 }
 
@@ -208,10 +235,23 @@ function slide(s, i, n, ctx) {
       body = `<div class="fit"><p class="big" style="font-size:88px">${rich(s.title)}</p><div class="cal">${s.rows.map((r) => `<div class="row"><p class="rl">${rich(r.label)}</p><div class="cells">${Array.from({ length: r.cells ?? 7 }, () => `<span class="c ${r.state}">${r.state === 'empty' ? '?' : ''}</span>`).join('')}</div></div>`).join('')}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
       break;
     case 'routes':
-      body = `<div class="fit"><p class="big" style="font-size:92px">${rich(s.title)}</p><div class="maps">${['a', 'b'].map((k, j) => `<div class="map"><h4><span>${k.toUpperCase()}</span>${esc(s[k].name)}</h4>${routeMap(s[k].spread, j + 3)}<p>${esc(s[k].detail ?? '')}</p></div>`).join('')}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+      body = `<div class="fit"><p class="big" style="font-size:92px">${rich(s.title)}</p><div class="maps">${['a', 'b'].map((k, j) => `<div class="map"><h4><span>${k.toUpperCase()}</span>${esc(s[k].name)}</h4>${routeMap(s[k].spread, j + 3)}${Array.isArray(s[k].detail) ? `<ul>${s[k].detail.map((d) => `<li>${rich(d)}</li>`).join('')}</ul>` : `<p>${esc(s[k].detail ?? '')}</p>`}</div>`).join('')}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
       break;
     case 'table':
       body = `<div class="fit"><p class="big" style="font-size:88px">${rich(s.title)}</p><table><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr>${s.rows.map((r) => `<tr>${r.map((c, k) => `<td class="${k > 0 && s.win && 'ab'[k - 1] === s.win ? 'w' : ''}">${rich(c)}</td>`).join('')}</tr>`).join('')}</table>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+      break;
+    case 'day': {
+      // A working day as a bar from the start hour; segments are [label, minutes, 'work'|'drive'].
+      const span = (s.hours ?? 8) * 60;
+      const tick = (h) => { const x = (s.start ?? 8) + h; return `${((x - 1) % 12) + 1}${x < 12 ? ' a.m.' : ' p.m.'}`; };
+      body = `<div class="fit"><p class="big" style="font-size:104px">${rich(s.title)}</p><div class="day">${s.rows.map((r) => `<div><div class="who"><b><span>${esc(r.letter)}</span>${esc(r.name)}</b><em>${rich(r.end)}</em></div>
+        <div class="bar">${r.segs.map(([l, m, k]) => `<div class="seg ${k}" style="width:${(m / span) * 100}%">${esc(l)}</div>`).join('')}</div>
+        <div class="ticks">${Array.from({ length: (s.hours ?? 8) / 2 + 1 }, (_, i) => `<span>${tick(i * 2)}</span>`).join('')}</div></div>`).join('')}
+        <div class="key"><span><i style="background:var(--fg)"></i>On site</span><span><i style="background:#FFD60A;border:4px solid var(--fg)"></i>Driving</span></div></div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+      break;
+    }
+    case 'verdict':
+      body = `<div class="fit"><p class="big">${rich(s.title)}</p>${(s.text ?? []).map((t) => `<p class="vt">${rich(t)}</p>`).join('')}${s.ask ? `<p class="ask">${rich(s.ask)}</p>` : ''}</div>`;
       break;
     case 'option':
       body = `<div class="fit"><div class="opt"><div class="ol"><b>${esc(s.letter)}</b><h3>${rich(s.name)}</h3></div><dl>${[['What you get', s.gets], ['The upside', s.good], ['The risk', s.risk]]
@@ -223,7 +263,7 @@ function slide(s, i, n, ctx) {
     default:
       throw new Error(`Unknown slide type: ${s.type}`);
   }
-  return `<section class="s ${s.type}">${img}${body}${foot}</section>`;
+  return `<section class="s ${s.type}${s.tone ? ` t-${s.tone}` : ''}">${img}${body}${foot}</section>`;
 }
 
 export function seriesHtml(spec, photo, fonts) {
@@ -249,7 +289,7 @@ export function matchBackdrop() {
 
 export function fitAll() {
   for (const box of document.querySelectorAll('.fit')) {
-    const els = [...box.querySelectorAll('.hl,.big,.story,.sub,.pts li,.ln,td,th,.opt h3,.opt dd,.ab li,.swipe,.map h4')];
+    const els = [...box.querySelectorAll('.hl,.big,.story,.sub,.pts li,.ln,td,th,.opt h3,.opt dd,.ab li,.swipe,.map h4,.map li,.vt,.ask,.day .who b,.day .who em')];
     // Shrink only while it helps: a few pixels of overflow from something that isn't text must not shrink the text.
     let guard = 0;
     let before = Infinity;

@@ -1,13 +1,13 @@
 {
   "draft": false,
-  "built": "2026-12-13T10:07:54.399Z",
+  "built": "2026-12-13T10:19:39.696Z",
   "posts": [
     {
       "platform": "instagram",
       "handle": "parreira.ca",
       "kind": "carousel",
-      "title": "Same 6 jobs. Two very different paydays.",
-      "caption": "Two window cleaning routes. Same six jobs, same revenue. One fits on a neighbourhood map; the other is a tour of the county.\n\nPick before you swipe, then check slide 4. (The numbers are made up, the pattern isn't.)\n\nWould you still take B if it were cheaper?\n\n#SmallBusinessIdeas #BuyABusiness #WindowCleaning #SimcoeCounty",
+      "title": "Both routes bill $540.",
+      "caption": "I'd take the route that gets me home at 1:05.\n\nI can already hear someone saying, \"Great, so you can squeeze in three more houses.\" I had other plans for the afternoon.\n\nSwipe to slide 5. That's where the longer drive starts to tempt me.\n\nWould you give up 2 hours and 35 minutes for another $154 after fuel?\n\nHypothetical routes. All amounts in CAD. Only fuel is deducted; other costs still apply.\n\n#SmallBusinessIdeas #BuyABusiness #WindowCleaning #SimcoeCounty",
       "files": [
         "instagram/01.jpg",
         "instagram/02.jpg",
@@ -18,31 +18,31 @@
       ],
       "source": "parreira:2026-12-30-two-routes",
       "format": "build",
-      "hook": "Same 6 jobs. Two very different paydays.",
-      "category": "build",
+      "hook": "Both routes bill $540.",
+      "category": "buy",
       "scheduled_for": "2026-12-30T11:30:00-05:00"
     },
     {
       "platform": "bluesky",
       "handle": "mattparreira.bsky.social",
       "kind": "text",
-      "caption": "Two window cleaning routes. Same 6 jobs, same revenue.\n\nOne is done by 1:30 with room to grow. The other spends 3 hours driving.\n\nThe first thing I'd ask a seller for isn't the customer list. It's the map.",
+      "caption": "Six window cleaning customers on one street sounds like a great route.\n\nThen you find out they want six different Tuesdays.\n\nIf I were buying the business, I'd ask for the map and the calendar. How much control do you actually have over when customers book?",
       "files": [
         "bluesky.jpg"
       ],
       "media_alt": [
-        "Cover: a white work van with a ladder on a yellow background, dashed route lines, and the headline 'Same 6 jobs. Two very different paydays.'"
+        "Cover: a white work van with a ladder on a yellow background and dashed route lines. Headline: Both routes bill $540. One takes 2 h 35 min longer. Which would you buy?"
       ],
       "source": "parreira:2026-12-30-two-routes",
       "format": "build",
-      "hook": "Same 6 jobs. Two very different paydays.",
-      "category": "build",
+      "hook": "Both routes bill $540.",
+      "category": "buy",
       "scheduled_for": "2026-12-30T11:30:00-05:00"
     },
     {
       "platform": "linkedin",
       "kind": "document",
-      "caption": "Revenue per customer gets the attention when people value a route business. Distance between customers decides the day.\n\nTwo hypothetical window cleaning routes, both earning $540 from six jobs. One is clustered on a few streets; the other is spread across three towns. The clustered one is done by early afternoon with room for three or four more jobs. The spread one burns three hours driving and has no room at all.\n\nIt's why the first thing I'd ask a seller for isn't the customer list. It's the map.\n\nIf you run or value route businesses (lawn care, snow removal, pest control), what else would you look at?",
+      "caption": "I can make a window cleaning route look pretty good with six dots on a map.\n\nPut them on four streets in Barrie and you can almost picture parking the van once and walking the ladders from house to house.\n\nNow put two of those customers on Monday, one on Thursday and the other three in different weeks.\n\nSame map. Completely different business to run.\n\nSo if I were considering buying a route, I'd ask the seller for a month of completed jobs, grouped by day, with rough locations and travel times. I'd want to see what happened the week it rained, too.\n\nI put together a hypothetical comparison of two routes. On the last two slides I change one assumption: suddenly the longer drive pays an extra $154 a day after fuel, and the shorter route still comes out ahead per hour.\n\nI'd take the early finish.\n\nIf you run a route, how much say do you actually get in which customers land on the same day?",
       "files": [
         "instagram/01.jpg",
         "instagram/02.jpg",
@@ -53,8 +53,8 @@
       ],
       "source": "parreira:2026-12-30-two-routes",
       "format": "build",
-      "hook": "Same 6 jobs. Two very different paydays.",
-      "category": "build",
+      "hook": "Both routes bill $540.",
+      "category": "buy",
       "scheduled_for": "2026-12-30T11:30:00-05:00"
     }
   ]

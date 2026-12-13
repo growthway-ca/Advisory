@@ -1,0 +1,59 @@
+# parreira.ca editorial standard
+
+The bar for every post: people finish it thinking "I hadn't considered that." The look is already recognisable. This file is about what's under it.
+
+## The identity: the person who asks the second question
+
+- Someone says a business makes $500,000 a year. How much of that follows the owner out the door?
+- Someone says a company has 200 recurring customers. How many bought something in the last twelve months?
+- Someone says a town has ten businesses for sale. How many owners are quietly planning to close without ever listing?
+
+## Six-slide structure for analysis carousels
+
+| Slide | Job | What the reader should think |
+| --- | --- | --- |
+| 1 | The hook: one specific number or tension | "That's interesting." |
+| 2 | The scenario | "I understand the situation." |
+| 3 | The evidence | "I hadn't considered that." |
+| 4 | My analysis | "That makes sense." |
+| 5 | **The complication: challenge my own argument before the audience does** | "Actually, that changes things." |
+| 6 | My judgement, my reasoning, and the real question | "Here's what I'd do." |
+
+Every swipe has to pay the reader back. No slides that only ask for engagement ("pick one before you swipe", "one letter is enough").
+
+Complications to reuse (all hypothetical):
+
+| Topic | First conclusion | The complication |
+| --- | --- | --- |
+| Barbershop | Loyal customers make it attractive | They're loyal to the retiring owner |
+| Laundromat | Strong recurring demand | Half the machines need replacing |
+| Snow removal | Predictable seasonal contracts | The backup contractor is the owner's brother |
+| Retail | Excellent location | The lease expires in eight months |
+| Plumbing | Established customer base | One property manager sends most of the work |
+| Employee succession | The manager is the obvious successor | Nobody has asked them whether they want to own it |
+
+## Checklist before anything is queued
+
+- Is there an observation specific enough to remember?
+- Could the reader apply something?
+- Have the numbers been checked? Do the assumptions add up from slide to slide?
+- Is there a credible alternative view in the post?
+- Is there an opinion in it that Matt actually holds?
+- Would an experienced operator find something to argue with?
+- Does every slide earn its place?
+- Could Matt defend it in a room of business owners?
+- Does it sound like something he'd say over coffee?
+- Would he still post it if likes were invisible?
+
+## Never
+
+- Invent personal experience, conversations with owners, acquisition expertise or statistics.
+- Put an opinion in Matt's mouth that he hasn't confirmed. Drafts mark it `[VERIFY: Matt's view]`.
+- Let an unsupported claim slip into a scenario ("room for 3 or 4 more jobs": free time isn't free customers).
+- Present hypothetical numbers without saying so on the slide and in the caption.
+
+## Captions: each platform adds something
+
+- **Instagram:** personality and the debate. Points to the complication slide.
+- **LinkedIn:** the professional insight that isn't on the slides, plus a question practitioners can answer better than Matt.
+- **Bluesky:** one stand-alone observation that works without the carousel.

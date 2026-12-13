@@ -1,13 +1,13 @@
 {
   "date": "2026-12-30",
-  "pillar": "build",
+  "pillar": "buy",
   "template": "carousel",
   "look": "build",
   "label": {
-    "name": "Build",
-    "no": 1
+    "name": "Buy",
+    "no": 2
   },
-  "footnote": "Hypothetical numbers",
+  "footnote": "Hypothetical routes, CAD",
   "images": {
     "van": "A weathered white 1990s cargo van with an aluminium extension ladder on its roof rack, three-quarter front view, on a seamless, perfectly flat, solid bright lemon-yellow studio background (hex #FFD60A) that fills the whole frame edge to edge. Soft contact shadow under the tyres. The van is small in the frame: it spans about 60% of the frame width and sits entirely between 50% and 82% of the frame height, so the top half of the image is completely empty flat yellow. Plain van sides, no lettering."
   },
@@ -16,35 +16,84 @@
       "type": "cover",
       "photo": "van",
       "route": true,
-      "title": "Same 6 jobs. Two very different paydays.",
-      "line": "Which route would you buy?",
+      "title": "Both routes bill $540.",
+      "line": "One takes *2 h 35 min* longer. Which would you buy?",
       "lineBottom": true
     },
     {
       "type": "routes",
-      "title": "Two window cleaning routes for sale.",
+      "tone": "paper",
+      "title": "Six houses each. Same asking price. $90 a house.",
       "a": {
         "name": "The block",
         "spread": "tight",
-        "detail": "6 houses, 4 streets"
+        "detail": [
+          "4 nearby streets",
+          "6 customers",
+          "$540 a day"
+        ]
       },
       "b": {
         "name": "The county",
         "spread": "wide",
-        "detail": "6 houses, 3 towns"
+        "detail": [
+          "3 towns",
+          "6 customers",
+          "$540 a day"
+        ]
       },
-      "note": "Same 6 jobs a day. Same $540 in revenue."
+      "note": "How much time does the map cost you?"
     },
     {
-      "type": "statement",
-      "text": "Pick one *before* you swipe.",
-      "sub": "A or B. Remember it."
+      "type": "day",
+      "tone": "yellow",
+      "title": "Start at 8 a.m. When are you home?",
+      "start": 8,
+      "hours": 8,
+      "rows": [
+        {
+          "letter": "A",
+          "name": "The block",
+          "end": "Home 1:05",
+          "segs": [
+            [
+              "4 h 30 on site",
+              270,
+              "work"
+            ],
+            [
+              "35 min",
+              35,
+              "drive"
+            ]
+          ]
+        },
+        {
+          "letter": "B",
+          "name": "The county",
+          "end": "Home 3:40",
+          "segs": [
+            [
+              "4 h 30 on site",
+              270,
+              "work"
+            ],
+            [
+              "3 h 10 driving",
+              190,
+              "drive"
+            ]
+          ]
+        }
+      ],
+      "note": "Assumes 45 minutes a house, setup included."
     },
     {
       "type": "table",
-      "title": "Now the day behind the revenue.",
+      "tone": "ink",
+      "title": "I'd take *A.* Here's why.",
       "cols": [
-        "",
+        "Per day",
         "A",
         "B"
       ],
@@ -56,44 +105,76 @@
           "$540"
         ],
         [
-          "Driving",
-          "35 min",
-          "3 h 10 min"
-        ],
-        [
           "Fuel",
           "$8",
           "$34"
         ],
         [
-          "Done by",
-          "1:30 pm",
-          "4:30 pm"
+          "Left after fuel",
+          "$532",
+          "$506"
         ],
         [
-          "Room for more jobs",
-          "3 or 4",
-          "None"
+          "Total time",
+          "5 h 05",
+          "7 h 40"
+        ],
+        [
+          "Per hour, after fuel",
+          "**$105**",
+          "$66"
         ]
-      ]
+      ],
+      "note": "Illustrative, rounded to the dollar. Only fuel is deducted; every other cost still applies."
     },
     {
-      "type": "statement",
-      "text": "A route's value is in the *gaps between jobs.*",
-      "sub": "It's the first map I'd ask a seller for."
+      "type": "table",
+      "tone": "yellow",
+      "title": "Now: what if B bills *$120* a house?",
+      "cols": [
+        "Per day",
+        "A at $90",
+        "B at $120"
+      ],
+      "rows": [
+        [
+          "Revenue",
+          "$540",
+          "$720"
+        ],
+        [
+          "Left after fuel",
+          "$532",
+          "**$686**"
+        ],
+        [
+          "Per hour, after fuel",
+          "**$105**",
+          "$89"
+        ],
+        [
+          "Home by",
+          "**1:05**",
+          "3:40"
+        ]
+      ],
+      "note": "Same six stops, same driving. B now clears $154 more a day. A still wins per hour."
     },
     {
-      "type": "choice",
-      "title": "Still want the one you picked?",
-      "a": "The block",
-      "b": "The county, at a lower price",
-      "cta": "One letter is enough."
+      "type": "verdict",
+      "tone": "ink",
+      "title": "I'd still take A.",
+      "text": [
+        "I'd rather be home at 1:05. And I don't need to invent three more customers to make that worthwhile.",
+        "Before buying either, I'd ask for **a month of completed jobs, grouped by day.** Six neighbours on a map is one thing. Six neighbours who book the same Tuesday is another."
+      ],
+      "ask": "Would you stay out 2 h 35 min longer for $154 after fuel?"
     }
   ],
   "captions": {
-    "instagram": "Two window cleaning routes. Same six jobs, same revenue. One fits on a neighbourhood map; the other is a tour of the county.\n\nPick before you swipe, then check slide 4. (The numbers are made up, the pattern isn't.)\n\nWould you still take B if it were cheaper?",
-    "linkedin": "Revenue per customer gets the attention when people value a route business. Distance between customers decides the day.\n\nTwo hypothetical window cleaning routes, both earning $540 from six jobs. One is clustered on a few streets; the other is spread across three towns. The clustered one is done by early afternoon with room for three or four more jobs. The spread one burns three hours driving and has no room at all.\n\nIt's why the first thing I'd ask a seller for isn't the customer list. It's the map.\n\nIf you run or value route businesses (lawn care, snow removal, pest control), what else would you look at?",
-    "bluesky": "Two window cleaning routes. Same 6 jobs, same revenue.\n\nOne is done by 1:30 with room to grow. The other spends 3 hours driving.\n\nThe first thing I'd ask a seller for isn't the customer list. It's the map."
+    "instagram": "I'd take the route that gets me home at 1:05.\n\nI can already hear someone saying, \"Great, so you can squeeze in three more houses.\" I had other plans for the afternoon.\n\nSwipe to slide 5. That's where the longer drive starts to tempt me.\n\nWould you give up 2 hours and 35 minutes for another $154 after fuel?\n\nHypothetical routes. All amounts in CAD. Only fuel is deducted; other costs still apply.",
+    "linkedin": "I can make a window cleaning route look pretty good with six dots on a map.\n\nPut them on four streets in Barrie and you can almost picture parking the van once and walking the ladders from house to house.\n\nNow put two of those customers on Monday, one on Thursday and the other three in different weeks.\n\nSame map. Completely different business to run.\n\nSo if I were considering buying a route, I'd ask the seller for a month of completed jobs, grouped by day, with rough locations and travel times. I'd want to see what happened the week it rained, too.\n\nI put together a hypothetical comparison of two routes. On the last two slides I change one assumption: suddenly the longer drive pays an extra $154 a day after fuel, and the shorter route still comes out ahead per hour.\n\nI'd take the early finish.\n\nIf you run a route, how much say do you actually get in which customers land on the same day?",
+    "bluesky": "Six window cleaning customers on one street sounds like a great route.\n\nThen you find out they want six different Tuesdays.\n\nIf I were buying the business, I'd ask for the map and the calendar. How much control do you actually have over when customers book?"
   },
   "hashtags": [
     "SmallBusinessIdeas",
@@ -101,5 +182,5 @@
     "WindowCleaning",
     "SimcoeCounty"
   ],
-  "alt": "Cover: a white work van with a ladder on a yellow background, dashed route lines, and the headline 'Same 6 jobs. Two very different paydays.'"
+  "alt": "Cover: a white work van with a ladder on a yellow background and dashed route lines. Headline: Both routes bill $540. One takes 2 h 35 min longer. Which would you buy?"
 }
