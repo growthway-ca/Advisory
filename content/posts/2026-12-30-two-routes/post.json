@@ -13,274 +13,354 @@
   },
   "slides": [
     {
-      "type": "cover",
-      "photo": "van",
-      "route": true,
-      "title": "Both routes bill $540.",
-      "line": "One takes *2 h 35 min* longer. Which would you buy?",
-      "lineBottom": true
+      "type": "signature",
+      "textBox": [
+        64,
+        64,
+        952,
+        560
+      ],
+      "img": {
+        "src": "vancut",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          250,
+          610,
+          1000
+        ],
+        "prompt": "A weathered white 1990s cargo van with an aluminium extension ladder on its roof rack, three-quarter front view. Plain van sides, no lettering."
+      },
+      "title": "Both routes bill *$540.*",
+      "text": [
+        "One takes **2 h 35 min** longer."
+      ],
+      "swipe": "Which would you buy?"
     },
     {
-      "type": "routes",
-      "tone": "paper",
-      "title": "Six houses each. Same asking price. $90 a house.",
+      "type": "compare",
+      "title": "Six houses each. ==Same price.==",
       "a": {
-        "name": "The block",
-        "spread": "tight",
-        "detail": [
-          "4 nearby streets",
-          "6 customers",
-          "$540 a day"
-        ]
+        "name": "4 nearby streets",
+        "line": "6 houses, $540 a day",
+        "img": {
+          "src": "street",
+          "ratio": "1:1",
+          "prompt": "Documentary photograph, warm and cinematic, low natural light, rich shadows, shallow depth of field. Aerial view from a low drone of one compact residential neighbourhood in a small Ontario town in early winter: four short parallel streets of detached houses close together, light snow on roofs, a white work van parked at one house."
+        }
       },
       "b": {
-        "name": "The county",
-        "spread": "wide",
-        "detail": [
-          "3 towns",
-          "6 customers",
-          "$540 a day"
-        ]
+        "name": "3 towns",
+        "line": "6 houses, $540 a day",
+        "img": {
+          "src": "county",
+          "ratio": "1:1",
+          "prompt": "Documentary photograph, warm and cinematic, low natural light, rich shadows, shallow depth of field. Aerial view from a high drone of a long two-lane rural road in Ontario in early winter, running between snowy farm fields and a distant small town, one white work van far away on the road. Wide, empty, lots of distance."
+        }
       },
-      "note": "How much time does the map cost you?"
+      "note": "$90 a house. The difference is the map."
     },
     {
-      "type": "day",
-      "tone": "yellow",
-      "title": "Start at 8 a.m. When are you home?",
-      "start": 8,
-      "hours": 8,
-      "rows": [
-        {
-          "letter": "A",
-          "name": "The block",
-          "end": "Home 1:05",
-          "segs": [
-            [
-              "",
-              10,
-              "drive"
-            ],
-            [
-              "1",
-              45,
-              "work"
-            ],
-            [
-              "",
-              3,
-              "drive"
-            ],
-            [
-              "2",
-              45,
-              "work"
-            ],
-            [
-              "",
-              4,
-              "drive"
-            ],
-            [
-              "3",
-              45,
-              "work"
-            ],
-            [
-              "",
-              3,
-              "drive"
-            ],
-            [
-              "4",
-              45,
-              "work"
-            ],
-            [
-              "",
-              4,
-              "drive"
-            ],
-            [
-              "5",
-              45,
-              "work"
-            ],
-            [
-              "",
-              3,
-              "drive"
-            ],
-            [
-              "6",
-              45,
-              "work"
-            ],
-            [
-              "",
-              8,
-              "drive"
+      "type": "compare",
+      "title": "Start at 8 a.m. *When are you home?*",
+      "size": 96,
+      "chart": {
+        "kind": "timeline",
+        "start": 8,
+        "hours": 8,
+        "rows": [
+          {
+            "letter": "A",
+            "name": "Nearby",
+            "end": "Home 1:05",
+            "endAt": "1:05",
+            "sum": "4 h 30 on site · **35 min driving**",
+            "segs": [
+              [
+                "",
+                10,
+                "drive"
+              ],
+              [
+                "1",
+                45,
+                "work"
+              ],
+              [
+                "",
+                3,
+                "drive"
+              ],
+              [
+                "2",
+                45,
+                "work"
+              ],
+              [
+                "",
+                4,
+                "drive"
+              ],
+              [
+                "3",
+                45,
+                "work"
+              ],
+              [
+                "",
+                3,
+                "drive"
+              ],
+              [
+                "4",
+                45,
+                "work"
+              ],
+              [
+                "",
+                4,
+                "drive"
+              ],
+              [
+                "5",
+                45,
+                "work"
+              ],
+              [
+                "",
+                3,
+                "drive"
+              ],
+              [
+                "6",
+                45,
+                "work"
+              ],
+              [
+                "",
+                8,
+                "drive"
+              ]
             ]
-          ],
-          "sum": "4 h 30 on site · **35 min driving**"
-        },
-        {
-          "letter": "B",
-          "name": "The county",
-          "end": "Home 3:40",
-          "segs": [
-            [
-              "",
-              35,
-              "drive"
-            ],
-            [
-              "1",
-              45,
-              "work"
-            ],
-            [
-              "",
-              25,
-              "drive"
-            ],
-            [
-              "2",
-              45,
-              "work"
-            ],
-            [
-              "",
-              30,
-              "drive"
-            ],
-            [
-              "3",
-              45,
-              "work"
-            ],
-            [
-              "",
-              20,
-              "drive"
-            ],
-            [
-              "4",
-              45,
-              "work"
-            ],
-            [
-              "",
-              30,
-              "drive"
-            ],
-            [
-              "5",
-              45,
-              "work"
-            ],
-            [
-              "",
-              20,
-              "drive"
-            ],
-            [
-              "6",
-              45,
-              "work"
-            ],
-            [
-              "",
-              30,
-              "drive"
+          },
+          {
+            "letter": "B",
+            "name": "Spread out",
+            "end": "Home 3:40",
+            "endAt": "3:40",
+            "sum": "4 h 30 on site · **3 h 10 driving**",
+            "segs": [
+              [
+                "",
+                35,
+                "drive"
+              ],
+              [
+                "1",
+                45,
+                "work"
+              ],
+              [
+                "",
+                25,
+                "drive"
+              ],
+              [
+                "2",
+                45,
+                "work"
+              ],
+              [
+                "",
+                30,
+                "drive"
+              ],
+              [
+                "3",
+                45,
+                "work"
+              ],
+              [
+                "",
+                20,
+                "drive"
+              ],
+              [
+                "4",
+                45,
+                "work"
+              ],
+              [
+                "",
+                30,
+                "drive"
+              ],
+              [
+                "5",
+                45,
+                "work"
+              ],
+              [
+                "",
+                20,
+                "drive"
+              ],
+              [
+                "6",
+                45,
+                "work"
+              ],
+              [
+                "",
+                30,
+                "drive"
+              ]
             ]
-          ],
-          "sum": "4 h 30 on site · **3 h 10 driving**"
-        }
-      ],
+          }
+        ]
+      },
       "note": "Assumes 45 minutes a house, setup included, and the drive home."
     },
     {
-      "type": "table",
+      "type": "compare",
       "tone": "ink",
       "title": "I'd take *A.* Here's why.",
-      "cols": [
-        "Per day",
-        "A",
-        "B"
-      ],
-      "win": "a",
-      "rows": [
-        [
-          "Revenue",
-          "$540",
-          "$540"
+      "size": 96,
+      "chart": {
+        "kind": "bars",
+        "groups": [
+          {
+            "title": "Hours out",
+            "max": 8,
+            "rows": [
+              {
+                "letter": "A",
+                "parts": [
+                  [
+                    "5 h 05",
+                    5.083,
+                    "win"
+                  ]
+                ]
+              },
+              {
+                "letter": "B",
+                "parts": [
+                  [
+                    "7 h 40",
+                    7.667,
+                    "lose"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Left after fuel",
+            "max": 540,
+            "rows": [
+              {
+                "letter": "A",
+                "parts": [
+                  [
+                    "$532",
+                    532,
+                    "win"
+                  ]
+                ]
+              },
+              {
+                "letter": "B",
+                "parts": [
+                  [
+                    "$506",
+                    506,
+                    "lose"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Per hour after fuel",
+            "max": 110,
+            "rows": [
+              {
+                "letter": "A",
+                "parts": [
+                  [
+                    "$105",
+                    104.66,
+                    "win"
+                  ]
+                ]
+              },
+              {
+                "letter": "B",
+                "parts": [
+                  [
+                    "$66",
+                    66,
+                    "lose"
+                  ]
+                ]
+              }
+            ]
+          }
         ],
-        [
-          "Fuel",
-          "$8",
-          "$34"
-        ],
-        [
-          "Left after fuel",
-          "$532",
-          "$506"
-        ],
-        [
-          "Total time",
-          "5 h 05",
-          "7 h 40"
-        ],
-        [
-          "Per hour, after fuel",
-          "**$105**",
-          "$66"
-        ]
-      ],
-      "note": "Illustrative, rounded to the dollar. Only fuel is deducted; every other cost still applies."
+        "barH": 74
+      },
+      "note": "Fuel: $8 a day for A, $34 for B. Other costs still apply."
     },
     {
-      "type": "table",
+      "type": "decision",
       "tone": "yellow",
-      "title": "Now: what if B bills *$120* a house?",
-      "cols": [
-        "Per day",
-        "A at $90",
-        "B at $120"
+      "titleW": 480,
+      "size": 104,
+      "img": {
+        "src": "clock",
+        "kind": "cutout",
+        "box": [
+          600,
+          96,
+          440
+        ],
+        "rotate": 6,
+        "prompt": "A classic round wall clock with a white face, bold black numerals 1 to 12, minute ticks and a brushed steel rim, photographed perfectly straight on. The clock has no hands at all: the face is empty apart from the numerals and ticks.",
+        "hands": "1:05"
+      },
+      "title": "Now B bills *$120* a house.",
+      "sub": "Same houses, same drives. Is it worth the afternoon?",
+      "options": [
+        "Home at 1:05 with $532",
+        "Home at 3:40 with $686"
       ],
-      "rows": [
-        [
-          "Revenue",
-          "$540",
-          "$720"
-        ],
-        [
-          "Left after fuel",
-          "$532",
-          "**$686**"
-        ],
-        [
-          "Per hour, after fuel",
-          "**$105**",
-          "$89"
-        ],
-        [
-          "Home by",
-          "**1:05**",
-          "3:40"
-        ]
-      ],
-      "note": "Same six stops, same driving. B now clears $154 more a day. A still wins per hour."
+      "prompt": "After fuel. One letter is enough."
     },
     {
-      "type": "verdict",
-      "tone": "ink",
-      "title": "I'd still take A.",
-      "text": [
-        "I'd rather be home at 1:05. And I don't need to invent three more customers to make that worthwhile.",
-        "Before buying either, I'd ask for **a month of completed jobs, grouped by day.** Six neighbours on a map is one thing. Six neighbours who book the same Tuesday is another."
+      "type": "signature",
+      "textW": 640,
+      "img": {
+        "src": "squeegee",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          560,
+          520,
+          760
+        ],
+        "rotate": -28,
+        "prompt": "A professional window-cleaning squeegee with a worn rubber blade and a metal channel, lying diagonally, photographed from above."
+      },
+      "tags": [
+        "My take"
       ],
-      "ask": "Would you stay out 2 h 35 min longer for $154 after fuel?"
+      "title": "I'd still take *A.*",
+      "text": [
+        "Home at 1:05. I don't need to invent three more customers to make that worth it.",
+        "Before buying either, I'd ask for **a month of completed jobs, grouped by day.**"
+      ],
+      "ask": "Would you stay out 2 h 35 min longer for $154?"
     }
   ],
   "captions": {
@@ -294,5 +374,6 @@
     "WindowCleaning",
     "SimcoeCounty"
   ],
-  "alt": "Cover: a white work van with a ladder on a yellow background and dashed route lines. Headline: Both routes bill $540. One takes 2 h 35 min longer. Which would you buy?"
+  "alt": "Cover: a white work van with a ladder on a yellow background and dashed route lines. Headline: Both routes bill $540. One takes 2 h 35 min longer. Which would you buy?",
+  "engine": "editorial"
 }

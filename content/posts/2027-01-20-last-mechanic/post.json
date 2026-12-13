@@ -21,59 +21,129 @@
   },
   "slides": [
     {
-      "type": "cover",
-      "photo": "mechanic",
-      "title": "The last mechanic in town retires Friday. *What happens Monday?*"
+      "type": "reveal",
+      "img": {
+        "src": "mechanic"
+      },
+      "title": "The last mechanic in town retires Friday.",
+      "text": "What happens Monday?",
+      "size": 120
     },
     {
-      "type": "photo",
-      "photo": "bay",
-      "text": "Monday, 8 a.m. The bay door *stays shut.*"
+      "type": "reveal",
+      "img": {
+        "src": "bay"
+      },
+      "title": "Monday, 8 a.m.",
+      "text": "The bay door stays shut.",
+      "boxTop": 700
     },
     {
-      "type": "photo",
-      "photo": "farm",
-      "text": "A farmer's truck needs a part. The next shop is *40 minutes away.*"
+      "type": "reveal",
+      "img": {
+        "src": "farm"
+      },
+      "title": "40 minutes.",
+      "text": "A farmer's truck needs a part. That's the drive to the next shop.",
+      "boxTop": 640
     },
     {
-      "type": "photo",
-      "photo": "plow",
-      "text": "The township's plow has *nowhere close* to go."
+      "type": "reveal",
+      "img": {
+        "src": "plow"
+      },
+      "title": "Nowhere close.",
+      "text": "The township's plow breaks down in the first storm.",
+      "boxTop": 640
     },
     {
-      "type": "statement",
-      "text": "The garage was making money. *That wasn't the problem.*"
-    },
-    {
-      "type": "band",
-      "photo": "shut",
-      "title": "Why nobody bought it",
-      "size": 64,
-      "bh": 40,
-      "items": [
-        [
-          "1",
-          "He kept it quiet. *Almost no one knew he was retiring.*"
+      "type": "signature",
+      "textW": 640,
+      "img": {
+        "src": "spike",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          600,
+          520,
+          520
         ],
-        [
-          "2",
-          "The customers lived in his head. *Only he knew the fleet accounts.*"
-        ],
-        [
-          "3",
-          "Nobody asked the mechanics. *Two of them, years in the building.*"
-        ]
+        "rotate": 8,
+        "prompt": "An old desk receipt spike: a single steel spike on a heavy round cast-iron base, with a thick stack of worn paper work orders impaled on it. Nothing else."
+      },
+      "title": "The garage was making money.",
+      "size": 116,
+      "text": [
+        "**That wasn't the problem.**",
+        "It had customers, a crew and a full bay. What it didn't have was a plan for Friday."
       ]
     },
     {
-      "type": "photo",
-      "photo": "two",
-      "text": "The likeliest buyer was already *in the building.*"
+      "type": "collage",
+      "layout": "top",
+      "textTop": 620,
+      "img": {
+        "src": "shut",
+        "frame": [
+          64,
+          64,
+          952,
+          500
+        ],
+        "torn": true,
+        "seed": 7,
+        "mono": true,
+        "pos": "50% 50%"
+      },
+      "tape": [
+        [
+          120,
+          40,
+          -5
+        ],
+        [
+          740,
+          40,
+          6
+        ]
+      ],
+      "title": "Why nobody ==bought it.==",
+      "size": 110,
+      "items": [
+        "He kept it quiet.",
+        "The customers lived in his head.",
+        "No one planned past Friday."
+      ]
     },
     {
-      "type": "statement",
-      "text": "What's the one business your town *couldn't afford to lose?*",
-      "sub": "And who already works there?"
+      "type": "reveal",
+      "img": {
+        "src": "two"
+      },
+      "kicker": "A fictional garage",
+      "title": "Two mechanics. Years in the building.",
+      "text": "Nobody asked if they wanted to buy it.",
+      "boxTop": 760,
+      "size": 108
+    },
+    {
+      "type": "signature",
+      "textW": 680,
+      "img": {
+        "src": "wrench",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          470,
+          700,
+          820
+        ],
+        "rotate": -32,
+        "prompt": "A single large, well-used combination wrench, chrome worn to bare steel in places, lying flat. Nothing else in frame."
+      },
+      "title": "What's the one business your town *couldn't afford to lose?*",
+      "size": 104,
+      "ask": "And who already works there?"
     }
   ],
   "captions": {
@@ -87,5 +157,6 @@
     "SimcoeCounty",
     "SmallTown"
   ],
-  "alt": "Cover: black-and-white photo of an older mechanic in a garage doorway looking out at fields, with the headline 'The last mechanic in town retires Friday. What happens Monday?'"
+  "alt": "Cover: black-and-white photo of an older mechanic in a garage doorway looking out at fields, with the headline 'The last mechanic in town retires Friday. What happens Monday?'",
+  "engine": "editorial"
 }

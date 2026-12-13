@@ -21,101 +21,235 @@
   },
   "slides": [
     {
-      "type": "cover",
-      "photo": "keys",
+      "type": "decision",
+      "tone": "ivory",
+      "titleW": 540,
+      "size": 140,
+      "img": {
+        "src": "keyring",
+        "kind": "cutout",
+        "box": [
+          640,
+          250,
+          390
+        ],
+        "rotate": -10,
+        "prompt": "A heavy ring of old brass shop keys, about eight keys of different shapes, with one blank yellow plastic key tag, photographed from above."
+      },
       "title": "Would you start it or buy it?",
       "options": [
         "Start from scratch",
         "Take over the keys"
-      ]
+      ],
+      "swipe": "Swipe for what $100,000 does each way"
     },
     {
-      "type": "statement",
-      "text": "You have *$100,000.*",
+      "type": "collage",
+      "layout": "bottom",
+      "textBox": [
+        64,
+        64,
+        952,
+        760
+      ],
+      "img": {
+        "src": "envelope",
+        "kind": "cutout",
+        "box": [
+          280,
+          700,
+          640
+        ],
+        "rotate": -6,
+        "prompt": "A thick, worn brown kraft paper envelope, sealed and bulging, with soft creases, photographed from above."
+      },
+      "tape": [
+        [
+          460,
+          690,
+          -8,
+          220
+        ]
+      ],
+      "title": "You have ==$100,000.==",
+      "size": 150,
       "sub": "It's everything you've saved. Here's what it does each way."
     },
     {
-      "type": "pick",
-      "photo": "blank",
-      "letter": "A",
-      "name": "Start from scratch",
-      "plus": "Every decision is yours.",
-      "minus": "Rent starts Monday. *When does revenue start?*",
-      "bh": 52
-    },
-    {
-      "type": "pick",
-      "photo": "worn",
-      "letter": "B",
-      "name": "Take over the keys",
-      "plus": "Revenue from *week one.*",
-      "minus": "Payments start Monday. *Will the regulars stay?*",
-      "bh": 52
-    },
-    {
-      "type": "money",
-      "title": "Same $100,000. *Two different jobs.*",
-      "max": 400000,
-      "rows": [
-        {
-          "letter": "A",
-          "name": "Start from scratch",
-          "parts": [
-            [
-              "$100k",
-              100000,
-              "own"
-            ]
-          ],
-          "text": "Every dollar goes into the business. **Nothing owed.**"
-        },
-        {
-          "letter": "B",
-          "name": "Take over the keys",
-          "parts": [
-            [
-              "$100k",
-              100000,
-              "own"
-            ],
-            [
-              "$300k borrowed",
-              300000,
-              "owe"
-            ]
-          ],
-          "text": "A down payment on a $400,000 business. **You owe the other $300,000.**"
-        }
-      ],
-      "note": "Hypothetical: the rest from a lender and the seller."
-    },
-    {
-      "type": "outcomes",
-      "tone": "ink",
-      "title": "So which one is *riskier?*",
-      "lead": "You find out…",
-      "rows": [
+      "type": "collage",
+      "layout": "top",
+      "textTop": 690,
+      "img": {
+        "src": "storefront",
+        "frame": [
+          64,
+          64,
+          952,
+          560
+        ],
+        "torn": true,
+        "seed": 4,
+        "prompt": "Black-and-white documentary photograph, high contrast, fine film grain, natural light. An empty street-level retail unit in an Ontario small town: brick facade, big bare windows, through the glass an empty room with a step ladder and a paint tray. No signs, no lettering. Overcast daylight. Photographed straight on."
+      },
+      "tape": [
         [
-          "A: Will anyone buy what you build?",
-          "slowly."
+          110,
+          40,
+          -6
         ],
         [
-          "B: Will customers stay without the owner?",
-          "fast.",
-          "With a loan running."
+          760,
+          40,
+          5
         ]
       ],
-      "size": 130
+      "letter": "A",
+      "name": "Start from scratch.",
+      "lines": [
+        [
+          "+",
+          "You pick the place, the team and the prices."
+        ],
+        [
+          "−",
+          "Rent starts Monday. *When does revenue start?*"
+        ]
+      ]
     },
     {
-      "type": "verdict",
-      "tone": "ink",
-      "title": "I'd buy.",
-      "text": [
-        "Not because it's safer. I'd rather start with customers and fix what's broken than spend two years finding out whether anyone wants what I built.",
-        "But only a business that already runs **without the owner doing the work every day.**"
+      "type": "signature",
+      "layout": "top",
+      "textBox": [
+        64,
+        64,
+        952,
+        560
       ],
-      "ask": "Which risk would you rather carry: no customers yet, or a loan from day one?"
+      "img": {
+        "src": "key",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          160,
+          560,
+          860
+        ],
+        "rotate": -22,
+        "prompt": "A single large worn brass shop key on a ring with a black leather key fob, photographed from above."
+      },
+      "letter": "B",
+      "name": "Take over the keys.",
+      "lines": [
+        [
+          "+",
+          "Customers, staff and years of numbers you can check."
+        ],
+        [
+          "−",
+          "Payments start Monday. *Will the regulars stay?*"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "tone": "ink",
+      "title": "Same $100,000. *Two different jobs.*",
+      "size": 124,
+      "chart": {
+        "kind": "bars",
+        "groups": [
+          {
+            "title": "A: you spend it. Nothing owed.",
+            "max": 400000,
+            "rows": [
+              {
+                "letter": "A",
+                "parts": [
+                  [
+                    "$100k",
+                    100000,
+                    "own"
+                  ]
+                ],
+                "total": 100000
+              }
+            ]
+          },
+          {
+            "title": "B: it's the down payment on a $400,000 business.",
+            "max": 400000,
+            "rows": [
+              {
+                "letter": "B",
+                "parts": [
+                  [
+                    "$100k",
+                    100000,
+                    "own"
+                  ],
+                  [
+                    "$300k borrowed",
+                    300000,
+                    "owe"
+                  ]
+                ],
+                "total": 400000
+              }
+            ]
+          }
+        ],
+        "barH": 160
+      },
+      "note": "Hypothetical: the other $300,000 from a lender and the seller."
+    },
+    {
+      "type": "decision",
+      "tone": "ivory",
+      "titleW": 600,
+      "size": 120,
+      "img": {
+        "src": "hourglass",
+        "kind": "cutout",
+        "box": [
+          700,
+          70,
+          300
+        ],
+        "rotate": 0,
+        "prompt": "A tall antique hourglass with a dark wooden frame and turned spindles, sand half run through, standing upright, photographed straight on."
+      },
+      "title": "So which one is *riskier?*",
+      "sub": "Neither is safe. They fail on different clocks.",
+      "options": [
+        "You find out slowly whether anyone wants it.",
+        "You find out fast, with a loan running."
+      ],
+      "prompt": "Which would you rather carry?"
+    },
+    {
+      "type": "signature",
+      "textW": 520,
+      "img": {
+        "src": "register",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          600,
+          640,
+          560
+        ],
+        "prompt": "An old mechanical cash register with a brass body, round keys and a small drawer, three-quarter view."
+      },
+      "tags": [
+        "My take"
+      ],
+      "title": "I'd buy.",
+      "size": 150,
+      "text": [
+        "Not because it's safer. I'd rather start with customers and fix what's broken.",
+        "But only a business that runs **without the owner doing the work every day.**"
+      ],
+      "ask": "No customers yet, or a loan from day one?"
     }
   ],
   "captions": {
@@ -129,5 +263,6 @@
     "SmallBusiness",
     "Canada"
   ],
-  "alt": "Cover: a floor plan, a yellow pencil and a ring of shop keys on cream paper, with the headline 'Would you start it or buy it?' and options A, start from scratch, and B, take over the keys."
+  "alt": "Cover: a floor plan, a yellow pencil and a ring of shop keys on cream paper, with the headline 'Would you start it or buy it?' and options A, start from scratch, and B, take over the keys.",
+  "engine": "editorial"
 }

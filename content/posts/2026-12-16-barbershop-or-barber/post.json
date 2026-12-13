@@ -22,91 +22,147 @@
   },
   "slides": [
     {
-      "type": "cover",
-      "photo": "chair",
+      "type": "story",
+      "img": {
+        "src": "chair",
+        "pos": "50% 70%"
+      },
+      "align": "top",
+      "grad": "top",
       "title": "Are you buying the barbershop or *the barber?*",
-      "swipe": "Swipe for the first thing I'd ask for"
+      "size": 112,
+      "swipe": "Swipe for the first thing I'd ask for",
+      "boxH": 1000
     },
     {
-      "type": "photo",
-      "photo": "busy",
-      "text": "Four chairs. Booked three weeks out. *The owner is retiring.*",
-      "sub": "On paper, the easiest buy on the street."
-    },
-    {
-      "type": "calendar",
-      "tone": "paper",
-      "title": "Ask for bookings *by chair,* not by shop.",
-      "rows": [
-        {
-          "label": "Owner's chair",
-          "states": [
-            "full",
-            "full",
-            "full",
-            "full",
-            "full",
-            "full",
-            "full"
-          ]
-        },
-        {
-          "label": "Chair 2",
-          "states": [
-            "full",
-            "part",
-            "full",
-            "part",
-            "full",
-            "full",
-            "part"
-          ]
-        },
-        {
-          "label": "Chair 3",
-          "states": [
-            "part",
-            "open",
-            "part",
-            "part",
-            "open",
-            "part",
-            "open"
-          ]
-        },
-        {
-          "label": "Chair 4",
-          "states": [
-            "open",
-            "part",
-            "open",
-            "open",
-            "part",
-            "open",
-            "open"
-          ]
-        }
+      "type": "story",
+      "img": {
+        "src": "busy"
+      },
+      "title": "Four chairs. Booked three weeks out.",
+      "hook": "The owner is retiring.",
+      "boxTop": 640,
+      "notes": [
+        "On paper, the easiest buy on the street."
       ],
-      "note": "One hypothetical week. Most of that three-week wait is for one chair, and that chair is retiring.",
-      "key": [
-        [
-          "full",
-          "Booked"
-        ],
-        [
-          "part",
-          "Half booked"
-        ],
-        [
-          "open",
-          "Open"
-        ]
+      "notesBox": [
+        620,
+        64,
+        396
       ]
     },
     {
-      "type": "outcomes",
-      "photo": "away",
-      "title": "He took two weeks off. *Where did his regulars go?*",
+      "type": "collage",
+      "layout": "bottom",
+      "textBox": [
+        64,
+        64,
+        952,
+        1170
+      ],
+      "img": {
+        "src": "book",
+        "kind": "cutout",
+        "box": [
+          690,
+          36,
+          360
+        ],
+        "rotate": 8,
+        "prompt": "An open paper appointment book for a barbershop, lined pages filled with pencil bookings in neat columns, a pencil resting in the fold, slightly worn corners. Writing is small and illegible."
+      },
+      "tape": [
+        [
+          790,
+          30,
+          -12,
+          160
+        ]
+      ],
+      "title": "Ask for bookings ==by chair,== not by shop.",
+      "size": 100,
+      "textW": 600,
+      "chart": {
+        "kind": "grid",
+        "rows": [
+          {
+            "label": "Owner's chair",
+            "states": [
+              "full",
+              "full",
+              "full",
+              "full",
+              "full",
+              "full",
+              "full"
+            ]
+          },
+          {
+            "label": "Chair 2",
+            "states": [
+              "full",
+              "part",
+              "full",
+              "part",
+              "full",
+              "full",
+              "part"
+            ]
+          },
+          {
+            "label": "Chair 3",
+            "states": [
+              "part",
+              "open",
+              "part",
+              "part",
+              "open",
+              "part",
+              "open"
+            ]
+          },
+          {
+            "label": "Chair 4",
+            "states": [
+              "open",
+              "part",
+              "open",
+              "open",
+              "part",
+              "open",
+              "open"
+            ]
+          }
+        ],
+        "key": [
+          [
+            "full",
+            "Booked"
+          ],
+          [
+            "part",
+            "Half"
+          ],
+          [
+            "open",
+            "Open"
+          ]
+        ]
+      },
+      "note": "One hypothetical week. Most of the three-week wait is for one chair, and that chair is retiring.",
+      "titleW": 600
+    },
+    {
+      "type": "story",
+      "img": {
+        "src": "away45",
+        "prompt": "Documentary photograph, warm and cinematic, low natural light, rich shadows, shallow depth of field. Inside an old small-town barbershop, the owner's station at the end of the day: one vintage barber chair empty and turned toward the window, scissors and combs laid neatly on a folded white towel, lights off, soft grey winter light through the window. A barber pole at the edge of frame. The bottom 55% of the frame is dark floor and deep shadow."
+      },
+      "kicker": "The holiday test",
+      "title": "He took two weeks off.",
+      "hook": "Where did his regulars go?",
+      "size": 84,
+      "boxTop": 330,
       "lead": "You're buying…",
       "rows": [
         [
@@ -119,41 +175,66 @@
           "And he's leaving."
         ],
         [
-          "They went somewhere else.",
+          "They went elsewhere.",
           "a lease.",
           "And four chairs."
         ]
       ],
-      "bh": 36
+      "grad": "deep"
     },
     {
-      "type": "band",
-      "photo": "walkout",
-      "kicker": "The catch",
-      "title": "Loyalty to the team can walk out *with the team.*",
-      "size": 80,
-      "items": [
-        [
-          "?",
-          "Employees, or renting their chairs?"
+      "type": "collage",
+      "layout": "top",
+      "textTop": 620,
+      "img": {
+        "src": "scissors",
+        "kind": "cutout",
+        "box": [
+          300,
+          -60,
+          500
         ],
+        "rotate": -78,
+        "prompt": "A pair of long, slightly worn professional barber scissors, open in a wide V, polished steel with a finger rest, photographed from above."
+      },
+      "tape": [
         [
-          "?",
-          "Who owns the client list?"
-        ],
-        [
-          "?",
-          "Would the best barber stay?"
+          420,
+          230,
+          -8,
+          220
         ]
       ],
-      "bh": 42
+      "title": "Loyalty can walk out ==with the team.==",
+      "size": 104,
+      "items": [
+        "Employees, or renting their chairs?",
+        "Who owns the client list?",
+        "Would the best barber stay?"
+      ]
     },
     {
-      "type": "verdict",
+      "type": "signature",
+      "textW": 560,
+      "img": {
+        "src": "chairbw",
+        "kind": "cutout",
+        "mono": true,
+        "box": [
+          640,
+          610,
+          600
+        ],
+        "prompt": "A vintage barber chair with tufted leather, chrome arms and a hydraulic pump base, three-quarter view."
+      },
+      "tags": [
+        "My take"
+      ],
       "title": "I'd buy it, *with a year-long handover.*",
+      "size": 104,
       "text": [
-        "He keeps cutting for a year and hands his regulars to the team, one appointment at a time.",
-        "And I'd tie part of the price to **how full his chair is under someone else's name** by month twelve."
+        "He keeps cutting for a year and hands his regulars to the team.",
+        "Part of the price depends on **how full his chair is under someone else's name** by month twelve."
       ],
       "ask": "What would you need to see before you'd buy it?"
     }
@@ -169,5 +250,6 @@
     "Barbershop",
     "Barrie"
   ],
-  "alt": "Cover: an empty vintage barber chair in warm light. Headline: Are you buying the barbershop or the barber?"
+  "alt": "Cover: an empty vintage barber chair in warm light. Headline: Are you buying the barbershop or the barber?",
+  "engine": "editorial"
 }

@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { hasFfmpeg, recordReel } from './reel.mjs';
 import { seriesHtml, seriesFonts, matchBackdrop, fitAll as seriesFit } from './series.mjs';
+import { editorialHtml, editorialFonts, editorialFit, slideImages } from './editorial.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FONTS = path.join(HERE, '../node_modules/@fontsource');
@@ -266,7 +267,8 @@ export async function buildPost(dir, { draft = false } = {}) {
       files.instagram = ['reel.mp4', 'cover.png'];
       console.log(`${name}: reel ${r.seconds}s`);
     } else {
-      if (!spec.look || !spec.slides?.length) throw new Error(`${name}: a carousel needs "look" and "slides" (see reels/series.mjs)`);
+      const editorial = spec.engine === 'editorial';
+      if (!(spec.look || editorial) || !spec.slides?.length) throw new Error(`${name}: a carousel needs "slides" and either "engine": "editorial" or a "look" (see reels/editorial.mjs, reels/series.mjs)`);
       const slides = spec.slides;
       const photo = (n) => photos.get(n) ?? (() => { throw new Error(`${name}: photos/${n}.jpg is missing. Run reels/imagegen.mjs or add the photo.`); })();
       const photos = new Map();
@@ -274,13 +276,27 @@ export async function buildPost(dir, { draft = false } = {}) {
         const f = path.join(dir, 'photos', `${n}.jpg`);
         if (await access(f).then(() => true, () => false)) photos.set(n, `data:image/jpeg;base64,${(await readFile(f)).toString('base64')}`);
       }
-      const html = seriesHtml(spec, photo, await seriesFonts());
+      let html;
+      if (editorial) {
+        // Each slide's own images: a transparent PNG cutout wins over a JPEG of the same name.
+        const assets = new Map();
+        const imgs = slideImages(spec);
+        for (const n of new Set(imgs.map((x) => x.src))) {
+          for (const [ext, mime] of [['png', 'image/png'], ['jpg', 'image/jpeg']]) {
+            const f = path.join(dir, 'photos', `${n}.${ext}`);
+            if (await access(f).then(() => true, () => false)) { assets.set(n, { uri: `data:${mime};base64,${(await readFile(f)).toString('base64')}`, cutout: ext === 'png' }); break; }
+          }
+        }
+        // The art direction for every image, slide by slide, so a photographer or the generator can make it.
+        await writeFile(path.join(out, 'image-prompts.md'), `# Image prompts: ${name}\n\n${imgs.map((x) => `## Slide ${x.slide}: ${x.src} (${x.kind ?? 'photo'}${x.mono ? ', black and white' : ''})\n\n${x.prompt ?? (spec.images?.[x.src]?.prompt ?? spec.images?.[x.src] ?? 'Existing photo, no prompt recorded.')}\n`).join('\n')}`);
+        html = editorialHtml(spec, assets, await editorialFonts());
+      } else html = seriesHtml(spec, photo, await seriesFonts());
       const page = await browser.newPage({ viewport: { width: W, height: H } });
       await page.setContent(html);
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
-      await page.evaluate(matchBackdrop);
-      await page.evaluate(seriesFit);
+      if (editorial) await page.evaluate(editorialFit);
+      else { await page.evaluate(matchBackdrop); await page.evaluate(seriesFit); }
       const els = await page.$$('section.s');
       for (const [i, el] of els.entries()) {
         const f = `${String(i + 1).padStart(2, '0')}.jpg`;
