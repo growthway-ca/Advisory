@@ -1,0 +1,24 @@
+{
+  "slug": "2026-12-13-gift-date-rules",
+  "scenes": [
+    { "type": "title", "kicker": "Closing over the holidays?", "text": "A cheque in your mail slot can [[miss 2026]]", "sub": "How CRA dates a year-end gift.", "seconds": 4.5 },
+    { "type": "timeline", "title": "How CRA dates a gift", "seconds": 15, "events": [
+      { "when": "The rule", "text": "The day your charity actually receives it" },
+      { "when": "By mail", "text": "The postmark date counts. Keep the envelope" },
+      { "when": "Postmarked by Dec. 31", "text": "Arrives in January? Still a 2026 receipt" },
+      { "when": "Mail slot, office closed", "text": "Counts when you reopen, so in 2027", "next": true }
+    ], "source": "CRA, \"What you need to know to issue an official donation receipt\" and gifting Q&A" },
+    { "type": "quote", "text": "However, when a charity receives a donation by mail, the Canada Revenue Agency considers the date of donation to be the date of the postmark on the envelope.", "name": "Canada Revenue Agency", "role": "What you need to know to issue an official donation receipt", "seconds": 8.5 },
+    { "type": "point", "lead": "Why it matters:", "text": "Donors giving in December want a 2026 receipt. A closed office [[can cost them that]]", "seconds": 6 },
+    { "type": "point", "lead": "Good to know:", "text": "For cash gifts, your receipt can show [[just the year]] the gift was received", "seconds": 5.5 },
+    { "type": "point", "lead": "Our take:", "text": "Before you close, tell donors exactly [[how to give by Dec. 31]]", "seconds": 5.5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before you close", "seconds": 11.5, "notes": [
+      { "text": "Post your holiday hours and how to give online", "hot": true },
+      "Keep postmarked envelopes from late-December mail",
+      "Check the mail slot through Dec. 31 if you can"
+    ], "source": "Canada Revenue Agency" },
+    { "type": "outro" }
+  ],
+  "caption": "Closing over the holidays? A cheque in your mail slot can miss 2026.\n\nThe Canada Revenue Agency says \"The date of donation is the date the gift is actually received by the charity.\" For mail, CRA \"considers the date of donation to be the date of the postmark on the envelope,\" and the charity \"should keep the stamped envelope as part of its books and records.\" In CRA's own example, a cheque postmarked by Dec. 31 but received in January can still get a receipt for the earlier year. But a cheque dropped in a charity's mail slot while it's closed until January counts as received when it re-opens, so the receipt must show the new year.\n\nWhy it matters: donors giving in December want a 2026 receipt, and a closed office can cost them that. Good to know: for cash gifts, CRA says charities \"can choose to use only the year they received the gift\" on the receipt. Our take: before you close, tell donors exactly how to give by Dec. 31.\n\nThis week: post your holiday hours and how to give online, keep postmarked envelopes from late-December mail, and check the mail slot through Dec. 31 if you can.\n\nSources: Canada Revenue Agency, \"What you need to know to issue an official donation receipt,\" \"Questions and answers about gifting and receipting\" and \"Sample official donation receipts\" (canada.ca).",
+  "hashtags": ["#CharityCanada", "#Nonprofit", "#NonprofitLeadership", "#SimcoeCounty", "#Barrie"]
+}
