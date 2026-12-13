@@ -1,0 +1,61 @@
+{
+  "draft": false,
+  "built": "2026-12-13T09:50:58.983Z",
+  "posts": [
+    {
+      "platform": "instagram",
+      "handle": "parreira.ca",
+      "kind": "carousel",
+      "title": "Same 6 jobs. Two very different paydays.",
+      "caption": "Two window cleaning routes. Same six jobs, same revenue. One fits on a neighbourhood map; the other is a tour of the county.\n\nPick before you swipe, then check slide 4. (The numbers are made up, the pattern isn't.)\n\nWould you still take B if it were cheaper?\n\n#SmallBusinessIdeas #BuyABusiness #WindowCleaning #SimcoeCounty",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg",
+        "instagram/06.jpg"
+      ],
+      "source": "parreira:2026-12-30-two-routes",
+      "format": "carousel",
+      "hook": "Same 6 jobs. Two very different paydays.",
+      "category": "build",
+      "scheduled_for": "2026-12-30T11:30:00-05:00"
+    },
+    {
+      "platform": "bluesky",
+      "handle": "mattparreira.bsky.social",
+      "kind": "text",
+      "caption": "Two window cleaning routes. Same 6 jobs, same revenue.\n\nOne is done by 1:30 with room to grow. The other spends 3 hours driving.\n\nThe first thing I'd ask a seller for isn't the customer list. It's the map.",
+      "files": [
+        "bluesky.jpg"
+      ],
+      "media_alt": [
+        "Cover: a white work van with a ladder on a yellow background, dashed route lines, and the headline 'Same 6 jobs. Two very different paydays.'"
+      ],
+      "source": "parreira:2026-12-30-two-routes",
+      "format": "carousel",
+      "hook": "Same 6 jobs. Two very different paydays.",
+      "category": "build",
+      "scheduled_for": "2026-12-30T11:30:00-05:00"
+    },
+    {
+      "platform": "linkedin",
+      "kind": "document",
+      "caption": "Revenue per customer gets the attention when people value a route business. Distance between customers decides the day.\n\nTwo hypothetical window cleaning routes, both earning $540 from six jobs. One is clustered on a few streets; the other is spread across three towns. The clustered one is done by early afternoon with room for three or four more jobs. The spread one burns three hours driving and has no room at all.\n\nIt's why the first thing I'd ask a seller for isn't the customer list. It's the map.\n\nIf you run or value route businesses (lawn care, snow removal, pest control), what else would you look at?",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg",
+        "instagram/06.jpg"
+      ],
+      "source": "parreira:2026-12-30-two-routes",
+      "format": "carousel",
+      "hook": "Same 6 jobs. Two very different paydays.",
+      "category": "build",
+      "scheduled_for": "2026-12-30T11:30:00-05:00"
+    }
+  ]
+}

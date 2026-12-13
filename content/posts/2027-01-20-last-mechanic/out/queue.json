@@ -1,0 +1,63 @@
+{
+  "draft": false,
+  "built": "2026-12-13T09:50:13.102Z",
+  "posts": [
+    {
+      "platform": "instagram",
+      "handle": "parreira.ca",
+      "kind": "carousel",
+      "title": "The last mechanic in town retires Friday. What happens Monday?",
+      "caption": "This one's hypothetical. The pattern isn't.\n\nWhen the only garage in a small town closes, it isn't one business ending. It's two people looking for work, a farmer driving 40 minutes for a part, and a township with nowhere close to fix a plow.\n\nWhat's the one business your community couldn't afford to lose?\n\n#RuralOntario #SmallBusiness #SimcoeCounty #SmallTown",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg",
+        "instagram/06.jpg",
+        "instagram/07.jpg"
+      ],
+      "source": "parreira:2027-01-20-last-mechanic",
+      "format": "carousel",
+      "hook": "The last mechanic in town retires Friday. What happens Monday?",
+      "category": "owner",
+      "scheduled_for": "2027-01-20T11:30:00-05:00"
+    },
+    {
+      "platform": "bluesky",
+      "handle": "mattparreira.bsky.social",
+      "kind": "text",
+      "caption": "The last mechanic in town retires Friday. Nobody bought the shop.\n\nMonday: two people need jobs, a farmer drives 40 minutes for a part, the township plow has nowhere close to go.\n\nWhat's the one business your town couldn't afford to lose?",
+      "files": [
+        "bluesky.jpg"
+      ],
+      "media_alt": [
+        "Cover: black-and-white photo of an older mechanic in a garage doorway looking out at fields, with the headline 'The last mechanic in town retires Friday. What happens Monday?'"
+      ],
+      "source": "parreira:2027-01-20-last-mechanic",
+      "format": "carousel",
+      "hook": "The last mechanic in town retires Friday. What happens Monday?",
+      "category": "owner",
+      "scheduled_for": "2027-01-20T11:30:00-05:00"
+    },
+    {
+      "platform": "linkedin",
+      "kind": "document",
+      "caption": "A hypothetical, but a familiar one in rural Ontario: the last mechanic in town retires on a Friday. Nobody bought the shop.\n\nOn Monday the bay door stays shut. Two mechanics need new jobs. A farmer drives 40 minutes for a part. The township's plow has nowhere close to go.\n\nWe tend to count a closure as one business. Communities feel it as a hundred errands that just got longer, and a skill set that leaves town.\n\nWhich business in your community would be hardest to replace?",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg",
+        "instagram/06.jpg",
+        "instagram/07.jpg"
+      ],
+      "source": "parreira:2027-01-20-last-mechanic",
+      "format": "carousel",
+      "hook": "The last mechanic in town retires Friday. What happens Monday?",
+      "category": "owner",
+      "scheduled_for": "2027-01-20T11:30:00-05:00"
+    }
+  ]
+}

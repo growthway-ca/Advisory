@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-20",
+  "pillar": "owner",
+  "template": "carousel",
+  "look": "owner",
+  "label": { "name": "The Last Owner", "no": 1 },
+  "footnote": "A hypothetical story",
+  "images": {
+    "mechanic": "Black-and-white documentary photograph from inside a dark rural Ontario auto repair garage, looking out through the open bay door. An older mechanic in work coveralls and a cap stands in the doorway with his back to the camera, hands in pockets, looking out at fields and a treeline. Tool chests and hanging tools silhouetted on either side. High contrast, film grain. The bottom 35% of the frame is dark garage floor.",
+    "bay": "Black-and-white documentary photograph of an empty small-town auto repair bay early in the morning: a car lift with no car, a rolling tool chest, a creeper on the concrete floor, light coming through a small high window. Quiet and still. Film grain. The bottom 35% of the frame is dark floor.",
+    "farm": "Black-and-white documentary photograph of an old pickup truck parked at the edge of a snowy farm field in rural Ontario, hood up, a farmer in a heavy coat seen from behind looking at the engine. Grey winter sky, bare trees. Film grain. The bottom 35% of the frame is darker snow and shadow.",
+    "plow": "Black-and-white documentary photograph of a municipal snowplow truck parked in a small township works yard at dusk, a plow blade on the front, snow piled along a fence, a single yard light. Film grain, quiet and lonely. The bottom 35% of the frame is dark ground."
+  },
+  "slides": [
+    { "type": "cover", "photo": "mechanic", "title": "The last mechanic in town retires Friday. *What happens Monday?*" },
+    { "type": "photo", "photo": "bay", "text": "Monday, 8 a.m. The bay door *stays shut.*" },
+    { "type": "statement", "text": "Two mechanics need new jobs.", "sub": "One of them has worked here since high school." },
+    { "type": "photo", "photo": "farm", "text": "A farmer's truck needs a part. The next shop is *40 minutes away.*" },
+    { "type": "photo", "photo": "plow", "text": "The township's plow has *nowhere close* to go." },
+    { "type": "statement", "text": "One closing. *A hundred errands that just got longer.*" },
+    { "type": "statement", "text": "What's the one business your community *couldn't afford to lose?*", "sub": "Name it below." }
+  ],
+  "captions": {
+    "instagram": "This one's hypothetical. The pattern isn't.\n\nWhen the only garage in a small town closes, it isn't one business ending. It's two people looking for work, a farmer driving 40 minutes for a part, and a township with nowhere close to fix a plow.\n\nWhat's the one business your community couldn't afford to lose?",
+    "linkedin": "A hypothetical, but a familiar one in rural Ontario: the last mechanic in town retires on a Friday. Nobody bought the shop.\n\nOn Monday the bay door stays shut. Two mechanics need new jobs. A farmer drives 40 minutes for a part. The township's plow has nowhere close to go.\n\nWe tend to count a closure as one business. Communities feel it as a hundred errands that just got longer, and a skill set that leaves town.\n\nWhich business in your community would be hardest to replace?",
+    "bluesky": "The last mechanic in town retires Friday. Nobody bought the shop.\n\nMonday: two people need jobs, a farmer drives 40 minutes for a part, the township plow has nowhere close to go.\n\nWhat's the one business your town couldn't afford to lose?"
+  },
+  "hashtags": ["RuralOntario", "SmallBusiness", "SimcoeCounty", "SmallTown"],
+  "alt": "Cover: black-and-white photo of an older mechanic in a garage doorway looking out at fields, with the headline 'The last mechanic in town retires Friday. What happens Monday?'"
+}

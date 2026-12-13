@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-30",
+  "pillar": "build",
+  "template": "carousel",
+  "look": "build",
+  "label": {
+    "name": "Build",
+    "no": 1
+  },
+  "footnote": "Hypothetical numbers",
+  "images": {
+    "van": "A weathered white 1990s cargo van with an aluminium extension ladder on its roof rack, three-quarter front view, on a seamless, perfectly flat, solid bright lemon-yellow studio background (hex #FFD60A) that fills the whole frame edge to edge. Soft contact shadow under the tyres. The van is small in the frame: it spans about 60% of the frame width and sits entirely between 50% and 82% of the frame height, so the top half of the image is completely empty flat yellow. Plain van sides, no lettering."
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "photo": "van",
+      "route": true,
+      "title": "Same 6 jobs. Two very different paydays.",
+      "line": "Which route would you buy?",
+      "lineBottom": true
+    },
+    {
+      "type": "routes",
+      "title": "Two window cleaning routes for sale.",
+      "a": {
+        "name": "The block",
+        "spread": "tight",
+        "detail": "6 houses, 4 streets"
+      },
+      "b": {
+        "name": "The county",
+        "spread": "wide",
+        "detail": "6 houses, 3 towns"
+      },
+      "note": "Same 6 jobs a day. Same $540 in revenue."
+    },
+    {
+      "type": "statement",
+      "text": "Pick one *before* you swipe.",
+      "sub": "A or B. Remember it."
+    },
+    {
+      "type": "table",
+      "title": "Now the day behind the revenue.",
+      "cols": [
+        "",
+        "A",
+        "B"
+      ],
+      "win": "a",
+      "rows": [
+        [
+          "Revenue",
+          "$540",
+          "$540"
+        ],
+        [
+          "Driving",
+          "35 min",
+          "3 h 10 min"
+        ],
+        [
+          "Fuel",
+          "$8",
+          "$34"
+        ],
+        [
+          "Done by",
+          "1:30 pm",
+          "4:30 pm"
+        ],
+        [
+          "Room for more jobs",
+          "3 or 4",
+          "None"
+        ]
+      ]
+    },
+    {
+      "type": "statement",
+      "text": "A route's value is in the *gaps between jobs.*",
+      "sub": "It's the first map I'd ask a seller for."
+    },
+    {
+      "type": "choice",
+      "title": "Still want the one you picked?",
+      "a": "The block",
+      "b": "The county, at a lower price",
+      "cta": "One letter is enough."
+    }
+  ],
+  "captions": {
+    "instagram": "Two window cleaning routes. Same six jobs, same revenue. One fits on a neighbourhood map; the other is a tour of the county.\n\nPick before you swipe, then check slide 4. (The numbers are made up, the pattern isn't.)\n\nWould you still take B if it were cheaper?",
+    "linkedin": "Revenue per customer gets the attention when people value a route business. Distance between customers decides the day.\n\nTwo hypothetical window cleaning routes, both earning $540 from six jobs. One is clustered on a few streets; the other is spread across three towns. The clustered one is done by early afternoon with room for three or four more jobs. The spread one burns three hours driving and has no room at all.\n\nIt's why the first thing I'd ask a seller for isn't the customer list. It's the map.\n\nIf you run or value route businesses (lawn care, snow removal, pest control), what else would you look at?",
+    "bluesky": "Two window cleaning routes. Same 6 jobs, same revenue.\n\nOne is done by 1:30 with room to grow. The other spends 3 hours driving.\n\nThe first thing I'd ask a seller for isn't the customer list. It's the map."
+  },
+  "hashtags": [
+    "SmallBusinessIdeas",
+    "BuyABusiness",
+    "WindowCleaning",
+    "SimcoeCounty"
+  ],
+  "alt": "Cover: a white work van with a ladder on a yellow background, dashed route lines, and the headline 'Same 6 jobs. Two very different paydays.'"
+}

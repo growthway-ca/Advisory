@@ -5,12 +5,10 @@
 //   add --draft to build posts that still contain [VERIFY: …] (they go to out-draft/ and can't be queued)
 //
 // Templates (spec.template):
-//   question   2 slides: the question (with an empty answer line), then Matt's answer. Comments.
-//   fieldtest  cover, the scene, a checklist, the cheapest test as a spec card, close. Saves.
-//   compare    cover, A versus B, optional "what I'd ask", a vote slide. One-letter comments.
-//   reel       kinetic type, 1080x1920, silent-safe; lines arrive one at a time and the last is the ask. Reach.
-// Every template also writes a LinkedIn PDF (slide templates) and three separate captions, and checks them against
-// each platform's limits. *Asterisks* in any text draw the yellow underline used on parreira.ca.
+//   carousel   slides in one of the four series looks (spec.look: buy, build, owner, decide). See reels/series.mjs.
+//              Photos come from <post>/photos/<name>.jpg: real ones, or illustrative ones from reels/imagegen.mjs.
+//   reel       kinetic type, 1080x1920, silent-safe; lines arrive one at a time and the last is the ask.
+// Every post also gets a LinkedIn PDF (carousels) and three separate captions, checked against each platform's limits.
 //
 // Output (out/): instagram/01.jpg… or instagram/reel.mp4 + cover.png, linkedin.pdf, bluesky.jpg, captions/*.txt,
 // preview.png (every slide on one sheet, for review) and queue.json (what reels/queue.mjs sends to the poster).
@@ -19,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { hasFfmpeg, recordReel } from './reel.mjs';
+import { seriesHtml, seriesFonts, matchBackdrop, fitAll as seriesFit } from './series.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FONTS = path.join(HERE, '../node_modules/@fontsource');
@@ -134,52 +133,6 @@ const rich = (s) => esc(s).replace(/\*([^*]+)\*/g, '<mark>$1</mark>');
 const plain = (s) => String(s ?? '').replace(/\*/g, '');
 const paras = (v) => (Array.isArray(v) ? v : [v]).filter(Boolean);
 
-// ---------- slides ----------
-// Each slide is { type, ... }. Templates below turn a spec into a list of these.
-
-function slideBody(s) {
-  switch (s.type) {
-    case 'cover':
-      return `<div class="fit">${s.series ? `<p class="series">${esc(s.series)}</p>` : ''}<h1 class="hl">${rich(s.title)}</h1>${s.sub ? `<p class="sub">${rich(s.sub)}</p>` : ''}</div>`;
-    case 'ask':
-      return `<div class="fit">${s.series ? `<p class="series">${esc(s.series)}</p>` : ''}${s.scene ? `<p class="scene">${rich(s.scene)}</p>` : ''}
-        <h1 class="hl">${rich(s.question)}</h1><p class="answerline"><i></i>${esc(s.prompt || 'Your answer')}</p></div>`;
-    case 'answer':
-      return `<div class="fit"><p class="mine">${esc(s.label || 'Mine:')}</p><p class="ans">${rich(s.answer)}</p>
-        ${paras(s.why).map((w) => `<p class="why">${rich(w)}</p>`).join('')}<p class="cta push" style="padding-bottom:8px">${rich(s.cta)}</p></div>`;
-    case 'text':
-      return `<div class="fit">${s.label ? `<p class="label">${esc(s.label)}</p>` : ''}<div class="body">${paras(s.text)
-        .map((t, i) => `<p${i > 0 && s.softRest ? ' class="soft"' : ''}>${rich(t)}</p>`).join('')}</div></div>`;
-    case 'checklist':
-      return `<div class="fit">${s.label ? `<p class="label">${esc(s.label)}</p>` : ''}<ul class="checks">${s.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ul>
-        ${s.save ? `<p class="saveit">${BOOKMARK}${esc(s.save)}</p>` : ''}</div>`;
-    case 'test':
-      return `<div class="fit">${s.label ? `<p class="label">${esc(s.label)}</p>` : ''}<dl class="card">${s.rows
-        .map(([k, v], i) => `<div class="row${s.pass && i === s.rows.length - 1 ? ' pass' : ''}"><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join('')}</dl></div>`;
-    case 'list':
-      return `<div class="fit">${s.label ? `<p class="label">${esc(s.label)}</p>` : ''}<ol class="list">${s.items.map((t) => `<li>${rich(t)}</li>`).join('')}</ol></div>`;
-    case 'vote':
-      return `<div class="fit">${s.series ? `<p class="series">${esc(s.series)}</p>` : ''}<h1 class="hl">${rich(s.title || 'A or B?')}</h1>
-        <p class="sub" style="max-width:26ch">${rich(s.cta)}</p></div>`;
-    case 'close':
-      return `<div class="fit"><h1 class="hl" style="font-size:108px">${rich(s.title)}</h1>${s.cta ? `<p class="sub">${rich(s.cta)}</p>` : ''}</div>`;
-    default:
-      throw new Error(`Unknown slide type: ${s.type}`);
-  }
-}
-
-function slideHtml(s, i, n) {
-  const right = s.foot ?? (i === 0 ? 'Swipe →' : `${i + 1} / ${n}`);
-  const foot = `<div class="foot"><b>parreira.ca</b><span>${esc(right)}</span></div>`;
-  if (s.type === 'versus') {
-    const panel = (p, k) => `<div class="panel ${k}"><div class="letter">${k.toUpperCase()}</div><div><h3>${rich(p.name)}</h3><ul>${p.facts
-      .map((f) => `<li>${rich(f)}</li>`).join('')}</ul></div></div>`;
-    return `<section class="slide versus">${panel(s.a, 'a')}<div class="or">or</div>${panel(s.b, 'b')}${foot}</section>`;
-  }
-  const dark = s.dark ?? ['cover', 'answer', 'vote', 'close'].includes(s.type);
-  return `<section class="slide ${s.type}${dark ? ' dark' : ''}">${slideBody(s)}${foot}</section>`;
-}
-
 // Shrink any text block that overflows its slide, a little at a time, so long lines are never cut off.
 function fitAll() {
   for (const box of document.querySelectorAll('.fit, .panel')) {
@@ -194,26 +147,6 @@ function fitAll() {
 // ---------- templates ----------
 
 const SERIES = { build: "I'd test it", buy: 'Which would you buy?', owner: 'The handover', market: 'Quiet Market', notes: 'Field notes' };
-
-const TEMPLATES = {
-  question: (p) => [
-    { type: 'ask', series: p.series, scene: p.scene, question: p.question, prompt: p.prompt, foot: 'Swipe for mine →' },
-    { type: 'answer', answer: p.answer, why: p.why, cta: p.cta ?? 'Yours? Reply below.', foot: '2 / 2' },
-  ],
-  fieldtest: (p) => [
-    { type: 'cover', series: p.series, title: p.title, sub: p.sub },
-    { type: 'text', label: p.sceneLabel ?? 'The scene', text: p.scene, softRest: true },
-    { type: 'checklist', label: p.checkLabel ?? "What I'd look at", items: p.checks, save: p.save ?? 'Save this for the next one you walk through.' },
-    { type: 'test', label: p.testLabel ?? 'The cheapest test', rows: p.test, pass: true },
-    { type: 'close', title: p.close, cta: p.cta },
-  ],
-  compare: (p) => [
-    { type: 'cover', series: p.series, title: p.title, sub: p.sub },
-    { type: 'versus', a: p.a, b: p.b },
-    ...(p.ask?.length ? [{ type: 'list', label: p.askLabel ?? "What I'd ask before choosing", items: p.ask }] : []),
-    { type: 'vote', title: p.voteTitle ?? 'A or B?', cta: p.cta ?? 'One letter in the comments is enough. My pick is in the caption.' },
-  ],
-};
 
 // ---------- the reel ----------
 
@@ -293,7 +226,7 @@ function captions(spec) {
 
 // ---------- build ----------
 
-const SLOT = { reel: '11:30', question: '12:15', fieldtest: '11:30', compare: '11:30' };
+const SLOT = { reel: '11:30', carousel: '11:30' };
 
 export async function buildPost(dir, { draft = false } = {}) {
   const spec = JSON.parse(await readFile(path.join(dir, 'post.json'), 'utf8'));
@@ -333,16 +266,22 @@ export async function buildPost(dir, { draft = false } = {}) {
       files.instagram = ['reel.mp4', 'cover.png'];
       console.log(`${name}: reel ${r.seconds}s`);
     } else {
-      const make = TEMPLATES[spec.template];
-      if (!make) throw new Error(`${name}: unknown template "${spec.template}"`);
-      const slides = make(p);
-      const html = `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}${CSS}@page{size:${W}px ${H}px;margin:0}</style></head>
-<body>${slides.map((s, i) => slideHtml(s, i, slides.length)).join('\n')}</body></html>`;
+      if (!spec.look || !spec.slides?.length) throw new Error(`${name}: a carousel needs "look" and "slides" (see reels/series.mjs)`);
+      const slides = spec.slides;
+      const photo = (n) => photos.get(n) ?? (() => { throw new Error(`${name}: photos/${n}.jpg is missing. Run reels/imagegen.mjs or add the photo.`); })();
+      const photos = new Map();
+      for (const n of new Set(slides.map((x) => x.photo).filter(Boolean))) {
+        const f = path.join(dir, 'photos', `${n}.jpg`);
+        if (await access(f).then(() => true, () => false)) photos.set(n, `data:image/jpeg;base64,${(await readFile(f)).toString('base64')}`);
+      }
+      const html = seriesHtml(spec, photo, await seriesFonts());
       const page = await browser.newPage({ viewport: { width: W, height: H } });
       await page.setContent(html);
       await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(fitAll);
-      const els = await page.$$('.slide');
+      await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
+      await page.evaluate(matchBackdrop);
+      await page.evaluate(seriesFit);
+      const els = await page.$$('section.s');
       for (const [i, el] of els.entries()) {
         const f = `${String(i + 1).padStart(2, '0')}.jpg`;
         await el.screenshot({ path: path.join(out, 'instagram', f), type: 'jpeg', quality: 92 });
@@ -360,11 +299,11 @@ export async function buildPost(dir, { draft = false } = {}) {
 
   // What reels/queue.mjs sends to the poster. One entry per platform that has a caption.
   const when = spec.date ? `${spec.date}T${spec.time ?? SLOT[spec.template] ?? '11:30'}:00-05:00` : null;
-  const base = { source: `parreira:${name}`, format: spec.template, hook: plain(spec.title ?? spec.question ?? spec.cover ?? spec.lines?.[0] ?? '').slice(0, 120), category: spec.pillar, scheduled_for: when };
+  const base = { source: `parreira:${name}`, format: spec.template, hook: plain(spec.title ?? spec.slides?.[0]?.title ?? spec.cover ?? spec.lines?.[0] ?? '').slice(0, 120), category: spec.pillar, scheduled_for: when };
   const queue = [
-    { platform: 'instagram', handle: 'parreira.ca', kind: spec.template === 'reel' ? 'reel' : 'carousel', title: plain(spec.title ?? spec.question ?? spec.cover).slice(0, 80), caption: caps.instagram, files: files.instagram.map((f) => `instagram/${f}`), ...base },
+    { platform: 'instagram', handle: 'parreira.ca', kind: spec.template === 'reel' ? 'reel' : 'carousel', title: plain(spec.title ?? spec.slides?.[0]?.title ?? spec.cover).slice(0, 80), caption: caps.instagram, files: files.instagram.map((f) => `instagram/${f}`), ...base },
   ];
-  if (caps.bluesky) queue.push({ platform: 'bluesky', handle: spec.bluesky_handle ?? 'mattparreira.bsky.social', kind: 'text', caption: caps.bluesky, files: spec.bluesky_image === false ? [] : ['bluesky.jpg'], media_alt: [spec.alt ?? plain(spec.title ?? spec.question ?? spec.cover)], ...base });
+  if (caps.bluesky) queue.push({ platform: 'bluesky', handle: spec.bluesky_handle ?? 'mattparreira.bsky.social', kind: 'text', caption: caps.bluesky, files: spec.bluesky_image === false ? [] : ['bluesky.jpg'], media_alt: [spec.alt ?? plain(spec.title ?? spec.slides?.[0]?.title ?? spec.cover)], ...base });
   if (caps.linkedin && spec.template !== 'reel') queue.push({ platform: 'linkedin', kind: 'document', caption: caps.linkedin, files: files.instagram.map((f) => `instagram/${f}`), ...base });
   else if (caps.linkedin) queue.push({ platform: 'linkedin', kind: 'text', caption: caps.linkedin, files: [], ...base });
   await writeFile(path.join(out, 'queue.json'), JSON.stringify({ draft, built: new Date().toISOString(), posts: queue }, null, 2) + '\n');

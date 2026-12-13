@@ -13,6 +13,7 @@
     "@fontsource/anton": "^5.2.7",
     "@fontsource/inter": "5.2.8",
     "@fontsource/newsreader": "5.2.8",
+    "@fontsource/oswald": "5.2.8",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
     "playwright": "1.56.0"
   }

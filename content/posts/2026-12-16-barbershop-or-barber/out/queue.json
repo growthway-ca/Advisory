@@ -1,0 +1,61 @@
+{
+  "draft": false,
+  "built": "2026-12-13T09:49:45.199Z",
+  "posts": [
+    {
+      "platform": "instagram",
+      "handle": "parreira.ca",
+      "kind": "carousel",
+      "title": "Are you buying the barbershop or the barber?",
+      "caption": "When I book a haircut, I scroll past perfectly good times to find one name. A buyer could learn a lot from that habit.\n\nThe quickest test I know: ask what happened the last time the owner took two weeks off. The answer tells you whether you're buying a shop, or buying a person who's about to leave.\n\nA or B: would you still buy it?\n\n#BuyABusiness #SmallBusiness #Barbershop #Barrie",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg",
+        "instagram/06.jpg"
+      ],
+      "source": "parreira:2026-12-16-barbershop-or-barber",
+      "format": "carousel",
+      "hook": "Are you buying the barbershop or the barber?",
+      "category": "buy",
+      "scheduled_for": "2026-12-16T11:30:00-05:00"
+    },
+    {
+      "platform": "bluesky",
+      "handle": "mattparreira.bsky.social",
+      "kind": "text",
+      "caption": "Booking a haircut, I skip a dozen open times to find one barber's name.\n\nIf that barber owns the shop and sells it, what is the buyer actually getting? Ask what happened the last time the owner took two weeks off.",
+      "files": [
+        "bluesky.jpg"
+      ],
+      "media_alt": [
+        "Cover: an empty vintage barber chair in warm light, with the headline 'Are you buying the barbershop or the barber?'"
+      ],
+      "source": "parreira:2026-12-16-barbershop-or-barber",
+      "format": "carousel",
+      "hook": "Are you buying the barbershop or the barber?",
+      "category": "buy",
+      "scheduled_for": "2026-12-16T11:30:00-05:00"
+    },
+    {
+      "platform": "linkedin",
+      "kind": "document",
+      "caption": "A fully booked barbershop can be a weaker business than it looks.\n\nIf the calendar is full because of one name, and that name is the seller's, the buyer is paying for loyalty that may walk out the door at closing.\n\nThe test I'd run before anything else: what happened to bookings the last time the owner took two weeks off? Did clients book another chair, wait, or go elsewhere?\n\nFor owners planning a sale, the fix is the same test in reverse: start taking real time off now, and move regulars to the team while you're still there.\n\nAdvisors: how early do you start that conversation with owners?",
+      "files": [
+        "instagram/01.jpg",
+        "instagram/02.jpg",
+        "instagram/03.jpg",
+        "instagram/04.jpg",
+        "instagram/05.jpg",
+        "instagram/06.jpg"
+      ],
+      "source": "parreira:2026-12-16-barbershop-or-barber",
+      "format": "carousel",
+      "hook": "Are you buying the barbershop or the barber?",
+      "category": "buy",
+      "scheduled_for": "2026-12-16T11:30:00-05:00"
+    }
+  ]
+}

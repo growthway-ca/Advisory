@@ -4,26 +4,32 @@ One spec per post, four templates, every platform's files out the other end. The
 
 ## Make a post
 
-1. Make a folder `content/posts/<YYYY-MM-DD>-<slug>/` with a `post.json`. Copy the closest example.
-2. `npm run studio -- content/posts/<folder>` (or `npm run studio` for every post).
-3. Look at `out/preview.png`. Fix the copy in `post.json` and rebuild until it's right.
+1. Make a folder `content/posts/<YYYY-MM-DD>-<slug>/` with a `post.json`. Copy the example closest to what you want.
+2. Photos: put real ones in `photos/<name>.jpg`, or describe them under `images` and run
+   `NODE_USE_ENV_PROXY=1 node reels/imagegen.mjs content/posts/<folder>`. Real photos always win: the generator skips any file that exists.
+3. `npm run studio -- content/posts/<folder>` (or `npm run studio` for every post).
+4. Look at `out/preview.png`. Fix `post.json` and rebuild until it's right.
 
 A post with `[VERIFY: …]` anywhere in it won't build except with `--draft` (to `out-draft/`, which can't be queued).
 
-## Templates
+## The four series
 
-| Template | Use it for | What it's built to earn | Example |
+Each series has its own look, so a post is recognisable before anyone reads the handle. Set `look`, `label` (series name and episode number) and `slides`. The slide types are listed at the top of `reels/series.mjs`.
+
+| Look | Series | Built to earn | Example |
 | --- | --- | --- | --- |
-| `question` | One sharp question. Slide 2 is your answer | Comments | `2026-12-18-skate-swap` |
-| `fieldtest` | "I'd test it": a scene, a checklist, the cheapest test | Saves | `2027-01-06-laundromat-table` |
-| `compare` | "Which would you buy?" A versus B, then a vote | One-letter comments | `2026-12-16-shop-or-barber` |
-| `reel` | Kinetic type, one line at a time. Works on mute | Reach | `2026-12-28-yellow-van` |
+| `buy` | Buy: warm, dark documentary photo, cream serif, the key phrase in yellow italic | Swipes and saves | `2026-12-16-barbershop-or-barber` |
+| `build` | Build: flat yellow, heavy black type, route lines over a cut-out photo, hypothetical numbers revealed late | Debate | `2026-12-30-two-routes` |
+| `owner` | The Last Owner: black-and-white documentary story, yellow condensed headline | Shares | `2027-01-20-last-mechanic` |
+| `decide` | Start or Buy: cream still life, huge serif, A/B on ruled lines | Comments | `2027-01-08-start-or-buy` |
 
-Post 3 ("Who takes over") and other stat-led posts use `reels/editorial.mjs`, which refuses unsourced numbers.
+`template: "reel"` (kinetic type, `2026-12-28-yellow-van`) is still there for Mondays without footage. Stat-led posts use `reels/editorial.mjs`, which refuses unsourced numbers.
 
-Common fields: `date`, `pillar` (build, buy, owner, market, notes: sets the small series line), `captions.instagram`, `captions.linkedin`, `captions.bluesky`, `hashtags` (3 to 5), `alt`. Wrap a phrase in `*asterisks*` for the yellow underline. Use it once per post at most.
-
-The build warns if a caption is over a platform's limit, if there are more than five hashtags, or if two platforms open with the same words.
+Rules the specs follow:
+- **Hypothetical stories, numbers and choices** set `footnote` ("A hypothetical story", "Hypothetical numbers"). It prints on the first and last slides. Captions say so too.
+- **Generated photos are illustrative.** Never use them to show a real business or a real person. Swap in real photos whenever you have them.
+- Wrap one phrase per headline in `*asterisks*` for the look's accent.
+- Captions are separate per platform. The build warns on limits, on more than five hashtags, and on two platforms opening with the same words.
 
 ## Output
 
