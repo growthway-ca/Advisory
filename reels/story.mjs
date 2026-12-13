@@ -87,8 +87,8 @@ body{position:relative;font-family:Anton,Impact,sans-serif;color:#fff;text-trans
 .stat{position:absolute;left:44px;top:64px;font-size:86px;line-height:.98;letter-spacing:.005em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
 .inset{position:absolute;left:44px;top:470px;width:330px;height:330px;border-radius:50%;border:7px solid #fff;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .inset img{width:100%;height:100%;object-fit:cover}
-.badge{position:absolute;left:50%;top:752px;transform:translateX(-50%);border:4px solid #fff;padding:8px 22px 6px;font-size:40px;letter-spacing:.06em;background:rgba(0,0,0,.55);white-space:nowrap}
-.badge b{font-weight:400;color:#ffd60a}
+.badge{position:absolute;left:50%;top:752px;transform:translateX(-50%);border:4px solid #fff;padding:8px 22px 6px;font-size:40px;letter-spacing:.06em;background:rgba(0,0,0,.55);white-space:nowrap;text-transform:none}
+/* one word, one colour: a white word beside a yellow one in a box, on black, reads as an adult site's logo */
 .head{position:absolute;left:40px;right:40px;top:842px;text-align:center;font-size:124px;line-height:.98;letter-spacing:-.005em}
 .head em,.sub em{font-style:normal;color:#ffd60a}
 .sub{position:absolute;left:40px;right:40px;bottom:46px;text-align:center;font-size:54px;color:#ffd60a;letter-spacing:.01em}
@@ -100,7 +100,7 @@ async function previewPage(photos, fontCss, p) {
 <img class="photo" src="${await dataUri(photos, p.photo)}"><div class="shade"></div>
 <div class="stat">${p.stat.map(stars).join('<br>')}</div>
 ${p.inset ? `<div class="inset"><img src="${await dataUri(photos, p.inset)}"></div>` : ''}
-<div class="badge">Parreira <b>Advisory</b></div>
+<div class="badge">parreira.ca</div>
 <div class="head">${p.headline.map(stars).join('<br>')}</div>
 <div class="sub">${stars(p.sub)}</div></body></html>`;
 }
