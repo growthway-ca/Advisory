@@ -60,7 +60,13 @@ Complications to reuse (all hypothetical):
 
 ## Bluesky (@mattparreira.bsky.social), from December 13, 2026
 
-- **The account's main lane is parreira.ca:** building, buying and keeping Canadian small businesses. Target 3 to 5
+- **The account's main lane is parreira.ca, with a proud Canadian stance on business** (Matt, Dec. 13): building,
+  buying and keeping Canadian businesses, and the challenges that are ours. Distance and density, winter and
+  seasonality, a small home market beside a huge one, thirteen sets of rules, capital, keeping talent and ownership
+  here, rural connectivity, two official languages. Proud, not boosterish, and never partisan. **Mix each week about
+  half Canadian business and entrepreneurship, half buy-and-keep;** buying a business must not be the whole feed.
+- **Image cards** use `social/bsky-card.mjs` on the brief's branch, now in the parreira.ca look (ivory, yellow, ink;
+  Playfair Display, Anton numbers, sentence-case labels). Aim for one or two card posts a week. Target 3 to 5
   posts a day: on weekdays, three parreira.ca posts plus whatever Matt picks from the daily brief's set; on weekends,
   four parreira.ca posts.
 - **Post types, in rotation:** a carousel companion on carousel days (one sharp thought with the cover image, never
@@ -70,6 +76,5 @@ Complications to reuse (all hypothetical):
   vendor-agnostic; nothing about VFC, ISED or the succession contract.
 - **The week's posts live in `content/bluesky/<start date>-week.json`** and are queued with source
   `parreira:bsky/<date>`, scheduled in Toronto time, pending Matt's approval.
-- **Open:** the daily brief (social/BRIEF.md on the brief's branch) still asks for 10 to 12 options a day across
-  politics, personal, education and AI. Moving its business tips to the growthway.ca Bluesky account, and trimming
-  the set to fit this lane, needs a change to that playbook.
+- **The daily brief** (social/BRIEF.md on the brief's branch) adds 2 or 3 options a day: education and AI, or a
+  timely Canadian-business story, plus replies. No politics.
