@@ -57,3 +57,19 @@ Complications to reuse (all hypothetical):
 - **Instagram:** personality and the debate. Points to the complication slide.
 - **LinkedIn:** the professional insight that isn't on the slides, plus a question practitioners can answer better than Matt.
 - **Bluesky:** one stand-alone observation that works without the carousel.
+
+## Bluesky (@mattparreira.bsky.social), from December 13, 2026
+
+- **The account's main lane is parreira.ca:** building, buying and keeping Canadian small businesses. Target 3 to 5
+  posts a day: on weekdays, three parreira.ca posts plus whatever Matt picks from the daily brief's set; on weekends,
+  four parreira.ca posts.
+- **Post types, in rotation:** a carousel companion on carousel days (one sharp thought with the cover image, never
+  the Instagram caption cut down); due-diligence questions; "second question" observations; one or two open questions
+  to followers a day. No more than a third of posts end in a question.
+- **Same rules as everything else:** no invented experience, stats or stories; hypotheticals read as hypotheticals;
+  vendor-agnostic; nothing about VFC, ISED or the succession contract.
+- **The week's posts live in `content/bluesky/<start date>-week.json`** and are queued with source
+  `parreira:bsky/<date>`, scheduled in Toronto time, pending Matt's approval.
+- **Open:** the daily brief (social/BRIEF.md on the brief's branch) still asks for 10 to 12 options a day across
+  politics, personal, education and AI. Moving its business tips to the growthway.ca Bluesky account, and trimming
+  the set to fit this lane, needs a change to that playbook.
