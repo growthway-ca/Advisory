@@ -1,13 +1,13 @@
 {
   "draft": false,
-  "built": "2026-12-13T10:08:00.314Z",
+  "built": "2026-12-13T10:28:27.717Z",
   "posts": [
     {
       "platform": "instagram",
       "handle": "parreira.ca",
       "kind": "carousel",
       "title": "The last mechanic in town retires Friday. What happens Monday?",
-      "caption": "This one's hypothetical. The pattern isn't.\n\nWhen the only garage in a small town closes, it isn't one business ending. It's two people looking for work, a farmer driving 40 minutes for a part, and a township with nowhere close to fix a plow.\n\nWhat's the one business your community couldn't afford to lose?\n\n#RuralOntario #SmallBusiness #SimcoeCounty #SmallTown",
+      "caption": "This one's hypothetical. The ending isn't rare.\n\nThe garage was making money. It closed anyway. The owner told almost no one, he was the only one who knew the fleet customers, and nobody asked the two mechanics who'd worked there for years whether they wanted to buy it.\n\nWhat's the one business your town couldn't afford to lose? And who already works there?\n\n#RuralOntario #SmallBusiness #SimcoeCounty #SmallTown",
       "files": [
         "instagram/01.jpg",
         "instagram/02.jpg",
@@ -15,7 +15,8 @@
         "instagram/04.jpg",
         "instagram/05.jpg",
         "instagram/06.jpg",
-        "instagram/07.jpg"
+        "instagram/07.jpg",
+        "instagram/08.jpg"
       ],
       "source": "parreira:2027-01-20-last-mechanic",
       "format": "owner",
@@ -27,7 +28,7 @@
       "platform": "bluesky",
       "handle": "mattparreira.bsky.social",
       "kind": "text",
-      "caption": "The last mechanic in town retires Friday. Nobody bought the shop.\n\nMonday: two people need jobs, a farmer drives 40 minutes for a part, the township plow has nowhere close to go.\n\nWhat's the one business your town couldn't afford to lose?",
+      "caption": "A small-town garage can close while it's still making money.\n\nNot always for lack of a buyer. Sometimes the likeliest one is already in the building, and nobody asked.",
       "files": [
         "bluesky.jpg"
       ],
@@ -43,7 +44,7 @@
     {
       "platform": "linkedin",
       "kind": "document",
-      "caption": "A hypothetical, but a familiar one in rural Ontario: the last mechanic in town retires on a Friday. Nobody bought the shop.\n\nOn Monday the bay door stays shut. Two mechanics need new jobs. A farmer drives 40 minutes for a part. The township's plow has nowhere close to go.\n\nWe tend to count a closure as one business. Communities feel it as a hundred errands that just got longer, and a skill set that leaves town.\n\nWhich business in your community would be hardest to replace?",
+      "caption": "A hypothetical, but a familiar shape in rural Ontario: the last garage in town closes on a Friday. It was making money. Nobody bought it.\n\nThe consequences are easy to list: two people out of work, a farmer driving 40 minutes for a part, a township with nowhere close to fix a plow.\n\nThe cause is harder to see. The owner kept the retirement quiet, the customer relationships lived in his head, and the two people best placed to buy, his own mechanics, were never asked.\n\nTo the lenders and advisors here: what makes an employee purchase hard to put together, and what makes it work?",
       "files": [
         "instagram/01.jpg",
         "instagram/02.jpg",
@@ -51,7 +52,8 @@
         "instagram/04.jpg",
         "instagram/05.jpg",
         "instagram/06.jpg",
-        "instagram/07.jpg"
+        "instagram/07.jpg",
+        "instagram/08.jpg"
       ],
       "source": "parreira:2027-01-20-last-mechanic",
       "format": "owner",

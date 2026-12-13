@@ -57,16 +57,72 @@
           "end": "Home 1:05",
           "segs": [
             [
-              "4 h 30 on site",
-              270,
+              "",
+              10,
+              "drive"
+            ],
+            [
+              "1",
+              45,
               "work"
             ],
             [
-              "35 min",
-              35,
+              "",
+              3,
+              "drive"
+            ],
+            [
+              "2",
+              45,
+              "work"
+            ],
+            [
+              "",
+              4,
+              "drive"
+            ],
+            [
+              "3",
+              45,
+              "work"
+            ],
+            [
+              "",
+              3,
+              "drive"
+            ],
+            [
+              "4",
+              45,
+              "work"
+            ],
+            [
+              "",
+              4,
+              "drive"
+            ],
+            [
+              "5",
+              45,
+              "work"
+            ],
+            [
+              "",
+              3,
+              "drive"
+            ],
+            [
+              "6",
+              45,
+              "work"
+            ],
+            [
+              "",
+              8,
               "drive"
             ]
-          ]
+          ],
+          "sum": "4 h 30 on site · **35 min driving**"
         },
         {
           "letter": "B",
@@ -74,19 +130,75 @@
           "end": "Home 3:40",
           "segs": [
             [
-              "4 h 30 on site",
-              270,
+              "",
+              35,
+              "drive"
+            ],
+            [
+              "1",
+              45,
               "work"
             ],
             [
-              "3 h 10 driving",
-              190,
+              "",
+              25,
+              "drive"
+            ],
+            [
+              "2",
+              45,
+              "work"
+            ],
+            [
+              "",
+              30,
+              "drive"
+            ],
+            [
+              "3",
+              45,
+              "work"
+            ],
+            [
+              "",
+              20,
+              "drive"
+            ],
+            [
+              "4",
+              45,
+              "work"
+            ],
+            [
+              "",
+              30,
+              "drive"
+            ],
+            [
+              "5",
+              45,
+              "work"
+            ],
+            [
+              "",
+              20,
+              "drive"
+            ],
+            [
+              "6",
+              45,
+              "work"
+            ],
+            [
+              "",
+              30,
               "drive"
             ]
-          ]
+          ],
+          "sum": "4 h 30 on site · **3 h 10 driving**"
         }
       ],
-      "note": "Assumes 45 minutes a house, setup included."
+      "note": "Assumes 45 minutes a house, setup included, and the drive home."
     },
     {
       "type": "table",

@@ -24,23 +24,23 @@
     {
       "type": "statement",
       "text": "You have *$100,000.*",
-      "sub": "One choice. No take-backs."
+      "sub": "It's everything you've saved. Here's what it does each way."
     },
     {
       "type": "option",
       "letter": "A",
       "name": "Start from scratch",
       "gets": [
-        "A lease, equipment, a website",
-        "Zero customers on day one"
+        "A lease, equipment and a website",
+        "Months of runway to find customers"
       ],
       "good": [
         "Every decision is yours",
-        "Nothing to undo"
+        "No one else's debts or habits"
       ],
       "risk": [
-        "Months before real revenue",
-        "No proof anyone will pay"
+        "No revenue until people find you",
+        "The money runs out quietly"
       ]
     },
     {
@@ -49,47 +49,56 @@
       "name": "Take over the keys",
       "gets": [
         "A down payment on a business that already runs",
-        "Customers, staff and a reputation"
+        "Customers, staff and a track record"
       ],
       "good": [
         "Revenue from the first week",
-        "A track record you can read"
+        "Years of numbers you can check"
       ],
       "risk": [
-        "Debt on top of the $100,000",
-        "Someone else's habits and problems"
+        "Loan payments from the first week",
+        "Customers who were loyal to the last owner"
+      ]
+    },
+    {
+      "type": "verdict",
+      "tone": "ink",
+      "title": "A spends the money. *B borrows against it.*",
+      "text": [
+        "In A, every dollar goes into the business, and you find out slowly whether anyone wants it.",
+        "In B, the $100,000 is a down payment. You control something bigger than you could build with it, and **you owe on it from day one.**"
       ]
     },
     {
       "type": "points",
-      "title": "What you can't know yet",
+      "title": "So which one is riskier?",
       "items": [
         [
           "A",
-          "Whether anyone wants what you build"
+          "Will anyone buy what I build? You find out slowly."
         ],
         [
           "B",
-          "Whether customers stay once the owner leaves"
-        ],
-        [
-          "A+B",
-          "Whether you'll like doing it every day"
+          "Will customers stay without the owner? You find out fast, with a loan."
         ]
-      ]
+      ],
+      "note": "Neither is safe. They fail in different ways."
     },
     {
-      "type": "choice",
-      "title": "Where's your *money going?*",
-      "a": "Start from scratch",
-      "b": "Take over the keys",
-      "cta": "Pick one, and tell me why."
+      "type": "verdict",
+      "tone": "ink",
+      "title": "I'd buy.",
+      "text": [
+        "Not because it's safer. I'd rather start with customers and fix what's broken than spend two years finding out whether anyone wants what I built.",
+        "But only a business that already runs **without the owner doing the work every day.**"
+      ],
+      "ask": "Which risk would you rather carry: no customers yet, or a loan from day one?"
     }
   ],
   "captions": {
-    "instagram": "You have $100,000 and one shot. Build something new, or take over something that already runs?\n\nNeither is the safe answer. A starts with no customers; B starts with someone else's habits. Slides 3 and 4 lay out both.\n\nWhere's your money going, and why?",
-    "linkedin": "Most people who want to run their own business only consider one door: start something.\n\nHere's a hypothetical. You have $100,000. Option A: start from scratch, with every decision yours and no customers on day one. Option B: use it as a down payment on a business that already runs, with revenue from the first week and debt on top.\n\nNeither is the safe choice. They're different risks: whether anyone wants what you build, or whether customers stay once the owner leaves.\n\nWhich would you choose, and what would change your mind?",
-    "bluesky": "Hypothetical: you have $100k.\n\nA) start a business from scratch\nB) use it as a down payment on one that already runs\n\nNeither is the safe answer. Which risk would you rather carry?"
+    "instagram": "You have $100,000. Start something, or buy something that already runs?\n\nMost people only see the first door. The second changes what the money does: in A you spend it, in B it's a down payment.\n\nSlide 6 is the honest part. Neither is safe. They just fail differently.\n\nI'd buy. Which risk would you rather carry?\n\nA hypothetical choice.",
+    "linkedin": "There are two doors into running your own business, and most people only see one.\n\nStarting tests whether you can find customers. Buying tests whether you can keep someone else's. They're different skills, and they fail in different ways: a startup runs out of money quietly, while a bought business shows its problems fast, with a loan attached.\n\nI'd take the second door, but only into a business that already runs without the owner doing the work every day. That's the part a listing rarely tells you.\n\nIf you've done one or both: which skills carried over, and which didn't?",
+    "bluesky": "Starting a business tests whether you can find customers.\n\nBuying one tests whether you can keep someone else's.\n\nDifferent skills, different ways to fail. With $100k, which test would you rather take?"
   },
   "hashtags": [
     "Entrepreneurship",

@@ -17,70 +17,137 @@
       "type": "cover",
       "photo": "chair",
       "title": "Are you buying the barbershop or *the barber?*",
-      "swipe": "Swipe for the holiday test"
+      "swipe": "Swipe for the first thing I'd ask for"
     },
     {
       "type": "photo",
       "photo": "busy",
-      "text": "Imagine you're buying a *fully booked* barbershop.",
-      "sub": "Four chairs. A waitlist. The books look great."
-    },
-    {
-      "type": "statement",
-      "kicker": "The holiday test",
-      "text": "Then the owner takes *two weeks off.*"
+      "text": "Four chairs. Booked three weeks out. *The owner is retiring.*",
+      "sub": "On paper, the easiest buy on the street."
     },
     {
       "type": "calendar",
-      "title": "What happens to the bookings?",
+      "tone": "paper",
+      "title": "Ask for bookings *by chair,* not by shop.",
       "rows": [
         {
-          "label": "Owner in",
-          "state": "full"
+          "label": "Owner's chair",
+          "states": [
+            "full",
+            "full",
+            "full",
+            "full",
+            "full",
+            "full",
+            "full"
+          ]
         },
         {
-          "label": "Owner away, week 1",
-          "state": "empty"
+          "label": "Chair 2",
+          "states": [
+            "full",
+            "part",
+            "full",
+            "part",
+            "full",
+            "full",
+            "part"
+          ]
         },
         {
-          "label": "Owner away, week 2",
-          "state": "empty"
+          "label": "Chair 3",
+          "states": [
+            "part",
+            "open",
+            "part",
+            "part",
+            "open",
+            "part",
+            "open"
+          ]
+        },
+        {
+          "label": "Chair 4",
+          "states": [
+            "open",
+            "part",
+            "open",
+            "open",
+            "part",
+            "open",
+            "open"
+          ]
         }
       ],
-      "note": "If clients book the shop, those squares fill with the other barbers. If they book the owner, they wait, or they go somewhere else."
+      "note": "One hypothetical week. Most of that three-week wait is for one chair, and that chair is retiring.",
+      "key": [
+        [
+          "full",
+          "Booked"
+        ],
+        [
+          "part",
+          "Half booked"
+        ],
+        [
+          "open",
+          "Open"
+        ]
+      ]
     },
     {
       "type": "points",
-      "title": "What you're really buying",
+      "kicker": "The holiday test",
+      "title": "What happened the last time he took two weeks off?",
       "items": [
         [
-          "+",
-          "The chairs, the lease and the booking system"
+          "1",
+          "Clients booked another chair. You're buying a shop."
         ],
         [
-          "+",
-          "The other barbers, if they stay"
+          "2",
+          "They waited for him. You're buying a person who's leaving."
+        ],
+        [
+          "3",
+          "They went elsewhere. You're buying a lease and four chairs."
+        ]
+      ]
+    },
+    {
+      "type": "points",
+      "tone": "paper",
+      "kicker": "The catch",
+      "title": "Loyalty to the team can walk out *with the team.*",
+      "items": [
+        [
+          "?",
+          "Are the barbers employees, or renting their chairs?"
         ],
         [
           "?",
-          "The regulars, and whose name their loyalty is attached to"
+          "Who owns the booking system and the clients' phone numbers?"
+        ],
+        [
+          "?",
+          "Would the best barber stay for a new owner, or open across the street?"
         ]
-      ],
-      "note": "Loyalty is only an asset if it survives the owner leaving."
+      ]
     },
     {
-      "type": "choice",
-      "title": "Would you still *buy it?*",
-      "a": "Yes, at this price",
-      "b": "Only with a year-long handover",
-      "cta": "Tell me why below.",
-      "photo": "chair"
+      "type": "verdict",
+      "title": "I'd buy it, *with a year-long handover.*",
+      "text": [
+        "He keeps cutting for a year and hands his regulars to the team, one appointment at a time.",
+        "And I'd tie part of the price to **how full his chair is under someone else's name** by month twelve."
+      ],
+      "ask": "What would you need to see before you'd buy it?"
     }
   ],
   "captions": {
-    "instagram": "When I book a haircut, I scroll past perfectly good times to find one name. A buyer could learn a lot from that habit.\n\nThe quickest test I know: ask what happened the last time the owner took two weeks off. The answer tells you whether you're buying a shop, or buying a person who's about to leave.\n\nA or B: would you still buy it?",
-    "linkedin": "A fully booked barbershop can be a weaker business than it looks.\n\nIf the calendar is full because of one name, and that name is the seller's, the buyer is paying for loyalty that may walk out the door at closing.\n\nThe test I'd run before anything else: what happened to bookings the last time the owner took two weeks off? Did clients book another chair, wait, or go elsewhere?\n\nFor owners planning a sale, the fix is the same test in reverse: start taking real time off now, and move regulars to the team while you're still there.\n\nAdvisors: how early do you start that conversation with owners?",
-    "bluesky": "Booking a haircut, I skip a dozen open times to find one barber's name.\n\nIf that barber owns the shop and sells it, what is the buyer actually getting? Ask what happened the last time the owner took two weeks off."
+    "instagram": "The fullest calendar on the street can be the riskiest business to buy.\n\nIf the three-week wait is for one chair, and that chair is retiring, you're not buying demand. You're buying a goodbye.\n\nSlide 4 is the test I'd run first. Slide 5 is the part most people skip: loyalty to the team can leave with the team.\n\nWhat would you need to see before you'd buy it?\n\nA hypothetical shop.",
+    "linkedin": "A three-week waitlist looks like the strongest number in a barbershop listing. It can be the weakest.\n\nIf the wait is for one chair, and that chair belongs to the retiring owner, the buyer is paying for demand that leaves at closing. The fix is a simple request: bookings by chair, not by shop.\n\nThe same question works for any business where customers book a person rather than a place: salons, physio clinics, accounting practices, trades crews.\n\nAnd it cuts both ways. A team with loyal clients is an asset only if the team stays. Are they employees or renting their chairs? Who owns the client list?\n\nIf you've bought or sold a service business: how did you move clients from the owner to the team, and how long did it take?",
+    "bluesky": "A barbershop's waitlist can be a warning sign.\n\nIf the three-week wait is for the owner's chair, and he's retiring, a buyer is paying for demand that leaves with him.\n\nAsk for bookings by chair, not by shop."
   },
   "hashtags": [
     "BuyABusiness",
@@ -88,5 +155,5 @@
     "Barbershop",
     "Barrie"
   ],
-  "alt": "Cover: an empty vintage barber chair in warm light, with the headline 'Are you buying the barbershop or the barber?'"
+  "alt": "Cover: an empty vintage barber chair in warm light. Headline: Are you buying the barbershop or the barber?"
 }

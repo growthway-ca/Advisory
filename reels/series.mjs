@@ -81,11 +81,14 @@ svg.route{position:absolute;inset:0;z-index:1;pointer-events:none}
 .pts b{font-family:News;font-style:italic;font-weight:600;font-size:54px;line-height:1.05}
 .cal{display:flex;flex-direction:column;gap:34px;margin-top:48px}
 .cal .row{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:24px}
+.cal .hd .cells span{text-align:center;font-weight:700;font-size:30px;color:var(--soft)}
+.cal .key{display:flex;gap:40px;margin-top:10px;font-weight:600;font-size:32px}.cal .key span{display:flex;align-items:center;gap:14px}.cal .key i{width:44px;height:44px;aspect-ratio:auto}
 .cal .rl{font-weight:700;font-size:34px;line-height:1.15}
 .cal .cells{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .cal .c{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:News;font-style:italic;font-size:44px}
 .c.full{background:${Y}}
 .c.empty{border:4px dashed var(--soft);color:var(--soft)}
+.c.open{border:4px solid var(--line)}
 .c.part{background:linear-gradient(to top,${Y} 35%,transparent 35%);border:4px solid ${Y}}
 .note{margin-top:auto;padding-top:24px;font-size:28px;font-weight:500;color:var(--soft);line-height:1.35}
 .maps{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
@@ -108,6 +111,7 @@ td.w{font-weight:900}
 .opt .ol h3{font-family:News;font-weight:600;font-size:96px;line-height:1;letter-spacing:-.03em}
 .opt dl{display:grid;grid-template-columns:270px 1fr;margin-top:20px;border-top:4px solid var(--fg)}
 .opt dt{font-family:News;font-style:italic;font-weight:600;font-size:46px;padding:30px 0;border-bottom:2px solid var(--line)}
+.opt dd .it{display:block}.opt dd .it+.it{margin-top:18px;padding-top:18px;border-top:2px dashed var(--line)}
 .opt dd{font-weight:600;font-size:46px;line-height:1.22;padding:30px 0;border-bottom:2px solid var(--line)}
 .ab{list-style:none;margin-top:auto}
 .ab li{display:grid;grid-template-columns:84px 1fr;align-items:center;font-weight:600;font-size:50px;padding:20px 0;border-top:4px solid currentColor;letter-spacing:-.02em}
@@ -122,11 +126,15 @@ td.w{font-weight:900}
 .day .who b{font-weight:900;font-size:46px;letter-spacing:-.03em}
 .day .who b span{font-family:News;font-style:italic;font-weight:600;margin-right:14px}
 .day .who em{font-style:normal;font-weight:900;font-size:58px;letter-spacing:-.03em}
-.day .bar{position:relative;height:96px;display:flex;background:repeating-linear-gradient(90deg,var(--line) 0 3px,transparent 3px 12.5%)}
-.day .seg{height:100%;display:flex;align-items:center;padding:0 18px;font-weight:700;font-size:28px;white-space:nowrap;overflow:hidden}
+.day .bar{position:relative;height:96px;display:flex;border-bottom:3px solid var(--line)}
+.day .ticks span{position:absolute;top:0;white-space:nowrap}
+.day .seg{height:100%;display:flex;align-items:center;justify-content:center;padding:0;font-weight:800;font-size:28px;white-space:nowrap;overflow:hidden;flex:none}
+.day .seg.drive{border-width:4px 0}
+.day .sum{font-weight:600;font-size:34px;margin-top:18px}
 .day .seg.work{background:var(--fg);color:var(--bg)}
-.day .seg.drive{background:${Y};color:#111;border:4px solid var(--fg)}
-.day .ticks{display:flex;justify-content:space-between;font-weight:600;font-size:26px;color:var(--soft);margin-top:12px}
+.day .seg.drive{background:repeating-linear-gradient(135deg,#111 0 5px,transparent 5px 14px);background-color:${Y};color:#111;border:4px solid #111}
+.day .seg.drive span{background:${Y};padding:0 6px}
+.day .ticks{position:relative;height:40px;font-weight:600;font-size:26px;color:var(--soft);margin-top:12px}
 .day .key{display:flex;gap:36px;font-weight:600;font-size:30px;margin-top:8px}
 .day .key i{display:inline-block;width:30px;height:30px;vertical-align:-5px;margin-right:12px}
 .verdict .vt{font-size:44px;line-height:1.35;font-weight:500;margin-top:34px;max-width:32ch}
@@ -141,7 +149,9 @@ td.w{font-weight:900}
 .big,.story{font-family:News;font-weight:600;letter-spacing:-.03em}
 .cover .scrim{background:linear-gradient(180deg,rgba(10,8,6,.86) 0%,rgba(10,8,6,.35) 38%,rgba(10,8,6,0) 55%,rgba(10,8,6,.55) 82%,rgba(10,8,6,.9) 100%)}
 .photo .scrim{background:linear-gradient(180deg,rgba(10,8,6,0) 40%,rgba(10,8,6,.92) 88%)}
-.choice .scrim{background:linear-gradient(180deg,rgba(10,8,6,.85),rgba(10,8,6,.55) 45%,rgba(10,8,6,.92) 75%)}`,
+.choice .scrim{background:linear-gradient(180deg,rgba(10,8,6,.85),rgba(10,8,6,.55) 45%,rgba(10,8,6,.92) 75%)}
+.t-paper .big em,.t-paper .hl em{color:#111;background:linear-gradient(transparent 64%,${Y} 64%,${Y} 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-paper .c.full{background:#111}.t-paper .c.part{background:linear-gradient(to top,#111 40%,transparent 40%);border-color:#111}`,
   build: `
 .flat .bgimg{top:auto;bottom:150px;height:100%;transform:scale(.66);transform-origin:50% 100%;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 8%,#000 94%,transparent);-webkit-mask-composite:source-in;
@@ -232,7 +242,7 @@ function slide(s, i, n, ctx) {
         .map((it, k) => { const [m, t] = Array.isArray(it) ? it : [String(k + 1), it]; return `<li><b>${esc(m)}</b><span>${rich(t)}</span></li>`; }).join('')}</ul>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
       break;
     case 'calendar':
-      body = `<div class="fit"><p class="big" style="font-size:88px">${rich(s.title)}</p><div class="cal">${s.rows.map((r) => `<div class="row"><p class="rl">${rich(r.label)}</p><div class="cells">${Array.from({ length: r.cells ?? 7 }, () => `<span class="c ${r.state}">${r.state === 'empty' ? '?' : ''}</span>`).join('')}</div></div>`).join('')}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+      body = `<div class="fit"><p class="big" style="font-size:88px">${rich(s.title)}</p><div class="cal"><div class="row hd"><p class="rl"></p><div class="cells">${(s.days ?? ['M','T','W','T','F','S','S']).map((d) => `<span>${d}</span>`).join('')}</div></div>${s.rows.map((r) => `<div class="row"><p class="rl">${rich(r.label)}</p><div class="cells">${(r.states ?? Array.from({ length: r.cells ?? 7 }, () => r.state)).map((st) => `<span class="c ${st}">${st === 'empty' ? '?' : ''}</span>`).join('')}</div></div>`).join('')}${s.key ? `<div class="key">${s.key.map(([st, l]) => `<span><i class="c ${st}"></i>${esc(l)}</span>`).join('')}</div>` : ''}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
       break;
     case 'routes':
       body = `<div class="fit"><p class="big" style="font-size:92px">${rich(s.title)}</p><div class="maps">${['a', 'b'].map((k, j) => `<div class="map"><h4><span>${k.toUpperCase()}</span>${esc(s[k].name)}</h4>${routeMap(s[k].spread, j + 3)}${Array.isArray(s[k].detail) ? `<ul>${s[k].detail.map((d) => `<li>${rich(d)}</li>`).join('')}</ul>` : `<p>${esc(s[k].detail ?? '')}</p>`}</div>`).join('')}</div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
@@ -245,9 +255,9 @@ function slide(s, i, n, ctx) {
       const span = (s.hours ?? 8) * 60;
       const tick = (h) => { const x = (s.start ?? 8) + h; return `${((x - 1) % 12) + 1}${x < 12 ? ' a.m.' : ' p.m.'}`; };
       body = `<div class="fit"><p class="big" style="font-size:104px">${rich(s.title)}</p><div class="day">${s.rows.map((r) => `<div><div class="who"><b><span>${esc(r.letter)}</span>${esc(r.name)}</b><em>${rich(r.end)}</em></div>
-        <div class="bar">${r.segs.map(([l, m, k]) => `<div class="seg ${k}" style="width:${(m / span) * 100}%">${esc(l)}</div>`).join('')}</div>
-        <div class="ticks">${Array.from({ length: (s.hours ?? 8) / 2 + 1 }, (_, i) => `<span>${tick(i * 2)}</span>`).join('')}</div></div>`).join('')}
-        <div class="key"><span><i style="background:var(--fg)"></i>On site</span><span><i style="background:#FFD60A;border:4px solid var(--fg)"></i>Driving</span></div></div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+        <div class="bar">${r.segs.map(([l, m, k]) => `<div class="seg ${k}" style="width:${(m / span) * 100}%">${k === 'drive' && l ? `<span>${esc(l)}</span>` : esc(l)}</div>`).join('')}</div>
+        <div class="ticks">${Array.from({ length: (s.hours ?? 8) / 2 + 1 }, (_, i) => `<span style="left:${(i / ((s.hours ?? 8) / 2)) * 100}%;transform:translateX(${i === 0 ? 0 : i === (s.hours ?? 8) / 2 ? -100 : -50}%)">${tick(i * 2)}</span>`).join('')}</div>${r.sum ? `<p class="sum">${rich(r.sum)}</p>` : ''}</div>`).join('')}
+        <div class="key"><span><i style="background:var(--fg)"></i>On site</span><span><i style="background:repeating-linear-gradient(135deg,#111 0 4px,#FFD60A 4px 10px);border:3px solid #111"></i>Driving</span></div></div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
       break;
     }
     case 'verdict':
@@ -255,7 +265,7 @@ function slide(s, i, n, ctx) {
       break;
     case 'option':
       body = `<div class="fit"><div class="opt"><div class="ol"><b>${esc(s.letter)}</b><h3>${rich(s.name)}</h3></div><dl>${[['What you get', s.gets], ['The upside', s.good], ['The risk', s.risk]]
-        .filter(([, v]) => v?.length).map(([k, v]) => `<dt>${k}</dt><dd>${v.map(rich).join('<br>')}</dd>`).join('')}</dl></div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
+        .filter(([, v]) => v?.length).map(([k, v]) => `<dt>${k}</dt><dd>${v.map((x) => `<span class="it">${rich(x)}</span>`).join('')}</dd>`).join('')}</dl></div>${s.note ? `<p class="note">${rich(s.note)}</p>` : ''}</div>`;
       break;
     case 'choice':
       body = `<div class="fit">${labHtml}<p class="big">${rich(s.title)}</p><ul class="ab">${[s.a, s.b].map((o, k) => `<li><b>${'AB'[k]}</b>${rich(o)}</li>`).join('')}</ul>${s.cta ? `<p class="swipe" style="font-size:44px">${rich(s.cta)}</p>` : ''}</div>`;
