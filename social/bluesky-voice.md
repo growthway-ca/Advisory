@@ -19,7 +19,7 @@ feed monthly (public API: app.bsky.feed.getAuthorFeed) and update this file.
 - Image cards use Matt's own brand (cream, forest, coral, editorial serif), carry no header, date or name, and must add information the text doesn't.
 
 ## Personal and funny (Matt, Dec. 9)
-Not everything is business or politics. Every day's set includes 2–3 **personal** posts: funny, quirky or thoughtful,
+Since Dec. 13, 2026 personal posts are a Friday-only option in the brief's set (one at most): funny, quirky or thoughtful,
 and timely (the season, the weather, holidays, Canadian life, work life, something everyone is talking about this week).
 The model Matt likes: a fresh, absurd reading of something familiar (a song, a ritual, a phrase), told in a few lines,
 with a clear punchline. Formats that work: a reframe ("every Christmas song is a status update"), a mock list or
@@ -30,13 +30,13 @@ Under 300 characters, no hashtags, category `personal`.
 
 ## Voice
 - First person, direct, warm. Clear take in the first line. Short paragraphs or 2–3 short sentences.
-- Canadian, progressive on economics and social policy (housing, health care, child care, income support, tax fairness,
-  workers, Indigenous rights, LGBTQ+ youth), pro-public-good, sceptical of corporate concentration. NDP-adjacent values,
-  never party branding or "vote X". Policies and records, not people's character. See social/positions.md.
+- Main lane since Dec. 13, 2026: parreira.ca, building, buying and keeping Canadian small businesses. The "second
+  question" voice: practical, curious, owner-respecting; no deal-making, no vendor favourites.
+- No politics (Matt, Dec. 13, 2026): no partisan takes, no commentary on bills, elections or parties.
 - Growth and partnerships for organizations (his work: Growthway): relationships, capacity, specific asks.
 - Education and AI: literacy over bans or hype, teachers need training, students and parents in the room.
 - Light humour and plain words are welcome ("MRW", "Okaaayyyy, so it is working."). No hashtag stuffing (0–2).
 - Never invent personal anecdotes, numbers or quotes. Every figure comes from a source opened that day.
 
 ## Categories for the daily set
-conversational · thought-leadership · current-events · politics · business · ai-tech · reply
+thought-leadership · reply · personal (Fridays) · business (parreira.ca and Growthway's Bluesky only)

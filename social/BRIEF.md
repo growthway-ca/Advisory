@@ -10,8 +10,9 @@ the text drafts himself.
 
 | Account | Audience | Job | Voice |
 |---|---|---|---|
-| **Matt, Bluesky** (@mattparreira.bsky.social, ~20K) | Policy people, educators, public-good crowd | Flagship opinion: education and AI, plus Canadian politics from Matt's progressive view (see "Politics" below) | First person, a clear take, names the gap or tension. Model: "Let's notice the gap between adoption and instruction, it's the actual policy problem, not the technology." Up to 300 characters. |
+| **Matt, Bluesky** (@mattparreira.bsky.social, ~20K) | Small-business owners, would-be buyers and successors, plus the educators and public-good crowd who already follow | Since Dec. 13, 2026 the main lane is parreira.ca: building, buying and keeping Canadian small businesses (written and scheduled separately, see "Matt's daily Bluesky set"). The brief adds education and AI as the second track. **No politics.** | First person, a clear take, names the gap or tension. Model: "Let's notice the gap between adoption and instruction, it's the actual policy problem, not the technology." Up to 300 characters. |
 | **Matt, X** (@matthewparreira, small) | Growing | Mirror of Bluesky | Same take, tightened to fit X. Suggest one larger Canadian account to reply to when relevant. |
+| **Growthway, Bluesky** (growthway.ca) | Organizations: small businesses, nonprofits, schools | Practical tips that used to sit in Matt's set (moved Dec. 13, 2026) | Plain, useful, non-partisan. No first-person stories. Up to 300 characters. |
 | **Growthway, X** (@growthway_, ~4.4K) | School leaders, educators, boards | The organization's news desk | Neutral and useful: what happened → what it means for schools. No hot takes. Link the primary source. |
 | **Growthway, Instagram** (growthway.ca, ~2K) | Parents and teachers | Visual, practical help | Plain language. Carousels in the "Why this matters" style; a reel every weekday. |
 
@@ -50,29 +51,13 @@ Suggested queries (adapt as stories develop): `Ontario ministry of education AI`
 Drop anything already in `covered.json` on the `social` branch unless there's real news on it. Keep 3–5 stories. On a
 quiet day, 1–2 strong stories beat 5 weak ones; it's fine to say "quiet day".
 
-## Politics (Matt · Bluesky only)
+## No politics (Matt, Dec. 13, 2026)
 
-Matt's Bluesky also covers general Canadian politics from his progressive view (the list under "Matt (politics)" in
-`social/positions.md`). This is a separate track from the education stories above. Growthway's accounts stay
-non-partisan and never get political drafts, and Matt · X stays on education unless Matt says otherwise.
-
-**Scan** (same window): federal, provincial and big-city elections, results, platforms and budgets; votes in Parliament
-and the legislatures; and news on the issues in positions.md (health care workforce, post-secondary, child care,
-income support, tax fairness, corporate influence and lobbying, housing, homelessness, addiction, food insecurity).
-Primary sources first: Elections Canada and the provincial election agencies, party platforms, budget documents,
-Hansard, StatCan, the PBO and provincial budget officers. Then CBC, The Canadian Press, Globe and Mail, The Narwhal, The Tyee.
-
-**Pick** (0–2 each, keep 7+, 1–2 stories a day, none on a quiet day):
-1. **Canadian**: national 1, provincial or a big city 2.
-2. **Fresh**: from the window, or a genuinely new angle 2.
-3. **A gap or tension**: who pays vs. who benefits, promise vs. costing, rhetoric vs. record 2.
-4. **Fits Matt's views**: a clear progressive take that matches positions.md 2.
-5. **Timely**: an election, a vote, a budget or a deadline this week 2.
-
-**Rules:** argue about policies and records, not people's character. Every figure and quote has to come from a source you
-opened, same as the education stories. Prefer "here's what was promised and what it costs" over slogans. When a take
-would sharply criticize a government or minister Growthway deals with (an education ministry, a big board), flag it so
-Matt can weigh it against Growthway's relationships.
+Matt dropped the politics track on Dec. 13, 2026. Don't scan for, score or draft political stories for any account:
+no elections, party platforms, votes in Parliament or the legislatures, or takes on bills, in the brief, the Bluesky set,
+current-events posts or replies. The "Matt (politics)" list in `social/positions.md` is retired; don't draft from it.
+A policy story that is squarely about schools and AI (a ministry's AI guidance, a board's phone policy) is still an
+education story: cover what it means for schools, not who should win the argument.
 
 ## Write `brief.md`
 
@@ -99,47 +84,47 @@ Matt can weigh it against Growthway's relationships.
 
 ### 2. ...
 
-## Politics (Matt · Bluesky only)
-
-### P1. <headline in plain words> · score 8/10
-<one or two sentences: what happened> · [primary source](url) · [coverage](url)
-
-**Matt · Bluesky**
-```text
-<draft>
-```
-
 **Watchlist:** dates coming up (committee hearings, board votes, survey releases, consultations closing, elections).
 ~~~
-
-Politics stories get one Matt · Bluesky draft each (two takes, sharper and more measured, on the strongest one) and no
-Growthway or X drafts. Skip the section on a day with nothing worth 7+.
 
 Every story gets all three text drafts (Matt · Bluesky, Matt · X, Growthway · X), even one you suggest holding. Give two takes for Matt on the top pick (one sharper, one more measured) so there's a real choice. Never invent
 numbers or quotes; every figure in a draft must appear in a source you opened. Canadian spelling.
 
-**Matt's daily Bluesky set** (every brief, once @mattparreira.bsky.social is connected). Read `social/bluesky-voice.md`
-first. Queue 10–12 posts for Matt to pick from, each 300 characters or fewer:
-- 2 **conversational** (a question to followers, an observation, light humour; never an invented personal story)
-- 2–3 **personal** (funny, quirky or thoughtful and timely, not business or politics; see "Personal and funny" in
-  `social/bluesky-voice.md`)
-- 2 **thought-leadership** (growth and partnerships for organizations; education and AI; public good)
-- 1–2 **current-events** (Canadian news of the day, with Matt's read on it)
-- 1–2 **politics** (progressive, NDP-adjacent values, not party-branded; policies and records, not people)
-- 1 **business** (entrepreneurship, small business, nonprofits) and 1 **ai-tech** (AI and tech beyond schools)
-- 2–3 **reply** posts to fresh Bluesky posts. Find them with the poster's discovery call:
+**Matt's daily Bluesky set** (every brief). Read `social/bluesky-voice.md` first. Since Dec. 13, 2026 the account's
+main lane is parreira.ca, written and scheduled separately (source `parreira:bsky/<date>`, usually 3 a weekday). Matt
+wants 3 to 5 posts a day in total, so the brief's set is small: **2 or 3 options**, each 300 characters or fewer.
+First check how many parreira.ca posts are already scheduled for today:
+```sql
+select count(*) from posts p join ig_accounts a on a.id = p.account_id
+where a.handle = 'mattparreira.bsky.social' and p.source like 'parreira:%'
+  and (p.scheduled_for at time zone 'America/Toronto')::date = (now() at time zone 'America/Toronto')::date;
+```
+If that's 5 or more, queue only the reply options. The set:
+- 1 **thought-leadership** take on the top pick (education and AI), one take, not two
+- 1–2 **reply** posts to fresh Bluesky posts. Find them with the poster's discovery call:
   `select call_fn('bluesky', '{"discover":{"handle":"mattparreira.bsky.social","queries":[...],"hours":8}}'::jsonb)`
-  (queries from today's topics plus cdnpoli, Canada, AI, small business, nonprofit, teachers), then read the posts from
-  `net._http_response` (`content->'posts'`: uri, url, author, text, likes). Pick posts with real engagement from credible
-  accounts on Matt's topics; add something (a fact, a Canadian angle, a practical point); never pile on, never reply to
-  bait, harassment or minors, and quote the parent post's text exactly in `reply_context`.
+  (queries from today's topics plus small business Canada, buying a business, succession, entrepreneur, AI, teachers),
+  then read the posts from `net._http_response` (`content->'posts'`: uri, url, author, text, likes). Prefer small-business,
+  succession and education conversations; pick posts with real engagement from credible accounts; add something (a fact,
+  a Canadian angle, a practical point); never pile on, never reply to bait, harassment, minors or political threads, and
+  quote the parent post's text exactly in `reply_context`.
+- On Fridays only, 1 **personal** option may be added (see "Personal and funny" in `social/bluesky-voice.md`).
+
+No politics, no partisan current-events takes, and no business tips in Matt's set: those go to Growthway's Bluesky.
+
+**Growthway's Bluesky set** (every brief, @growthway.ca on Bluesky): 1–2 practical tips for organizations (small
+business, nonprofits, schools), the kind that used to be the "business" slot in Matt's set. Plain and useful, Growthway's
+voice, non-partisan, no first-person stories, no invented numbers. Insert them like Matt's text posts below, with
+`handle = 'growthway.ca'`, category `business` and source `'social:<YYYY-MM-DD-ddd>/growthway-bluesky'`.
+
 **Source links (Matt's ask, Dec. 8):** when a post names a specific person, company, bill, report or event ("Sam
-Altman", "Bill C-39", "the OpenAI filing"), end it with the news article you opened, alone on the last line. The poster
+Altman", "the OpenAI filing", "a StatCan release"), end it with the news article you opened, alone on the last line. The poster
 pulls that last-line link out of the text and attaches it as the preview card, so it costs **no characters** (the same
 as pasting a link in the Bluesky app and deleting it). On a post with an image card it is posted as a "Source:" reply
 with the card under the post. Prefer a Canadian outlet's article over a wire copy abroad; never link something you
 didn't open. Other links inside the text count about 30 characters each.
-**Images:** posts with an image get about 5× the likes on Matt's account, so give 2–4 posts in the set an image card
+**Images:** posts with an image get about 5× the likes on Matt's account, so give the thought-leadership take an image card
+when it has a number or comparison worth showing (and 1 of Growthway's tips when it helps),
 made with `node social/bsky-card.mjs <spec.json> <out dir>`. Matt's personal brand (Dec. 8): cream paper, forest ink,
 one coral signal colour, editorial serif headlines, never Growthway's look. No header chip, date or name on the card: it is about the content, not Matt. **The card must add something the post
 doesn't say**: the comparison, the context rows, the full result table. Pick the type that carries the most information:
@@ -150,7 +135,7 @@ Look at each card before queuing; fix overflow warnings. For a post with a card,
 `status 'uploading'` and `media_alt` (a JSON array with one plain description per image, saying what the card says), take
 the returned `id, upload_token`, and run `node social/queue-reel.mjs <id> <upload_token> <out dir>`; it uploads 01.jpg…
 and moves the post to pending. Replies usually go without an image.
-The top pick's two Bluesky takes count toward the set. Insert each post without an image as a pending text post:
+The top pick's Bluesky take counts toward the set. Insert each post without an image as a pending text post:
 ```sql
 insert into posts (account_id, kind, title, caption, category, reply_to, reply_context, source, status)
 select id, 'text', '<short title> (<Mon d>)', $t$<post>$t$, '<category>', <'<parent at:// uri>' or null>,
@@ -164,13 +149,14 @@ Also write `covered.json`: `[{"url": "...", "title": "..."}]` for the stories in
 
 ## Parreira.ca episode pitches (Thursdays)
 
-On Thursdays, add a `## Parreira.ca episode pitches` section after the politics section: three ideas for Matt's
-"If I was…" video series (`social/parreira-ideas.md` has the format, rules and an idea bank). One politics, one
-business (acquisition, rebrand, boring-business venture, new service or incubator), one post-secondary. Prefer ideas
+On Thursdays, add a `## Parreira.ca episode pitches` section after the stories: three ideas for Matt's
+"If I was…" video series (`social/parreira-ideas.md` has the format, rules and an idea bank). Two
+business (one about buying or handing over a business; the other an acquisition, rebrand, boring-business venture,
+new service or incubator), one post-secondary. No politics. Prefer ideas
 hooked to this week's news; otherwise take one from the bank. For each:
 
 ~~~markdown
-### "If I <did X>" · politics | business | post-secondary
+### "If I <did X>" · business | post-secondary
 **Hook:** <the cold-open line and who or what Matt taps on the board>
 **Tension:** <one or two numbers, each with its source link>
 **Moves:** First … / Then … / Finally …

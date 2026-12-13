@@ -15,13 +15,13 @@ stickers, logos, labels, counters and progress bars while he talks. Every episod
 - Every number on screen comes from a source we opened, and the screen shows a short source tag ("CFIB, Oct. 2026").
 - Real logos and faces only as the subject of commentary ("before" logos, official portraits, press photos we're allowed
   to use), never as a fake endorsement or a fake official rebrand. Concept work is labelled "concept".
-- Politics episodes argue about policies and records, not people (same rules as the Bluesky politics track).
+- No politics episodes (Matt, Dec. 13, 2026).
 - Business episodes are ideas, not financial advice; say so in the caption when an episode talks about buying a business.
 - Parreira.ca only. Growthway stays non-partisan and never runs these.
 
 ## Series
 
-### Politics: "If I was Minister of ___" / "If I was premier of ___"
+### Politics: "If I was Minister of ___" / "If I was premier of ___" (retired Dec. 13, 2026; don't pitch these)
 - If I was B.C.'s new premier (scripted, see the `social` branch: `parreira/scripts/`)
 - If I was Ontario's education minister: trustees back, one provincial AI policy, PD before rollout
 - If I was Minister of Small Business: help employees buy their retiring boss's business (check current employee

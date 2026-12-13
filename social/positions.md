@@ -16,7 +16,10 @@ flags any story that would push against one. Add a line whenever a post takes a 
 - Parents are part of the solution: parent nights, plain-language guidance.
 - Teachers need PD and clear policy before they're asked to enforce anything.
 
-## Matt (politics, Bluesky)
+## Matt (politics, Bluesky): retired Dec. 13, 2026
+
+Matt dropped the politics track on Dec. 13, 2026. Kept for the record only: don't draft from this list.
+
 
 Matt is openly progressive. He gave these views to the brief on Oct. 26, 2026; they aren't all public posts yet. Once one
 is posted, note the post here like the education positions above.
