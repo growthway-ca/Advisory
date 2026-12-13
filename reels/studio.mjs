@@ -299,7 +299,7 @@ export async function buildPost(dir, { draft = false } = {}) {
 
   // What reels/queue.mjs sends to the poster. One entry per platform that has a caption.
   const when = spec.date ? `${spec.date}T${spec.time ?? SLOT[spec.template] ?? '11:30'}:00-05:00` : null;
-  const base = { source: `parreira:${name}`, format: spec.template, hook: plain(spec.title ?? spec.slides?.[0]?.title ?? spec.cover ?? spec.lines?.[0] ?? '').slice(0, 120), category: spec.pillar, scheduled_for: when };
+  const base = { source: `parreira:${name}`, format: spec.look ?? spec.template, hook: plain(spec.title ?? spec.slides?.[0]?.title ?? spec.cover ?? spec.lines?.[0] ?? '').slice(0, 120), category: spec.pillar, scheduled_for: when };
   const queue = [
     { platform: 'instagram', handle: 'parreira.ca', kind: spec.template === 'reel' ? 'reel' : 'carousel', title: plain(spec.title ?? spec.slides?.[0]?.title ?? spec.cover).slice(0, 80), caption: caps.instagram, files: files.instagram.map((f) => `instagram/${f}`), ...base },
   ];

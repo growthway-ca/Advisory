@@ -1,6 +1,6 @@
 {
   "draft": false,
-  "built": "2026-12-13T09:49:45.199Z",
+  "built": "2026-12-13T10:07:32.723Z",
   "posts": [
     {
       "platform": "instagram",
@@ -17,7 +17,7 @@
         "instagram/06.jpg"
       ],
       "source": "parreira:2026-12-16-barbershop-or-barber",
-      "format": "carousel",
+      "format": "buy",
       "hook": "Are you buying the barbershop or the barber?",
       "category": "buy",
       "scheduled_for": "2026-12-16T11:30:00-05:00"
@@ -34,7 +34,7 @@
         "Cover: an empty vintage barber chair in warm light, with the headline 'Are you buying the barbershop or the barber?'"
       ],
       "source": "parreira:2026-12-16-barbershop-or-barber",
-      "format": "carousel",
+      "format": "buy",
       "hook": "Are you buying the barbershop or the barber?",
       "category": "buy",
       "scheduled_for": "2026-12-16T11:30:00-05:00"
@@ -52,7 +52,7 @@
         "instagram/06.jpg"
       ],
       "source": "parreira:2026-12-16-barbershop-or-barber",
-      "format": "carousel",
+      "format": "buy",
       "hook": "Are you buying the barbershop or the barber?",
       "category": "buy",
       "scheduled_for": "2026-12-16T11:30:00-05:00"

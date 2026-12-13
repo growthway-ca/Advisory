@@ -1,6 +1,6 @@
 {
   "draft": false,
-  "built": "2026-12-13T09:50:08.220Z",
+  "built": "2026-12-13T10:07:55.348Z",
   "posts": [
     {
       "platform": "instagram",
@@ -17,7 +17,7 @@
         "instagram/06.jpg"
       ],
       "source": "parreira:2027-01-08-start-or-buy",
-      "format": "carousel",
+      "format": "decide",
       "hook": "Would you start it or buy it?",
       "category": "buy",
       "scheduled_for": "2027-01-08T11:30:00-05:00"
@@ -34,7 +34,7 @@
         "Cover: a floor plan, a yellow pencil and a ring of shop keys on cream paper, with the headline 'Would you start it or buy it?' and options A, start from scratch, and B, take over the keys."
       ],
       "source": "parreira:2027-01-08-start-or-buy",
-      "format": "carousel",
+      "format": "decide",
       "hook": "Would you start it or buy it?",
       "category": "buy",
       "scheduled_for": "2027-01-08T11:30:00-05:00"
@@ -52,7 +52,7 @@
         "instagram/06.jpg"
       ],
       "source": "parreira:2027-01-08-start-or-buy",
-      "format": "carousel",
+      "format": "decide",
       "hook": "Would you start it or buy it?",
       "category": "buy",
       "scheduled_for": "2027-01-08T11:30:00-05:00"

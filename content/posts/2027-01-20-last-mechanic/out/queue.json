@@ -1,6 +1,6 @@
 {
   "draft": false,
-  "built": "2026-12-13T09:50:13.102Z",
+  "built": "2026-12-13T10:08:00.314Z",
   "posts": [
     {
       "platform": "instagram",
@@ -18,7 +18,7 @@
         "instagram/07.jpg"
       ],
       "source": "parreira:2027-01-20-last-mechanic",
-      "format": "carousel",
+      "format": "owner",
       "hook": "The last mechanic in town retires Friday. What happens Monday?",
       "category": "owner",
       "scheduled_for": "2027-01-20T11:30:00-05:00"
@@ -35,7 +35,7 @@
         "Cover: black-and-white photo of an older mechanic in a garage doorway looking out at fields, with the headline 'The last mechanic in town retires Friday. What happens Monday?'"
       ],
       "source": "parreira:2027-01-20-last-mechanic",
-      "format": "carousel",
+      "format": "owner",
       "hook": "The last mechanic in town retires Friday. What happens Monday?",
       "category": "owner",
       "scheduled_for": "2027-01-20T11:30:00-05:00"
@@ -54,7 +54,7 @@
         "instagram/07.jpg"
       ],
       "source": "parreira:2027-01-20-last-mechanic",
-      "format": "carousel",
+      "format": "owner",
       "hook": "The last mechanic in town retires Friday. What happens Monday?",
       "category": "owner",
       "scheduled_for": "2027-01-20T11:30:00-05:00"
