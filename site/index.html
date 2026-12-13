@@ -56,8 +56,10 @@ a{color:inherit}
 /* header: plain, scrolls away with the page */
 header{padding:1.25rem 0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.mark{font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em}
-.mark span{background:var(--yellow);color:var(--on-yellow);padding:0 .3em;margin-left:.15em}
+/* wordmark: the whole name, one weight, a yellow underline bar. (A white word next to a word boxed in
+   yellow, on black, reads as a certain adult site's logo, so the name is never split that way.) */
+.mark{font-weight:800;font-size:1.05rem;text-decoration:none;letter-spacing:-.01em;
+  background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/100% .3em no-repeat;padding-bottom:.1em}
 header nav{display:flex;gap:1.4rem;font-size:.95rem}
 header nav a{text-decoration:none;color:var(--soft)}
 header nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -186,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top" aria-label="Matt Parreira, home">Matt <span>Parreira</span></a>
+    <a class="mark" href="#top" aria-label="Matt Parreira, home">Matt Parreira</a>
     <nav aria-label="Main">
       <a href="#exploring">Notes</a>
       <a href="#about">About</a>
