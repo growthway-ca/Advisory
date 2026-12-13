@@ -10,6 +10,10 @@ flags any story that would push against one. Add a line whenever a post takes a 
 - **Parents aren't asking "how do I catch my kid?"** They're asking whether they're equipped to have a useful
   conversation with their kid about AI. (Bluesky)
 
+- **Canadian business is worth being proud of, and harder than it looks.** Distance, winter, a small home market,
+  thirteen sets of rules and thin capital make every business that lasts here an achievement; the goal is to build,
+  keep and own more of them in Canada. Proud, not partisan: about owners and workers, never parties. (Matt, Dec. 13, 2026)
+
 ## Growthway (organization)
 
 - Practical, school-ready AI literacy over bans or hype.

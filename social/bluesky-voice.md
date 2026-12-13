@@ -16,7 +16,8 @@ feed monthly (public API: app.bsky.feed.getAuthorFeed) and update this file.
 ## Links and images (Matt, Dec. 8)
 - When a post references someone or something specific, give people the article: the source link goes alone on the
   last line, where the poster turns it into a free preview card (no characters used).
-- Image cards use Matt's own brand (cream, forest, coral, editorial serif), carry no header, date or name, and must add information the text doesn't.
+- Image cards use the parreira.ca look (ivory or yellow #FFD60A, near-black, Playfair Display, Anton numbers, sentence-case
+  labels; Dec. 13, 2026), carry no header, date or name, and must add information the text doesn't.
 
 ## Personal and funny (Matt, Dec. 9)
 Since Dec. 13, 2026 personal posts are a Friday-only option in the brief's set (one at most): funny, quirky or thoughtful,
@@ -30,8 +31,12 @@ Under 300 characters, no hashtags, category `personal`.
 
 ## Voice
 - First person, direct, warm. Clear take in the first line. Short paragraphs or 2–3 short sentences.
-- Main lane since Dec. 13, 2026: parreira.ca, building, buying and keeping Canadian small businesses. The "second
-  question" voice: practical, curious, owner-respecting; no deal-making, no vendor favourites.
+- Main lane since Dec. 13, 2026: parreira.ca, a proud Canadian stance on business. Building, buying and keeping
+  Canadian businesses, and the challenges that are ours: distance and density, winter and seasonality, a small home
+  market beside a huge one, thirteen sets of rules, access to capital, keeping talent and ownership here, rural
+  connectivity, two official languages. Proud, not boosterish: name the hard part, then the people solving it. Buying
+  a business is one topic among many, not the whole feed. The "second question" voice: practical, curious,
+  owner-respecting; no deal-making, no vendor favourites.
 - No politics (Matt, Dec. 13, 2026): no partisan takes, no commentary on bills, elections or parties.
 - Growth and partnerships for organizations (his work: Growthway): relationships, capacity, specific asks.
 - Education and AI: literacy over bans or hype, teachers need training, students and parents in the room.

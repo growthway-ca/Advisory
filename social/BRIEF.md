@@ -10,7 +10,7 @@ the text drafts himself.
 
 | Account | Audience | Job | Voice |
 |---|---|---|---|
-| **Matt, Bluesky** (@mattparreira.bsky.social, ~20K) | Small-business owners, would-be buyers and successors, plus the educators and public-good crowd who already follow | Since Dec. 13, 2026 the main lane is parreira.ca: building, buying and keeping Canadian small businesses (written and scheduled separately, see "Matt's daily Bluesky set"). The brief adds education and AI as the second track. **No politics.** | First person, a clear take, names the gap or tension. Model: "Let's notice the gap between adoption and instruction, it's the actual policy problem, not the technology." Up to 300 characters. |
+| **Matt, Bluesky** (@mattparreira.bsky.social, ~20K) | Small-business owners, would-be buyers and successors, plus the educators and public-good crowd who already follow | Since Dec. 13, 2026 the main lane is parreira.ca: proud of Canadian business, and honest about what makes it hard here (building, buying and keeping Canadian businesses; written and scheduled separately, see "Matt's daily Bluesky set"). The brief adds education and AI, and timely Canadian-business news, as the second track. **No politics.** | First person, a clear take, names the gap or tension. Model: "Let's notice the gap between adoption and instruction, it's the actual policy problem, not the technology." Up to 300 characters. |
 | **Matt, X** (@matthewparreira, small) | Growing | Mirror of Bluesky | Same take, tightened to fit X. Suggest one larger Canadian account to reply to when relevant. |
 | **Growthway, Bluesky** (growthway.ca) | Organizations: small businesses, nonprofits, schools | Practical tips that used to sit in Matt's set (moved Dec. 13, 2026) | Plain, useful, non-partisan. No first-person stories. Up to 300 characters. |
 | **Growthway, X** (@growthway_, ~4.4K) | School leaders, educators, boards | The organization's news desk | Neutral and useful: what happened → what it means for schools. No hot takes. Link the primary source. |
@@ -100,7 +100,10 @@ where a.handle = 'mattparreira.bsky.social' and p.source like 'parreira:%'
   and (p.scheduled_for at time zone 'America/Toronto')::date = (now() at time zone 'America/Toronto')::date;
 ```
 If that's 5 or more, queue only the reply options. The set:
-- 1 **thought-leadership** take on the top pick (education and AI), one take, not two
+- 1 **thought-leadership** take on the top pick, one take, not two: education and AI, **or** a fresh Canadian-business
+  story the scan turned up (a StatCan, BDC or CFIB release, a Canadian company scaling, closing or selling abroad,
+  interprovincial trade rules, a Main Street trend). The stance is proud of Canadian business and honest about what
+  makes it hard here; it is about owners and workers, never parties or politicians. Sourced figures only.
 - 1–2 **reply** posts to fresh Bluesky posts. Find them with the poster's discovery call:
   `select call_fn('bluesky', '{"discover":{"handle":"mattparreira.bsky.social","queries":[...],"hours":8}}'::jsonb)`
   (queries from today's topics plus small business Canada, buying a business, succession, entrepreneur, AI, teachers),
@@ -125,8 +128,9 @@ with the card under the post. Prefer a Canadian outlet's article over a wire cop
 didn't open. Other links inside the text count about 30 characters each.
 **Images:** posts with an image get about 5× the likes on Matt's account, so give the thought-leadership take an image card
 when it has a number or comparison worth showing (and 1 of Growthway's tips when it helps),
-made with `node social/bsky-card.mjs <spec.json> <out dir>`. Matt's personal brand (Dec. 8): cream paper, forest ink,
-one coral signal colour, editorial serif headlines, never Growthway's look. No header chip, date or name on the card: it is about the content, not Matt. **The card must add something the post
+made with `node social/bsky-card.mjs <spec.json> <out dir>`. Matt's personal brand is the parreira.ca look (Dec. 13): warm ivory
+or yellow (#FFD60A) paper, near-black ink, Playfair Display headlines, Anton numbers, sentence-case labels, never Growthway's look. Statements default to yellow;
+set `"tone": "ink"` for a dark card now and then. No header chip, date or name on the card: it is about the content, not Matt. **The card must add something the post
 doesn't say**: the comparison, the context rows, the full result table. Pick the type that carries the most information:
 `compare` (two numbers that tell the story), `stat` (one number plus 2–3 context rows), `results` (votes, rankings,
 scorecards), `facts` (2–4 numbered facts), `quote` (word for word, with a context line), and `statement` only when
