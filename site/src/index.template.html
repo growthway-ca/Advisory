@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://parreira.ca/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -92,18 +93,19 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);lin
 .intro{color:var(--soft);max-width:52ch;margin:0 0 2.5rem}
 
 /* three pillars: each one carries its own field note */
-.q{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1rem 1.5rem;padding:2.6rem 0;border-top:1px solid var(--rule)}
-.q:first-of-type{border-top:0;padding-top:0}
-.num{font-weight:800;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
-.num::after{content:"";display:block;width:2.2rem;height:6px;background:var(--yellow);margin-top:.6rem}
-.q > div > h3{font-size:clamp(1.3rem,2.6vw,1.6rem);letter-spacing:-.015em;line-height:1.2;margin:0 0 .4rem;font-weight:700}
-.q > div > p{margin:0;max-width:52ch;color:var(--soft)}
-.tag{display:block;font-weight:700;color:var(--ink);margin-bottom:.15rem}
-@media (max-width:520px){.q{grid-template-columns:1fr}.num{font-size:2rem}}
+.q{padding:3.2rem 0;border-top:1px solid var(--rule)}
+.q:first-of-type{border-top:0;padding-top:.4rem}
+/* number and title on one line; the title gets a yellow underline that draws in when the pillar reaches the screen */
+.ph{margin:0 0 .9rem;font-weight:800;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.1;letter-spacing:-.03em}
+.ph .n{margin-right:.55em;font-variant-numeric:tabular-nums;color:var(--soft);font-weight:700;font-size:.62em;letter-spacing:0}
+.ph .t{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--yellow),var(--yellow)) 0 94%/100% .26em no-repeat;padding-bottom:.04em;transition:background-size .9s cubic-bezier(.22,.61,.36,1) .25s}
+.js .q:not(.in) .ph .t{background-size:0 .26em}
+.qq{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.25;letter-spacing:-.01em;margin:0 0 .5rem;max-width:34ch}
+.qd{margin:0;max-width:52ch;color:var(--soft)}
 
 /* a field note: photo, title, opening paragraph, the rest on request */
-.note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.6rem;margin-top:1.8rem;scroll-margin-top:1.5rem;
-  background:var(--raised);border-radius:16px;padding:1.2rem;border-top:6px solid var(--yellow)}
+.note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.6rem;margin-top:2rem;scroll-margin-top:1.5rem;
+  background:var(--raised);border-radius:16px;padding:1.2rem}
 .note img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--raised)}
 .note h4{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,2.8vw,1.9rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 .8rem}
 .note h4 a{text-decoration:none}
@@ -115,6 +117,35 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);lin
 .note details summary::after{content:" ↓"}
 .note details[open] summary{display:none}
 .note .disclose{font-size:.92rem;color:var(--soft);font-style:italic}
+.note details[open] p{animation:up .5s cubic-bezier(.22,.61,.36,1) both}
+.note details[open] p:nth-of-type(2){animation-delay:.08s}
+.note details[open] p:nth-of-type(3){animation-delay:.16s}
+.note details[open] p:nth-of-type(4){animation-delay:.24s}
+
+/* ---------- motion ---------- */
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* opening: the yellow block rises, the portrait settles onto it, the words follow in order */
+.open > div:first-child > *{animation:up .8s cubic-bezier(.22,.61,.36,1) both}
+.open .who{animation-delay:.05s!important}
+.open h1{animation-delay:.12s!important}
+.open .lede{animation-delay:.24s!important}
+.open .day{animation-delay:.32s!important}
+.open .acts{animation-delay:.4s!important}
+.portrait::before{transform-origin:bottom;animation:rise .7s cubic-bezier(.22,.61,.36,1) .15s both}
+.portrait img{animation:up .9s cubic-bezier(.22,.61,.36,1) .45s both}
+/* everything else arrives as you scroll to it */
+.js .rv,.js .rv-kids > li{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .rv.in,.js .rv-kids.in > li{opacity:1;transform:none}
+.js .rv-kids.in > li:nth-child(2){transition-delay:.1s}
+.js .rv-kids.in > li:nth-child(3){transition-delay:.2s}
+.pieces img{transition:transform .35s ease,box-shadow .35s ease}
+.pieces a:hover img{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .rv-kids > li{opacity:1;transform:none}
+  .js .q:not(.in) .ph .t{background-size:100% .26em}
+}
 @media (max-width:760px){.note{grid-template-columns:1fr;gap:1rem;padding:.9rem .9rem 1rem}.note img{aspect-ratio:3/2}}
 
 /* published Instagram stories under pillar 01: their own strip, set off by a rule and a header row */
@@ -216,16 +247,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
   <section id="exploring" aria-labelledby="exploring-h">
     <div class="wrap">
-      <h2 id="exploring-h">What I'm exploring</h2>
-      <p class="intro">Three questions, mostly about ordinary businesses: the laundromat, the barbershop, the garage on the corner. Each one has a field note to start with.</p>
+      <h2 id="exploring-h" class="rv">What I'm exploring</h2>
+      <p class="intro rv">Three questions, mostly about ordinary businesses: the laundromat, the barbershop, the garage on the corner. Each one has a field note to start with.</p>
 
       <article class="q" aria-labelledby="q1">
-        <div class="num" aria-hidden="true">01</div>
         <div>
-          <h3 id="q1"><span class="tag">Building businesses</span>What would I start if I had another lifetime?</h3>
-          <p>Overlooked markets, everyday frustrations, and the modern company hiding inside a neglected category.</p>
+          <h3 id="q1" class="ph"><span class="n" aria-hidden="true">01</span><span class="t">Building businesses</span></h3>
+          <p class="qq">What would I start if I had another lifetime?</p>
+          <p class="qd">Overlooked markets, everyday frustrations, and the modern company hiding inside a neglected category.</p>
 
-          <div class="note" id="window-cleaning">
+          <div class="note rv" id="window-cleaning">
             <img src="{{NOTE_WINDOW}}" width="640" height="640" loading="lazy" alt="A yellow van parked on a leafy residential street in autumn.">
             <div>
               <p class="kind">Field note</p>
@@ -240,9 +271,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
             </div>
           </div>
 
-          <div class="ig">
+          <div class="ig rv">
             <div class="ig-head"><h4>Already on Instagram</h4><a class="u" href="https://instagram.com/parreira.ca">See all</a></div>
-            <ul class="pieces">
+            <ul class="pieces rv-kids">
               <li><a href="https://instagram.com/parreira.ca">
                 <img src="{{MAISON}}" width="480" height="600" loading="lazy" alt="">
                 <strong>Laundry, upgraded</strong>
@@ -264,12 +295,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       </article>
 
       <article class="q" aria-labelledby="q2">
-        <div class="num" aria-hidden="true">02</div>
         <div>
-          <h3 id="q2"><span class="tag">Buying businesses</span>What if your first business was someone else's?</h3>
-          <p>Existing companies seen through a buyer's eyes, and the other paths into owning a business.</p>
+          <h3 id="q2" class="ph"><span class="n" aria-hidden="true">02</span><span class="t">Buying businesses</span></h3>
+          <p class="qq">What if your first business was someone else's?</p>
+          <p class="qd">Existing companies seen through a buyer's eyes, and the other paths into owning a business.</p>
 
-          <div class="note" id="barbershop">
+          <div class="note rv" id="barbershop">
             <img src="{{NOTE_BARBER}}" width="640" height="640" loading="lazy" alt="An empty leather barber chair in a sunlit shop with a striped pole by the window.">
             <div>
               <p class="kind">Field note</p>
@@ -287,12 +318,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       </article>
 
       <article class="q" aria-labelledby="q3">
-        <div class="num" aria-hidden="true">03</div>
         <div>
-          <h3 id="q3"><span class="tag">Keeping businesses alive</span>Who takes over when the owner retires?</h3>
-          <p>Succession, the handoff between generations, and what small businesses mean to Canadian communities.</p>
+          <h3 id="q3" class="ph"><span class="n" aria-hidden="true">03</span><span class="t">Keeping businesses alive</span></h3>
+          <p class="qq">Who takes over when the owner retires?</p>
+          <p class="qd">Succession, the handoff between generations, and what small businesses mean to Canadian communities.</p>
 
-          <div class="note" id="last-mechanic">
+          <div class="note rv" id="last-mechanic">
             <img src="{{NOTE_MECHANIC}}" width="640" height="640" loading="lazy" alt="A mechanic seen from behind, standing in an open garage bay that looks onto a small-town main street.">
             <div>
               <p class="kind">Field note · a hypothetical story</p>
@@ -314,8 +345,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
   <section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <h2 id="about-h">About my work</h2>
-      <p class="about-lede">I live in Simcoe County. A window cleaning van can get me thinking about how to build a business. A busy barbershop gets me wondering how much of it could change hands if the owner retired.</p>
+      <h2 id="about-h" class="rv">About my work</h2>
+      <p class="about-lede rv">I live in Simcoe County. A window cleaning van can get me thinking about how to build a business. A busy barbershop gets me wondering how much of it could change hands if the owner retired.</p>
       <ol class="tl" aria-label="Where I've worked, most recent first">
         <li>
           <div class="logo"><img src="{{LOGO_VFC}}" width="106" height="106" alt="" loading="lazy"></div>
@@ -372,10 +403,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
   <section id="contact" class="talk" aria-labelledby="contact-h">
     <div class="wrap">
-      <h2 id="contact-h">What's changing hands in your town?</h2>
+      <h2 id="contact-h" class="rv">What's changing hands in your town?</h2>
       <p>I'm always interested in hearing from business owners, aspiring entrepreneurs, researchers, and people working to strengthen Canada's local economies.</p>
       <a class="email" href="mailto:matt@parreira.ca">matt@parreira.ca</a>
-      <ul class="wins">
+      <ul class="wins rv-kids">
         <li>
           <a class="win" href="https://instagram.com/parreira.ca" aria-label="Follow @parreira.ca on Instagram">
             <span class="chrome"><b>Instagram</b><span>@parreira.ca</span></span>
@@ -436,6 +467,15 @@ function openNote(){
 }
 window.addEventListener('hashchange', openNote);
 openNote();
+
+// Scroll reveals: sections, field notes and cards fade up as they arrive; pillar titles draw their underline.
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv, .rv-kids, .q').forEach(function(el){ io.observe(el); });
+})();
 
 // Timeline: each role fades in as it reaches the screen, and the yellow line fills as you scroll past.
 (function(){
