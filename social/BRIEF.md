@@ -298,6 +298,9 @@ conversations is how a 20K account reaches new people, and small accounts count 
    - `small` (under 1,000 followers), `mid` and `large`: keyword and hashtag finds, scored for a Canadian angle, an
      owner talking about their own business, being early (few replies), freshness and a question asked. Selling
      posts are pushed down.
+   - `adjacent`: posts from neighbouring worlds (trades, farming, small towns, co-ops and employee ownership, career
+     changers, working parents, newcomers, hockey and Canadian life, personal finance) that touch work or money,
+     each with the `bridge` Matt replies from.
    If `api.bsky.app` is blocked, use the poster's discover call from "Matt's daily Bluesky set" with business
    keywords instead, and say so in the summary.
 2. **Inbox first.** Draft an answer to every substantive reply to Matt: thank them by building on their point, or
@@ -314,6 +317,10 @@ conversations is how a 20K account reaches new people, and small accounts count 
      - a question that shows Matt read the post;
      - congratulations with substance ("Thirty years is a lot of Saturday mornings. Who's taking it from here?").
    - No links, no pitching, no "great post". Under 300 characters, Matt's voice (`social/bluesky-voice.md`).
+   - **Plus 1 or 2 adjacent conversations** when a good one exists. These bring in people outside the business
+     crowd, so the reply meets them in their world first (the farm, the apprenticeship, the rink) and only then
+     uses the bridge. Never turn their post into a pitch. A reply that just shares their enthusiasm with one
+     specific question is often best.
 4. Queue each reply as a pending text post with the same insert as the daily set, with:
    - `reply_to` set to the post's `uri`;
    - `reply_context` holding author, likes, url and the text **exactly** as posted;

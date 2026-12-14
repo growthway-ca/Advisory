@@ -21,13 +21,46 @@ const QUERIES = [
   '#smallbusiness', '#shoplocal', '#smallbiz', '#familybusiness', '#cdnbiz', '#canadianbusiness', '#entrepreneurship',
   ...extra,
 ];
+// Adjacent niches: people outside the business crowd whose world runs on small businesses. Each has a bridge, the
+// angle Matt replies from, so the reply still sounds like him. At most 1-2 of these per scan.
+const NICHES = [
+  { niche: 'trades', bridge: 'who takes over the shop when the tradesperson retires; apprentices as future owners',
+    q: ['"my apprentice"', '"skilled trades"', 'electrician apprentice', 'plumber "my own business"', '"red seal"', 'welder shop'],
+    match: /\b(apprentice|trades?|electrician|plumb|welder|carpent|mechanic|hvac|red seal|journeyman)\b/i },
+  { niche: 'farming', bridge: 'farm succession and the businesses a farm town needs to stay alive',
+    q: ['"family farm"', 'farm succession', '"next generation" farm', 'farmers market vendor', '"our farm"'],
+    match: /\b(farm|farmer|harvest|barn|cattle|crop|orchard|market vendor)\b/i },
+  { niche: 'small towns', bridge: 'what a town loses when its main street businesses close without a buyer',
+    q: ['"small town" canada', '"my hometown"', '"main street" closing', '"downtown" storefronts empty', 'rural canada'],
+    match: /\b(small town|hometown|main street|downtown|rural|village|storefront)\b/i },
+  { niche: 'co-ops and employee ownership', bridge: 'employees or the community buying the business as a succession route',
+    q: ['"employee ownership"', '"worker co-op"', '"co-operative" business', '"employee-owned"', '"community owned"'],
+    match: /\b(employee[- ]own|co-?op|cooperative|worker[- ]own|community[- ]own)/i },
+  { niche: 'career changers', bridge: 'buying an existing business as the alternative to starting from zero',
+    q: ['"quit my job" to start', '"career change" 40', '"leave corporate"', '"second career"', '"laid off" start a business'],
+    match: /\b(quit my job|career change|second career|laid off|corporate|side hustle|burn(ed|t) out)\b/i },
+  { niche: 'working parents', bridge: 'building or owning a business around a young family (Matt\'s own life)',
+    q: ['"working parent" business', '"working dad"', '"mompreneur" OR "dadpreneur"', '"parental leave" business', '"daycare" small business'],
+    match: /\b(parent|dad|mom|mum|kids|daycare|parental leave|toddler)\b/i },
+  { niche: 'newcomers', bridge: 'newcomers to Canada as buyers and builders of businesses',
+    q: ['newcomer canada business', 'immigrant entrepreneur canada', '"new to canada" job'],
+    match: /\b(newcomer|immigrant|new to canada|permanent resident)\b/i },
+  { niche: 'hockey and Canadian life', bridge: 'the everyday businesses behind Canadian life: rinks, skate guys, snow removal',
+    q: ['"skate sharpening"', '"hockey parent"', '"snow removal" business', '"minor hockey"', 'rink canteen'],
+    match: /\b(skate|hockey|rink|snow ?(removal|plow|plough)|zamboni|tim hortons)\b/i },
+  { niche: 'personal finance', bridge: 'owning a cash-flowing business as a long-term plan, plainly and without hype',
+    q: ['"financial independence" canada', '"early retirement" canada', 'canadian personal finance', '"tfsa" business'],
+    match: /\b(financial independence|fire\b|early retirement|tfsa|rrsp|net worth|index fund)/i },
+];
 // Matt's lane: no politics. Skip anything that reads as a political thread.
-const POLITICS = /\b(election|elections|poilievre|carney|trudeau|trump|liberals?|conservatives?|ndp|bloc|maga|tariffs?|parliament|senate|congress|democrats?|republicans?|minister|premier|ford government|vote|voting|ballot|riding|caucus|israel|gaza|ukraine|russia|putin|iran)\b/i;
+const POLITICS = /\b(election|elections|poilievre|carney|trudeau|trump|liberals?|conservatives?|ndp|bloc|maga|tariffs?|parliament|senate|congress|democrats?|republicans?|minister|premier|governments?|housing crisis|ford government|vote|voting|ballot|riding|caucus|israel|gaza|ukraine|russia|putin|iran)\b/i;
 const isNoise = (handle, text) => /brid\.gy|news|digest|daily|bot\b/i.test(handle) || !text.trim() || /^https?:\/\/\S+$/.test(text.trim())
   || /(giveaway|promo code|discount code|link in bio|dm me for|crypto|nft|onlyfans|like,? follow|follow and share|seo\b|backlinks?|website development|classified ads|free calculators|grow your business|book a call|dm for)/i.test(text);
 // Selling to followers (new prints, shop links, sales) isn't a conversation: keep it out of the top.
 const PROMO = /(in my shop|available (now|in|from)|shop is (now )?(open|closed)|ko-?fi|etsy|link in|% off|sale ends|pre-?order|new stock|restock|commissions? (are )?open|check it out|go pick)/i;
 const TOPIC = /\b(customers?|clients?|employees?|staff|payroll|hiring|cash ?flow|rent|lease|landlord|margins?|suppliers?|succession|retir(e|ing|ement)|owner|ownership|small business(es)?|entrepreneurs?|founders?|startup|main street|downtown|storefront|inventory|bookkeep|accountant|bank loan|line of credit)\b/i;
+const ECON = /\b(business|shop|store|closing|closed|sold|sell(ing)?|buy(ing)?|bought|economy|jobs?|work(ers?)?|career|retir\w*|succession|own(er|ers|ership)?|apprentice\w*|wages?|prices?|costs?|money|income|hire|hiring|customers?|inherit\w*|take over|took over|next generation)\b/i;
+const NSFW = /\b(cock|dick|porn|nsfw|nude|horny|sex)\w*/i;
 const CANADA = /\b(canada|canadian|ontario|quebec|québec|alberta|manitoba|saskatchewan|nova scotia|new brunswick|newfoundland|pei|yukon|nunavut|northwest territories|bc\b|british columbia|toronto|montreal|vancouver|calgary|edmonton|ottawa|winnipeg|halifax|barrie|hamilton|kitchener|london ont|victoria|regina|saskatoon|sudbury|thunder bay|kingston|moncton|fredericton|st\.? john'?s|charlottetown|whitehorse|yellowknife|iqaluit)\b|🇨🇦/i;
 const OWNER = /\b(my|our) (small )?(business|shop|store|bakery|cafe|café|restaurant|salon|studio|company|clinic|garage|farm|practice)\b|\b(i|we) (own|run|started|opened|bought|sold|took over)\b/i;
 
@@ -60,13 +93,14 @@ try {
 
 // 2. Keyword search.
 const found = new Map();
-for (const q of QUERIES) {
+const jobs = [...QUERIES.map((q) => ({ q, niche: null })), ...NICHES.flatMap((n) => n.q.map((q) => ({ q, niche: n })))];
+for (const { q, niche } of jobs) {
   for (const sort of ['latest', 'top']) {
     try {
       // Hashtags go in the tag filter (a bare "#tag" query is rejected).
       const params = q.startsWith('#') ? { q: q.slice(1), tag: q.slice(1) } : { q };
       const { posts = [] } = await get('app.bsky.feed.searchPosts', { ...params, sort, since, limit: 40, lang: 'en' });
-      for (const p of posts) if (!found.has(p.uri)) found.set(p.uri, { p, via: q });
+      for (const p of posts) if (!found.has(p.uri)) found.set(p.uri, { p, via: q, niche });
     } catch (e) { console.error(`search ${q} (${sort}): ${e.message}`); }
   }
 }
@@ -82,14 +116,15 @@ for (let i = 0; i < dids.length; i += 25) {
 }
 
 const rows = [];
-for (const { p, via } of found.values()) {
+for (const { p, via, niche } of found.values()) {
   const text = p.record?.text ?? '';
   const handle = p.author.handle;
   const at = p.record?.createdAt ?? p.indexedAt;
   if (at < since || handle === 'mattparreira.bsky.social') continue;
-  if (POLITICS.test(text) || isNoise(handle, text)) continue;
+  if (POLITICS.test(text) || NSFW.test(text) || isNoise(handle, text)) continue;
   const promo = PROMO.test(text);
-  const topical = OWNER.test(text) || TOPIC.test(text);
+  // Adjacent posts must be in the niche *and* touch work or money; otherwise it's just someone's hometown memory.
+  const topical = OWNER.test(text) || TOPIC.test(text) || (niche && niche.match.test(text) && ECON.test(text));
   if (!topical) continue;
   const f = followers.get(p.author.did) ?? { n: 0, bio: '' };
   const ageH = (Date.now() - Date.parse(at)) / 3600e3;
@@ -104,12 +139,12 @@ for (const { p, via } of found.values()) {
   if (promo) score -= 5;
   score += Math.min(2, ((p.likeCount ?? 0) + 2 * (p.repostCount ?? 0)) / 10); // some traction, capped so it doesn't dominate
   const tier = f.n < 1000 ? 'small' : f.n < 10000 ? 'mid' : 'large';
-  rows.push({ score: Math.round(score * 10) / 10, tier, followers: f.n, author: handle, name: p.author.displayName ?? '', bio: f.bio,
+  rows.push({ niche: niche?.niche ?? null, bridge: niche?.bridge ?? null, score: Math.round(score * 10) / 10, tier, followers: f.n, author: handle, name: p.author.displayName ?? '', bio: f.bio,
     age_h: Math.round(ageH * 10) / 10, likes: p.likeCount ?? 0, replies, reposts: p.repostCount ?? 0, is_reply: !!p.record?.reply,
     via, uri: p.uri, url: `https://bsky.app/profile/${handle}/post/${p.uri.split('/').pop()}`, text });
 }
 rows.sort((a, b) => b.score - a.score);
 // Keep the mix: the best small-account conversations are never crowded out by big ones.
-const pick = (t, n) => rows.filter((r) => r.tier === t).slice(0, n);
-const out = { since, inbox, scanned: found.size, kept: rows.length, small: pick('small', 15), mid: pick('mid', 8), large: pick('large', 5) };
+const pick = (t, n) => rows.filter((r) => r.tier === t && !r.niche).slice(0, n);
+const out = { since, inbox, scanned: found.size, kept: rows.length, small: pick('small', 15), adjacent: rows.filter((r) => r.niche).slice(0, 12), mid: pick('mid', 8), large: pick('large', 5) };
 console.log(JSON.stringify(out, null, 1));
