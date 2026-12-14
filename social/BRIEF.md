@@ -286,6 +286,50 @@ need his real experience: don't invent it; ask for it in the summary instead and
   a format clearly leads (2+ posts, about 1.5× the others), use it up to twice this week, and drop the weakest format
   for a week. Say what you changed.
 
+## Reply scan (10 a.m. and 3 p.m. Toronto, every day; Matt, Dec. 14, 2026)
+
+A separate, short run, not part of the morning brief. It fires on its own schedule with the prompt "Run the reply scan".
+Do only this section; don't rebuild the brief. Replies are a priority: being early and useful in other people's
+conversations is how a 20K account reaches new people, and small accounts count as much as big ones.
+
+1. `git pull` this branch, then run `node social/reply-scan.mjs 6` (use `5` on the 3 p.m. run so it only covers
+   what's new). It reads Bluesky's public search, so nothing is posted. It prints JSON:
+   - `inbox`: replies to Matt's own posts from the last 3 days that he hasn't answered;
+   - `small` (under 1,000 followers), `mid` and `large`: keyword and hashtag finds, scored for a Canadian angle, an
+     owner talking about their own business, being early (few replies), freshness and a question asked. Selling
+     posts are pushed down.
+   If `api.bsky.app` is blocked, use the poster's discover call from "Matt's daily Bluesky set" with business
+   keywords instead, and say so in the summary.
+2. **Inbox first.** Draft an answer to every substantive reply to Matt: thank them by building on their point, or
+   ask one follow-up. A plain "thanks!"-style reply needs no answer; list it in the summary so Matt can like it in
+   the app.
+3. **Then 3 to 5 new conversations, at least half from small accounts.**
+   - Read each candidate yourself; the score only sorts. Pick real people talking about running, starting, buying,
+     selling or keeping a business, or about Canadian business.
+   - Skip ads and self-promotion, other people's sales posts, bots, rage threads, anything political, posts
+     about minors, and anyone Matt already replied to today.
+   - A good reply adds something:
+     - a practical point;
+     - a Canadian angle;
+     - a question that shows Matt read the post;
+     - congratulations with substance ("Thirty years is a lot of Saturday mornings. Who's taking it from here?").
+   - No links, no pitching, no "great post". Under 300 characters, Matt's voice (`social/bluesky-voice.md`).
+4. Queue each reply as a pending text post with the same insert as the daily set, with:
+   - `reply_to` set to the post's `uri`;
+   - `reply_context` holding author, likes, url and the text **exactly** as posted;
+   - category `reply`;
+   - source `social:<YYYY-MM-DD>/reply-scan-am` or `-pm`;
+   - `scheduled_for` now.
+   Never approve them.
+5. **Don't stack.** Before queuing, delete your own still-pending replies from this scan's earlier run that day if
+   their parent post is now over 12 hours old: a late reply reads oddly. Never touch posts in any other status.
+6. Finish with a 3-line summary:
+   - how many inbox answers and new replies are waiting;
+   - the best one, with its link;
+   - anything Matt should just like in the app.
+
+If a scan finds nothing worth replying to, queue nothing and say so. Weak replies cost more than none.
+
 ## Publish
 
 ```bash
