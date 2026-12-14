@@ -1,0 +1,10 @@
+{
+  "sample": true,
+  "asked": "I asked a café owner in a small Ontario town:",
+  "question": "What's the hardest part of running a business here?",
+  "guest": { "name": "Sample owner", "role": "Café owner", "place": "Small-town Ontario", "photo": "photo.jpg" },
+  "audio": "memo.mp3",
+  "pull": "You build a second business inside the first one.",
+  "pullMarked": "You build ==a second business== inside the first one.",
+  "consent": null
+}

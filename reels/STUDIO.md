@@ -62,3 +62,12 @@ signature, compare, reveal, decision); the full field list is at the top of `ree
   don't add up to their stated total or a timeline doesn't end at its stated time. A clock cutout with
   `hands: "1:05"` gets exact hands drawn on, so the face matches the copy.
 - Text marks: `*italic emphasis*`, `**bold**`, `==marker highlight==`.
+
+## Voice-memo reels (`reels/memo.mjs`)
+
+`node reels/memo.mjs content/memos/<slug>`. Turns an owner's phone voice memo into a 1080x1920 reel: a yellow question
+card, their photo and town with captions timed to their voice over a playing waveform, then the pull quote on a dark
+card. The first run transcribes with Gemini into `words.json` (timings within about a quarter second): correct every
+word against the audio before posting. `pull` must appear word for word in the memo, and a real memo needs `consent`.
+See `content/format-lab.md` for the format and the DM that asks for a memo. `content/memos/sample-cafe` is a labelled
+sample (fictional owner, AI voice): never post it.
