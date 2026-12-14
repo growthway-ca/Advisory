@@ -120,7 +120,7 @@ opens with a toy van hitting the table.
 | Week | Video 1 | Video 2 |
 | --- | --- | --- |
 | Jan 4 | Kitchen table: one street vs. three towns (episode A below) | Send 5 voice-memo DMs. Help me think: "What actually changes hands when you buy a business?" |
-| Jan 11 | The business behind the thing: the hockey skate (episode B below) | First real voice memo |
+| Jan 11 | The business behind the thing: the hockey skate, "Why is nobody just a skate sharpener?" (episode B below) | First real voice memo |
 | Jan 18 | Kitchen table: when three customers are half your revenue | The napkin: the $150K business |
 | Jan 25 | The business behind the thing: snow shovel (how a snow-removal business survives a dry winter) | Second voice memo |
 
@@ -178,39 +178,56 @@ editorial serif.
 **Sound:** read the voiceover from this sheet in one pass, then once more faster, and keep the better take. If the
 sentence about the drive home isn't obvious on screen, add "the drive home included."
 
-## Episode B: "How many skates to make a living?" (the business behind the thing, week of Jan 11)
+## Episode B: "Why is nobody just a skate sharpener?" (the business behind the thing, week of Jan 11)
 
-**The question:** "I paid someone to sharpen these. How many pairs would you need to sharpen to make a living doing
-this?"
+**What Matt told us (Dec 14, 2026):**
+- he paid $10;
+- other Barrie places charge $8 to $15;
+- his pair came back in 10 minutes;
+- the local rink season usually runs September to May;
+- almost every place that sharpens is a sports store; only one Barrie shop is a dedicated skate shop.
 
-**Facts to gather before filming** (nothing below is a fact yet):
-- `[VERIFY: what Matt actually paid for the sharpening]`;
-- `[VERIFY: 2–3 posted prices from Barrie-area shops or rinks, with the date checked]`;
-- `[VERIFY: minutes per pair, from a shop's own posted turnaround or a quick question to the person who did it]`;
-- `[VERIFY: a sharpening machine's price, from a supplier's public price list, if we show equipment cost]`.
+Don't name any shop unless it agrees.
 
-**Do the math on the napkin, with every assumption written on the page:**
-1. Price per pair (P), from the verified prices.
-2. Minutes per pair (M), including the line-up and the chat.
-3. Pairs per hour = 60 / M.
-4. Revenue per hour = P × (60 / M).
-5. The target: pick a plain, stated target ("say you want $60,000 a year before costs") and divide, giving pairs a
-   year → pairs a week.
-6. The Canadian twist: it's seasonal. Most of those pairs come in the months the rinks are open, so show the same
-   number squeezed into a shorter season (the season length is `[VERIFY: months, from local rink schedules]`).
+**The story the numbers tell:** the time isn't the problem, the customers are. So sharpening works best as the reason
+people walk into a sports store every couple of weeks, not as a business on its own.
+
+**The napkin.** Illustrative, revenue before any costs; write "Illustrative" on the page.
+
+| Line | Working | Result |
+| --- | --- | --- |
+| Price a pair | what I paid (range $8–15) | $10 |
+| Pairs an hour | 10 minutes each, back to back | 6 |
+| Revenue an hour, flat out | $10 × 6 | $60 |
+| Say you want $60,000 a year in sales | $60,000 ÷ $10 | 6,000 pairs |
+| Rink season, September to May | about 39 weeks | 39 weeks |
+| Pairs a week in season | 6,000 ÷ 39 | about 154 |
+| Hours of sharpening a week | 154 ÷ 6 | about 26 |
+| At $15 a pair | 4,000 pairs ÷ 39 | about 103 a week |
+
+The circle goes around **154 different skates every week**. Twenty-six hours is doable; 154 customers every week,
+bunched into Saturday mornings before games, is the hard part. And $60,000 is sales, before rent, the machine,
+insurance or anyone's wage.
 
 | Time | Shot | Voiceover |
 | --- | --- | --- |
-| 0–3 s | Close on the skate blade on the kitchen counter, a slow push in. | "I paid someone to sharpen these the other day." |
-| 3–7 s | The skate turns; the receipt (or a sticky note with the price) is set beside it. | "And now I can't stop wondering how many pairs you'd have to do to make a living." |
-| 7–25 s | Overhead napkin: the price, minutes a pair, pairs an hour, the target, pairs a week, written and circled. | Read the working, stating each assumption out loud. |
-| 25–33 s | The highlighter goes over the season months; the weekly number gets crossed out and rewritten, bigger. | "Except in Canada most of that happens while the rinks are open, so squeeze it into the season." |
-| 33–42 s | Back to the skate. A hand sets down a hockey card or puck beside it. | The insight: what the shop really sells (skill, being open on a Saturday morning before a game, being the place the whole team goes) and why the business usually sells more than sharpening. |
-| End | The editorial card: "What's an everyday business you've wondered about?" | — |
+| 0–3 s | Close on the skate blade on the kitchen counter, a slow push in. | "I paid ten bucks to get these sharpened. Took ten minutes." |
+| 3–7 s | The skate turns; a sticky note with "$10" goes down beside it. | "So naturally I wondered: could you make a living just doing this?" |
+| 7–22 s | Overhead napkin: $10, 6 an hour, $60 an hour, $60,000, 6,000 pairs, written and circled. | "Ten bucks, six pairs an hour if the line never stops. Say you want sixty thousand a year in sales. That's six thousand pairs." |
+| 22–30 s | The highlighter goes over "Sept–May"; "÷ 39 weeks" is written; 154 is circled hard. | "Rinks here run September to May. That's about a hundred and fifty-four pairs, every single week." |
+| 30–36 s | The pen taps "26 hours", then the circled 154. | "The hours are fine. Finding a hundred and fifty-four skates a week is not. Mostly Saturday mornings, before games." |
+| 36–46 s | Back to the skate. A roll of hockey tape and a puck are set beside it. | "Which is why almost every place in Barrie that sharpens skates is really a sports store. The ten-dollar sharpen is why you walk in. The tape, the stick and next year's skates are why they're still open." |
+| End | The editorial card: "Which everyday business near you is really a different business?" | — |
 
-**After filming:**
-- if a real shop helped with the numbers, ask before naming it;
-- otherwise keep it generic: "a local shop."
+**Notes:**
+- The 10 minutes is the turnaround Matt saw, used as the time for each pair. Say "about," and don't present it as
+  the industry figure.
+- The phrase "almost every place in Barrie" rests on Matt's local knowledge. Keep it to Barrie; don't generalize
+  to Canada without checking.
+- The Canadian twist is a long season with sharp peaks: the work arrives in a few hours before weekend games, not
+  evenly across the week.
+- Caption and Bluesky version: "Ten bucks a pair. To make $60K in sales you'd need about 154 pairs every week from
+  September to May. That's why the sharpener is usually a sports store."
 
 ## Asking an owner for a voice memo
 
