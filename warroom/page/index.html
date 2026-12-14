@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content war room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F2; --paper: #FFFFFF; --ink: #111111; --muted: #5d5a52; --line: #dedad0; --yellow: #FFD60A; --yellow-ink: #111;
+  --scout: #2f8f5b; --strategist: #2f5fb8; --producer: #e2574c; --host: #c99a00; --bad: #b3261e; --good: #1f7a45;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121212; --paper: #1c1c1c; --ink: #f1efe8; --muted: #a8a397; --line: #34322d; --yellow: #FFD60A;
+  --scout: #5cc38a; --strategist: #7aa3f0; --producer: #ff8a7f; --host: #FFD60A; --bad: #ff8a80; --good: #6fd39a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #121212; --paper: #1c1c1c; --ink: #f1efe8; --muted: #a8a397; --line: #34322d; --yellow: #FFD60A;
+  --scout: #5cc38a; --strategist: #7aa3f0; --producer: #ff8a7f; --host: #FFD60A; --bad: #ff8a80; --good: #6fd39a; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.15; margin: 0; }
+h1 { font-size: 1.6rem; font-weight: 900; }
+h2 { font-size: 1.25rem; font-weight: 700; }
+h3 { font-size: 1.02rem; font-weight: 700; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 8px; padding: .5rem .9rem; font-weight: 600; }
+button.go { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow-ink); }
+button:disabled { opacity: .5; cursor: default; }
+button.link { border: 0; background: none; padding: 0; text-decoration: underline; font-weight: 500; }
+input[type=text], input[type=email], input[type=password], textarea, select { width: 100%; padding: .55rem .7rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); }
+textarea { resize: vertical; }
+label { font-weight: 600; display: block; margin: .8rem 0 .25rem; }
+.hint { color: var(--muted); font-size: .88rem; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 16px; }
+header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 12px; }
+header.top p { margin: .1rem 0 0; color: var(--muted); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* the room */
+.stage { position: relative; border-radius: 14px; overflow: hidden; background: #2a2420; box-shadow: 0 0 0 1.5px var(--ink); }
+.stage canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+.bubble { position: absolute; transform: translate(var(--ax, -50%), -100%); max-width: 31%; background: #fffdf5; color: #111; font: 500 13px/1.25 "Pixelify Sans", monospace;
+  padding: 5px 8px; border: 2px solid #111; border-radius: 4px; box-shadow: 3px 3px 0 #111; pointer-events: none; animation: pop .18s steps(3) both; white-space: normal; text-align: center; font-variant-ligatures: none; }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -5px; border: 5px solid transparent; border-top-color: #111; }
+.bubble.fade { opacity: 0; transition: opacity .6s; }
+@keyframes pop { from { transform: translate(var(--ax, -50%), -80%) scale(.6); } to { transform: translate(var(--ax, -50%), -100%) scale(1); } }
+.bubble.l::after { left: 22%; } .bubble.r::after { left: 78%; }
+@media (max-width: 520px) { .bubble { font-size: 10.5px; padding: 3px 5px; max-width: 36%; } }
+.ticker { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; padding: 0; list-style: none; }
+.ticker li { font: 600 .78rem/1 Inter, sans-serif; padding: .4rem .55rem; border-radius: 999px; border: 1.5px solid var(--line); color: var(--muted); }
+.ticker li.now { border-color: var(--ink); color: var(--ink); background: var(--yellow); color: #111; }
+.ticker li.done { color: var(--ink); border-color: var(--ink); }
+.seats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.seat { border: 1.5px solid var(--line); border-radius: 10px; padding: .5rem .6rem; background: var(--paper); font-size: .85rem; }
+.seat b { display: block; }
+.seat .dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .35rem; vertical-align: 0; }
+.seat.off { opacity: .55; }
+@media (max-width: 420px) { .seats { grid-template-columns: 1fr; } }
+
+/* the panel */
+.panel { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 14px; padding: 16px; }
+.panel:not([hidden]) ~ .panel { margin-top: 16px; }
+.row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .9rem; }
+.checks { display: flex; gap: 1rem; flex-wrap: wrap; }
+.checks label { font-weight: 500; display: inline-flex; gap: .35rem; margin: 0; align-items: center; }
+.msg { margin-top: .6rem; font-size: .9rem; }
+.msg.err { color: var(--bad); }
+details { border-top: 1.5px solid var(--line); padding: .6rem 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; }
+summary .tag { font-weight: 500; color: var(--muted); }
+.turn { margin: .6rem 0 0 .2rem; padding-left: .7rem; border-left: 3px solid var(--line); }
+.turn h4 { margin: 0 0 .2rem; font-size: .9rem; }
+.turn .q { font-style: italic; color: var(--muted); }
+.idea { border: 1.5px solid var(--line); border-radius: 10px; padding: .55rem .7rem; margin: .45rem 0; }
+.idea.killed { opacity: .55; text-decoration: line-through; text-decoration-thickness: 1px; }
+.idea .id { font-weight: 800; margin-right: .3rem; }
+.idea p { margin: .2rem 0; font-size: .9rem; }
+.score { font-variant-numeric: tabular-nums; font-weight: 700; }
+.kill { color: var(--bad); font-weight: 700; }
+.keep { color: var(--good); font-weight: 700; }
+.pkg h2 { margin-bottom: .2rem; }
+.pkg .why { color: var(--muted); margin: 0 0 .6rem; }
+.pkg table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: .4rem 0 .8rem; }
+.pkg th, .pkg td { text-align: left; vertical-align: top; padding: .35rem .4rem; border-bottom: 1px solid var(--line); }
+.pkg th { font-weight: 600; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+.copybox { border: 1.5px solid var(--line); border-radius: 10px; padding: .6rem .7rem; margin: .4rem 0 .9rem; white-space: pre-wrap; font-size: .92rem; position: relative; }
+.copybox button { float: right; margin: 0 0 .3rem .5rem; padding: .2rem .55rem; font-size: .8rem; }
+.verify { background: color-mix(in srgb, var(--yellow) 22%, transparent); border-radius: 8px; padding: .5rem .7rem; }
+.check-pass { color: var(--good); font-weight: 700; }
+.check-fail { color: var(--bad); font-weight: 700; }
+.mono { font-variant-numeric: tabular-nums; }
+.sources { font-size: .82rem; color: var(--muted); word-break: break-word; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Content war room</h1>
+      <p>Three models pitch, tear each other's ideas apart, vote, and hand you one finished package.</p>
+    </div>
+    <div class="row" style="margin:0">
+      <select id="past" aria-label="Open an earlier session" class="hidden" style="width:auto;max-width:260px"></select>
+      <button id="signout" class="link hidden">Sign out</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section>
+      <div class="stage" id="stage"><canvas id="room" width="400" height="260" aria-label="The war room: three AI characters around a table, with a whiteboard of ideas"></canvas></div>
+      <ul class="ticker" id="ticker" aria-label="Steps"></ul>
+      <div class="seats" id="seats"></div>
+    </section>
+
+    <section>
+      <div class="panel" id="login" hidden>
+        <h2>Sign in</h2>
+        <p class="hint">Same login as the poster dashboard.</p>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="username">
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+        <div class="row"><button class="go" id="signin">Sign in</button></div>
+        <div class="msg err" id="loginmsg"></div>
+      </div>
+
+      <div class="panel" id="setup" hidden>
+        <h2>New session</h2>
+        <label for="goal">What should the room work on?</label>
+        <textarea id="goal" rows="3">Find the next Instagram reel for parreira.ca that Matt can film at home this week, plus its LinkedIn and Bluesky versions.</textarea>
+        <label for="seed">An idea of yours to test (optional)</label>
+        <textarea id="seed" rows="3" placeholder="Paste a rough idea. It goes on the board as H1 and gets the same cross-examination as theirs."></textarea>
+        <label>Platforms</label>
+        <div class="checks" id="plats">
+          <label><input type="checkbox" value="instagram" checked> Instagram</label>
+          <label><input type="checkbox" value="linkedin" checked> LinkedIn</label>
+          <label><input type="checkbox" value="bluesky" checked> Bluesky</label>
+        </div>
+        <div class="row"><button class="go" id="start">Open the room</button><span class="hint" id="costnote"></span></div>
+        <div class="msg err" id="setupmsg"></div>
+        <details style="margin-top:1rem">
+          <summary>House brief <span class="tag">(what every seat reads first)</span></summary>
+          <textarea id="house" rows="14" style="margin-top:.5rem"></textarea>
+          <div class="row"><button id="savehouse">Save the brief</button><span class="hint" id="housemsg"></span></div>
+        </details>
+      </div>
+
+      <div class="panel pkg" id="package" hidden></div>
+      <div class="panel" id="live" hidden>
+        <div style="display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;flex-wrap:wrap">
+          <h2 id="livegoal" style="font-size:1.05rem"></h2>
+          <span class="hint mono" id="livecost"></span>
+        </div>
+        <div class="msg" id="livemsg"></div>
+        <div class="row" id="liveactions"></div>
+        <div id="transcript" style="margin-top:.6rem"></div>
+      </div>
+
+    </section>
+  </div>
+</div>
+
+<script type="module">
+import * as core from "./core.js";
+
+const URL_ = "https://gacwxtcdzmxfvxqrrveb.supabase.co";
+const KEY = "sb_publishable_11ISE9lw3_UgP0yADxCDKQ_HtkufjkA"; // publishable key: safe in the browser, data is protected by row-level security
+const DEMO = new URLSearchParams(location.search).has("demo");
+const STALE_MS = 8 * 60 * 1000;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SEAT_COLOR = { scout: "--scout", strategist: "--strategist", producer: "--producer", host: "--host" };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PROVIDER = { gemini: "Gemini", openai: "ChatGPT", claude: "Claude" };
+
+let sb = null;
+let status = { seats: core.SEAT_IDS.map((s) => ({ seat: s, name: core.SEATS[s].name, provider: core.SEATS[s].provider, ready: false })), models: {} };
+let session = null;
+let turns = [];
+let running = false;
+
+// =====================================================================================================
+// The room: an original isometric pixel scene drawn on a 400x260 canvas and scaled up without smoothing.
+// =====================================================================================================
+const cv = $("#room"), g = cv.getContext("2d");
+g.imageSmoothingEnabled = false;
+const W = 400, H = 260, TW = 40, TH = 20, N = 8, OX = 200, OY = 70;
+const corner = (i, j) => [OX + (i - j) * TW / 2, OY + (i + j) * TH / 2];
+const rightWall = (u, v) => { const [x, y] = corner(u, 0); return [x, y - v]; };
+const leftWall = (u, v) => { const [x, y] = corner(0, u); return [x, y - v]; };
+const dark = () => document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+
+function poly(pts, fill) { g.fillStyle = fill; g.beginPath(); pts.forEach(([x, y], n) => n ? g.lineTo(Math.round(x), Math.round(y)) : g.moveTo(Math.round(x), Math.round(y))); g.closePath(); g.fill(); }
+function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
+
+// Sprites: 12 columns, one character per pixel, drawn at 2x.
+const BODY = [
+  "............", "............", "............", "...ssssss...", "...sesses...", "...ssssss...", "....ssss....",
+  "..cccccccc..", ".cccccccccc.", ".cccccccccc.", ".sccccccccs.", ".sccccccccs.", "..cccccccc..", "..pppppppp..", "..ppp..ppp..", "..ppp..ppp..", "..bbb..bbb..",
+];
+const HEADS = {
+  scout: ["....aaaa....", "...aaaaaa...", "...AAAAAA..."],            // knit toque with a band
+  strategist: ["............", "...hhhhhh...", "..hhhhhhhh.."],     // side-parted hair
+  producer: ["...hhhhhh...", "..hhhhhhhh.", "..hhhhhhhhh."],        // big curls
+};
+const EXTRA = {
+  scout: { 7: "..cccWWccc..", 8: ".ccccWWcccc." },                    // scarf
+  strategist: { 4: "..gesggesg..", 7: "..ccwwwwcc..", 8: ".cccwttwccc.", 9: ".ccccttcccc." }, // glasses, shirt and tie
+  producer: { 3: ".hssssssh...", 4: "aseesssesa..".slice(0, 12), 5: "a.ssssss.a..", 6: "a...ssss....", 10: ".sccWWWWccs.", 11: ".sccWWWWccs." }, // headset, clipboard
+};
+const PAL = {
+  scout: { s: "#e8b48f", e: "#1a1a1a", a: "#d94f3d", A: "#f5f0e6", c: "#3c8a5a", W: "#FFD60A", p: "#3b3a46", b: "#1d1b17", h: "#5b3a24" },
+  strategist: { s: "#c98c62", e: "#1a1a1a", h: "#2a211c", g: "#111", c: "#2f5fb8", w: "#f5f0e6", t: "#FFD60A", p: "#2c2c34", b: "#1d1b17" },
+  producer: { s: "#8d5a3b", e: "#1a1a1a", h: "#1e1612", a: "#2b2b2b", c: "#e2574c", W: "#f5f0e6", p: "#2f3e5c", b: "#1d1b17" },
+};
+function sprite(seat) {
+  const rows = BODY.slice(); HEADS[seat].forEach((r, n) => (rows[n] = r));
+  for (const [k, r] of Object.entries(EXTRA[seat])) rows[k] = r.padEnd(12, ".").slice(0, 12);
+  return rows;
+}
+const SPR = Object.fromEntries(core.SEAT_IDS.map((s) => [s, sprite(s)]));
+function drawSprite(seat, x, y, bob = 0) {
+  const rows = SPR[seat], pal = PAL[seat];
+  const x0 = Math.round(x - 12), y0 = Math.round(y - 34 + bob);
+  rows.forEach((r, ry) => { for (let rx = 0; rx < 12; rx++) { const c = pal[r[rx]]; if (c) rect(x0 + rx * 2, y0 + ry * 2, 2, 2, c); } });
+}
+
+// Seats around the table (screen positions of the feet).
+const TABLE = corner(4, 4);
+const SEAT_POS = {
+  scout: [TABLE[0] - 62, TABLE[1] + 2],
+  strategist: [TABLE[0], TABLE[1] - 22],
+  producer: [TABLE[0] + 62, TABLE[1] + 2],
+  host: [TABLE[0], TABLE[1] + 34],
+};
+const BOARD_SPOT = { scout: rightWall(2, 0), strategist: rightWall(4, 0), producer: rightWall(6, 0) };
+for (const k in BOARD_SPOT) { const [x, y] = BOARD_SPOT[k]; BOARD_SPOT[k] = [x - 14, y + 26]; }
+
+const actors = Object.fromEntries(core.SEAT_IDS.map((s) => [s, { seat: s, x: SEAT_POS[s][0], y: SEAT_POS[s][1], path: [], thinking: false, present: true }]));
+const notes = new Map();     // id -> { id, seat, slot, state: 'up'|'killed'|'win', fall: 0 }
+const sparks = [];
+let lampOn = false;
+
+function walk(seat, to, then) { const a = actors[seat]; a.path.push({ to, then }); }
+
+function drawRoom(t) {
+  const night = dark();
+  g.fillStyle = night ? "#0d0f14" : "#2a2420"; g.fillRect(0, 0, W, H);
+  // walls
+  const wallH = 78;
+  poly([corner(0, 0), corner(N, 0), rightWall(N, wallH), rightWall(0, wallH)], night ? "#3a3550" : "#efe6d2");
+  poly([corner(0, 0), corner(0, N), leftWall(N, wallH), leftWall(0, wallH)], night ? "#2f2b43" : "#e3d7bd");
+  poly([rightWall(0, wallH), rightWall(N, wallH), rightWall(N, wallH + 5), rightWall(0, wallH + 5)], night ? "#4a4466" : "#d4c6a6");
+  poly([leftWall(0, wallH), leftWall(N, wallH), leftWall(N, wallH + 5), leftWall(0, wallH + 5)], night ? "#3d3858" : "#c9b994");
+  // skirting
+  poly([corner(0, 0), corner(N, 0), rightWall(N, 4), rightWall(0, 4)], night ? "#221f30" : "#8c6a48");
+  poly([corner(0, 0), corner(0, N), leftWall(N, 4), leftWall(0, 4)], night ? "#1c1a28" : "#7a5c3e");
+  // floor: warm planks in a checker
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const c = (i + j) % 2 ? (night ? "#3b2f2a" : "#b98a5e") : (night ? "#342924" : "#ad7f55");
+    poly([corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)], c);
+  }
+  // rug under the table
+  poly([corner(2.3, 2.3), corner(5.7, 2.3), corner(5.7, 5.7), corner(2.3, 5.7)], night ? "#4b3d16" : "#FFD60A");
+  poly([corner(2.6, 2.6), corner(5.4, 2.6), corner(5.4, 5.4), corner(2.6, 5.4)], night ? "#3a3012" : "#f2c800");
+
+  // window on the left wall: day sky or night with stars
+  const win = [leftWall(1.2, 22), leftWall(3.4, 22), leftWall(3.4, 64), leftWall(1.2, 64)];
+  poly([leftWall(1.05, 19), leftWall(3.55, 19), leftWall(3.55, 67), leftWall(1.05, 67)], night ? "#18151f" : "#6b4c33");
+  poly(win, night ? "#141a33" : "#9fd3f0");
+  if (night) for (const [u, v] of [[1.5, 55], [2.2, 44], [2.9, 58], [3.1, 36], [1.8, 31]]) { const [x, y] = leftWall(u, v); rect(x, y, 1, 1, (Math.floor(t / 600 + u * 3) % 3) ? "#fff8c4" : "#8c8aa8"); }
+  else { for (const [u, v, w] of [[1.6, 52, 14], [2.6, 40, 18]]) { const [x, y] = leftWall(u, v); rect(x, y, w, 3, "#ffffff"); rect(x + 3, y - 2, w - 6, 2, "#ffffff"); } }
+  poly([leftWall(2.27, 22), leftWall(2.33, 22), leftWall(2.33, 64), leftWall(2.27, 64)], night ? "#18151f" : "#6b4c33");
+  // a framed poster on the left wall
+  poly([leftWall(4.6, 28), leftWall(6.4, 28), leftWall(6.4, 62), leftWall(4.6, 62)], "#111111");
+  poly([leftWall(4.75, 31), leftWall(6.25, 31), leftWall(6.25, 59), leftWall(4.75, 59)], "#FFD60A");
+  for (const [u, v, l] of [[4.95, 52, 1.0], [4.95, 46, 1.1], [4.95, 40, 0.7]]) poly([leftWall(u, v), leftWall(u + l, v), leftWall(u + l, v - 2.5), leftWall(u, v - 2.5)], "#111111");
+
+  // whiteboard on the right wall
+  poly([rightWall(0.7, 14), rightWall(7.3, 14), rightWall(7.3, 70), rightWall(0.7, 70)], night ? "#55607a" : "#8b97a8");
+  poly([rightWall(0.85, 17), rightWall(7.15, 17), rightWall(7.15, 67), rightWall(0.85, 67)], night ? "#d8dce6" : "#fbfcfd");
+  // column heads: a colour strip per seat
+  [["scout", 1.05], ["strategist", 3.05], ["producer", 5.05]].forEach(([s, u]) => poly([rightWall(u, 63), rightWall(u + 1.9, 63), rightWall(u + 1.9, 65), rightWall(u, 65)], PAL[s].c));
+  // marker tray
+  poly([rightWall(2.5, 14), rightWall(5.5, 14), rightWall(5.5, 11), rightWall(2.5, 11)], night ? "#3b4252" : "#6d7887");
+  // bin in the front-right corner
+  const bin = corner(7.3, 1.2);
+  rect(bin[0] - 7, bin[1] - 14, 14, 14, night ? "#596078" : "#59616f"); rect(bin[0] - 8, bin[1] - 15, 16, 3, night ? "#6c7490" : "#6e7786");
+  for (let k = 0; k < Math.min(binCount, 4); k++) rect(bin[0] - 6 + k * 3, bin[1] - 17 - (k % 2), 3, 3, "#f5f0e6");
+  // plant by the window wall
+  const pl = corner(0.55, 4.0); rect(pl[0] - 5, pl[1] - 10, 10, 10, "#a2512f");
+  for (const [dx, dy] of [[-6, -18], [0, -24], [5, -17], [-2, -14], [3, -21]]) rect(pl[0] + dx - 2, pl[1] + dy, 5, 6, night ? "#2f6b45" : "#3f9a5f");
+  // floor lamp that switches on when an idea is green-lit
+  const lp = corner(0.7, 7.1);
+  rect(lp[0] - 1, lp[1] - 46, 2, 46, "#222"); rect(lp[0] - 6, lp[1] - 2, 12, 2, "#222");
+  poly([[lp[0] - 8, lp[1] - 44], [lp[0] + 8, lp[1] - 44], [lp[0] + 5, lp[1] - 54], [lp[0] - 5, lp[1] - 54]], lampOn ? "#FFD60A" : (night ? "#4a4a4a" : "#d9d2c0"));
+  if (lampOn) { g.globalAlpha = .16 + .04 * Math.sin(t / 300); g.fillStyle = "#FFD60A"; g.beginPath(); g.ellipse(lp[0] + 14, lp[1] - 4, 26, 11, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
+}
+let binCount = 0;
+
+function notePos(n) {
+  // three columns of up to four notes, plus Matt's note in the middle top
+  const colU = { scout: 1.15, strategist: 3.15, producer: 5.15, host: 3.15 };
+  const row = n.seat === "host" ? 0 : n.slot;
+  const u = colU[n.seat] + (n.seat === "host" ? 0.95 : (row % 2) * 0.95);
+  const v = n.seat === "host" ? 58 : 58 - Math.floor(row / 2) * 15 - (row % 2 ? 4 : 0);
+  return { u, v };
+}
+function drawNotes(t) {
+  for (const n of notes.values()) {
+    if (n.hidden) continue;
+    const { u, v } = notePos(n);
+    const col = n.seat === "host" ? "#FFD60A" : { scout: "#bfe8cf", strategist: "#c7d8fb", producer: "#ffc9c2" }[n.seat];
+    if (n.state === "killed") {
+      n.fall = Math.min(1, n.fall + 0.02);
+      if (n.fall >= 1) { if (!n.binned) { n.binned = true; binCount++; } continue; }
+      const [sx, sy] = rightWall(u, v), bin = corner(7.3, 1.2);
+      const k = n.fall, x = sx + (bin[0] - sx) * k, y = sy + (bin[1] - 16 - sy) * k - Math.sin(k * Math.PI) * 30;
+      rect(x, y, 9, 8, col); rect(x + 2, y + 3, 5, 1, "#111"); continue;
+    }
+    poly([rightWall(u, v), rightWall(u + 0.8, v), rightWall(u + 0.8, v - 11), rightWall(u, v - 11)], col);
+    // scribbles
+    for (let k = 0; k < 3; k++) poly([rightWall(u + 0.12, v - 3 - k * 2.6), rightWall(u + 0.12 + (k === 2 ? 0.35 : 0.56), v - 3 - k * 2.6), rightWall(u + 0.12 + (k === 2 ? 0.35 : 0.56), v - 3.9 - k * 2.6), rightWall(u + 0.12, v - 3.9 - k * 2.6)], "#3b3b3b");
+    if (n.state === "win") {
+      const [x, y] = rightWall(u + 0.4, v + 2);
+      const s = Math.floor(t / 180) % 2;
+      rect(x - 1, y - 4 - s, 3, 9, "#FFD60A"); rect(x - 4, y - 1 - s, 9, 3, "#FFD60A"); rect(x, y - s, 1, 1, "#111");
+    }
+  }
+}
+
+function drawFurniture(t) {
+  const [cx, cy] = TABLE;
+  // host chair (Matt's), in front, always empty: he gets the result, not the job
+  const chair = (x, y, c, back) => { rect(x - 9, y - 10, 18, 6, c); rect(x - 8, y - 4, 2, 6, "#2b211a"); rect(x + 6, y - 4, 2, 6, "#2b211a"); if (back) rect(x - 9, y - 22, 18, 12, c); };
+  chair(SEAT_POS.strategist[0], SEAT_POS.strategist[1], "#6e4a32", true);
+  chair(SEAT_POS.scout[0], SEAT_POS.scout[1], "#6e4a32", true);
+  chair(SEAT_POS.producer[0], SEAT_POS.producer[1], "#6e4a32", true);
+  return () => {
+    // table top drawn after the back seat so it overlaps the strategist's legs
+    g.fillStyle = "#3d2a1d"; g.beginPath(); g.ellipse(cx, cy + 4, 46, 21, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#7a5233"; g.beginPath(); g.ellipse(cx, cy, 46, 21, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#8a6040"; g.beginPath(); g.ellipse(cx, cy - 1, 40, 17, 0, 0, Math.PI * 2); g.fill();
+    rect(cx - 3, cy + 18, 6, 12, "#3d2a1d");
+    // things on the table: papers, a coffee, the laptop
+    rect(cx - 26, cy - 6, 12, 8, "#f5f0e6"); rect(cx - 24, cy - 4, 8, 1, "#9a9a9a"); rect(cx - 24, cy - 1, 6, 1, "#9a9a9a");
+    rect(cx + 16, cy - 8, 5, 6, "#f5f0e6"); rect(cx + 17, cy - 9, 3, 1, "#7a4a2a");
+    rect(cx - 6, cy - 9, 14, 8, "#2b2b2b"); rect(cx - 5, cy - 8, 12, 6, running ? (Math.floor(t / 250) % 2 ? "#FFD60A" : "#e8c200") : "#4a4f5a"); rect(cx - 8, cy - 1, 18, 2, "#3b3b3b");
+    // Matt's chair in front, yellow, with his name card
+    chair(SEAT_POS.host[0], SEAT_POS.host[1], "#e0b800", false);
+    rect(SEAT_POS.host[0] - 9, SEAT_POS.host[1] - 4, 18, 8, "#FFD60A"); rect(SEAT_POS.host[0] - 9, SEAT_POS.host[1] + 4, 18, 2, "#c49d00");
+  };
+}
+
+function drawActors(t) {
+  const list = Object.values(actors).filter((a) => a.present).sort((a, b) => a.y - b.y);
+  return list.map((a) => () => {
+    const moving = a.path.length > 0;
+    const bob = moving ? (Math.floor(t / 120) % 2) : (Math.floor(t / 700 + a.x) % 2);
+    drawSprite(a.seat, a.x, a.y, -bob);
+    if (a.thinking && !moving) {
+      const k = Math.floor(t / 300) % 4;
+      for (let d = 0; d < 3; d++) rect(a.x - 7 + d * 6, a.y - 44, 3, 3, d < k ? "#FFD60A" : "rgba(255,255,255,.35)");
+    }
+    if (!status.seats.find((s) => s.seat === a.seat)?.ready && !DEMO) {
+      rect(a.x - 13, a.y - 50, 26, 9, "#111"); g.fillStyle = "#FFD60A"; g.font = "7px 'Pixelify Sans', monospace"; g.fillText("no key", a.x - 11, a.y - 43);
+    }
+  });
+}
+function step(a) {
+  if (!a.path.length) return;
+  const p = a.path[0]; const [tx, ty] = p.to; const dx = tx - a.x, dy = ty - a.y; const d = Math.hypot(dx, dy);
+  if (d < 1.6) { a.x = tx; a.y = ty; a.path.shift(); p.then?.(); return; }
+  a.x += dx / d * 1.6; a.y += dy / d * 1.6;
+}
+
+function drawSparks() {
+  for (let k = sparks.length - 1; k >= 0; k--) {
+    const s = sparks[k]; s.x += s.vx; s.y += s.vy; s.vy += 0.08; s.life--;
+    rect(s.x, s.y, 2, 2, s.c); if (s.life <= 0) sparks.splice(k, 1);
+  }
+}
+function burst(x, y) { for (let k = 0; k < 40; k++) sparks.push({ x, y, vx: (Math.random() - .5) * 3, vy: -Math.random() * 3 - .5, life: 50 + Math.random() * 30, c: ["#FFD60A", "#ffffff", "#e2574c", "#2f5fb8", "#3c8a5a"][k % 5] }); }
+
+function frame(t) {
+  for (const a of Object.values(actors)) step(a);
+  drawRoom(t);
+  drawNotes(t);
+  const top = drawFurniture(t);
+  const acts = drawActors(t);
+  // depth: anyone above the table line is drawn before it
+  const [, cy] = TABLE;
+  const behind = Object.values(actors).filter((a) => a.present && a.y < cy + 2).sort((a, b) => a.y - b.y);
+  const front = Object.values(actors).filter((a) => a.present && a.y >= cy + 2).sort((a, b) => a.y - b.y);
+  const byActor = new Map(Object.values(actors).filter((a) => a.present).sort((a, b) => a.y - b.y).map((a, n) => [a, acts[n]]));
+  behind.forEach((a) => byActor.get(a)());
+  top();
+  front.forEach((a) => byActor.get(a)());
+  drawSparks();
+  placeBubbles();
+  requestAnimationFrame(frame);
+}
+
+// Speech bubbles are DOM elements over the canvas, so the text stays sharp.
+const bubbles = new Map();
+// One speaker at a time, like dialogue in a game: lines queue up and each holds the floor for a moment.
+const lines = []; let talking = false;
+function say(seat, text) { if (!text) return; lines.push({ seat, text }); if (lines.length > 6) lines.splice(0, lines.length - 6); if (!talking) nextLine(); }
+function nextLine() {
+  const l = lines.shift(); if (!l) { talking = false; return; }
+  talking = true;
+  for (const b of bubbles.values()) b.el.remove(); bubbles.clear();
+  const el = document.createElement("div"); el.className = "bubble"; el.textContent = l.text; el.setAttribute("role", "status");
+  $("#stage").appendChild(el);
+  const b = { el, seat: l.seat }; bubbles.set(l.seat, b);
+  const ms = lines.length ? 2600 : 5200;
+  setTimeout(() => el.classList.add("fade"), ms); setTimeout(() => { el.remove(); if (bubbles.get(l.seat) === b) bubbles.delete(l.seat); nextLine(); }, ms + 450);
+}
+function placeBubbles() {
+  const r = cv.getBoundingClientRect(); const k = r.width / W;
+  for (const b of bubbles.values()) {
+    const a = actors[b.seat] ?? { x: SEAT_POS.host[0], y: SEAT_POS.host[1] - 10 };
+    const side = b.seat === "scout" ? "l" : b.seat === "producer" ? "r" : "";
+    b.el.classList.toggle("l", side === "l"); b.el.classList.toggle("r", side === "r");
+    b.el.style.setProperty("--ax", side === "l" ? "-22%" : side === "r" ? "-78%" : "-50%");
+    b.el.style.left = `${a.x * k}px`; b.el.style.top = `${(a.y - (b.seat === "strategist" ? 50 : 44)) * k}px`;
+  }
+}
+
+// =====================================================================================================
+// Turning database rows into room events
+// =====================================================================================================
+const seen = new Map(); // `${step}/${seat}` -> status
+function reactTo(turn, first) {
+  const key = `${turn.step}/${turn.seat}`; const prev = seen.get(key); seen.set(key, turn.status);
+  const a = actors[turn.seat];
+  if (a) a.thinking = turn.status === "running";
+  if (prev === turn.status) return;
+  const quiet = first; // replaying history: place things without the theatre
+  if (turn.status === "failed" && a && !quiet) say(turn.seat, "Something broke on my end.");
+  if (turn.status !== "done") return;
+  if (turn.step === "pitch") {
+    (turn.data?.ideas ?? []).forEach((i, n) => notes.set(i.id, { id: i.id, seat: turn.seat, slot: n, state: "up", fall: 0 }));
+    if (!quiet && a) { const home = SEAT_POS[turn.seat]; for (const n of notes.values()) if (n.seat === turn.seat) n.hidden = true;
+      walk(turn.seat, BOARD_SPOT[turn.seat], () => { for (const n of notes.values()) if (n.seat === turn.seat) n.hidden = false; say(turn.seat, turn.quip); });
+      walk(turn.seat, home); }
+  } else if (!quiet) say(turn.seat, turn.quip);
+  if (turn.step === "revise") for (const i of turn.data?.ideas ?? []) if (i.action === "killed" && notes.has(i.id)) { const n = notes.get(i.id); if (quiet) { n.state = "killed"; n.fall = 1; n.binned = true; binCount++; } else setTimeout(() => (n.state = "killed"), 900); }
+}
+function applyWinner(quiet) {
+  const w = core.winner(turns.filter((t) => t.status === "done"));
+  if (!w || !notes.has(w.id) || notes.get(w.id).state === "win") return;
+  notes.get(w.id).state = "win"; lampOn = true;
+  if (!quiet) { const { u, v } = notePos(notes.get(w.id)); const [x, y] = rightWall(u + 0.4, v - 5); burst(x, y); }
+}
+function syncRoom(first = false) {
+  const done = withSeed(turns);
+  if (session?.seed && !notes.has("H1") && done.some((t) => t.step === "pitch" && t.status === "done")) notes.set("H1", { id: "H1", seat: "host", slot: 0, state: "up", fall: 0 });
+  for (const t of turns) reactTo(t, first);
+  if (turns.some((t) => t.step === "vote" && t.status === "done") && core.STEP_IDS.every((s) => s !== "vote" || stepDone("vote"))) applyWinner(first);
+  // H1 killed by its owner
+  const rev = turns.find((t) => t.step === "revise" && t.data?.ideas?.some((i) => i.id === "H1" && i.action === "killed"));
+  if (rev && notes.get("H1")?.state === "up") { const n = notes.get("H1"); if (first) { n.state = "killed"; n.fall = 1; n.binned = true; binCount++; } else n.state = "killed"; }
+}
+function resetRoom() {
+  notes.clear(); seen.clear(); binCount = 0; lampOn = false; sparks.length = 0;
+  for (const s of core.SEAT_IDS) { const a = actors[s]; a.x = SEAT_POS[s][0]; a.y = SEAT_POS[s][1]; a.path = []; a.thinking = false; }
+  for (const b of bubbles.values()) b.el.remove(); bubbles.clear(); lines.length = 0;
+}
+
+// =====================================================================================================
+// Data helpers
+// =====================================================================================================
+function withSeed(list) {
+  const done = list.filter((t) => t.status === "done").map((t) => ({ ...t }));
+  if (session?.seed && done.some((t) => t.step === "pitch")) done.unshift({ step: "pitch", seat: "host", status: "done", data: { ideas: [core.seedIdea(session.seed)] } });
+  return done;
+}
+const readySeats = () => DEMO ? core.SEAT_IDS : status.seats.filter((s) => s.ready).map((s) => s.seat);
+function seatsForStep(step) {
+  if (step === "final" && signoffClean()) return [];
+  return core.seatsFor(step, session?.seats ? core.SEAT_IDS.filter((s) => session.seats[s]) : readySeats());
+}
+function signoffClean() {
+  const so = turns.filter((t) => t.step === "signoff");
+  return so.length > 0 && so.every((t) => t.status === "done" && t.data?.approve && !(t.data?.must_fix ?? []).length);
+}
+const turnOf = (step, seat) => turns.find((t) => t.step === step && t.seat === seat);
+const isStale = (t) => t?.status === "running" && Date.now() - new Date(t.created_at).getTime() > STALE_MS;
+function stepDone(step) { const seats = seatsForStep(step); return seats.every((s) => turnOf(step, s)?.status === "done"); }
+function currentStep() { return core.STEP_IDS.find((s) => !stepDone(s)) ?? null; }
+
+// =====================================================================================================
+// Rendering the panel
+// =====================================================================================================
+function renderTicker() {
+  const cur = session ? currentStep() : null;
+  $("#ticker").innerHTML = core.STEPS.map((s) => {
+    const skipped = s.id === "final" && signoffClean();
+    const cls = session && (stepDone(s.id) || skipped) ? "done" : s.id === cur && session ? "now" : "";
+    return `<li class="${cls}" title="${esc(s.blurb)}">${esc(s.name)}${skipped ? " (not needed)" : ""}</li>`;
+  }).join("");
+}
+function renderSeats() {
+  $("#seats").innerHTML = status.seats.map((s) => {
+    const model = status.models?.[s.provider];
+    const live = DEMO || s.ready;
+    return `<div class="seat ${live ? "" : "off"}"><b><span class="dot" style="background:var(${SEAT_COLOR[s.seat]})"></span>${esc(s.name)}</b>${esc(PROVIDER[s.provider])}${live ? (model ? ` · <span class="hint">${esc(model)}</span>` : "") : ` · <span class="hint">no key yet</span>`}</div>`;
+  }).join("");
+}
+const seatName = (s) => s === "host" ? "Matt" : core.SEATS[s]?.name ?? s;
+
+function ideaHTML(i, sc) {
+  const s = sc?.[i.id];
+  const ev = (i.evidence ?? []).filter((e) => e?.claim).map((e) => `<li>${esc(e.claim)} <span class="sources">${/^https?:/.test(e.source ?? "") ? `<a href="${esc(e.source)}" target="_blank" rel="noopener">source</a>` : esc(e.source ?? "")}</span></li>`).join("");
+  return `<div class="idea ${i.status === "killed" ? "killed" : ""}">
+    <div><span class="id" style="color:var(${SEAT_COLOR[i.seat] ?? "--ink"})">${esc(i.id)}</span><b>${esc(i.title)}</b>${s ? ` · <span class="score">${s.avg.toFixed(1)}/${core.MAX_SCORE}</span>` : ""}${i.status ? ` · ${esc(i.status)}` : ""}</div>
+    ${i.hook ? `<p><b>Hook:</b> ${esc(i.hook)}</p>` : ""}
+    ${i.premise ? `<p>${esc(i.premise)}</p>` : ""}
+    ${i.turn ? `<p><b>Turn:</b> ${esc(i.turn)}</p>` : ""}
+    ${i.predicted_guess ? `<p class="hint"><b>Viewer's guess:</b> ${esc(i.predicted_guess)} · <b>Ending:</b> ${esc(i.ending)}</p>` : ""}
+    ${i.change_note ? `<p class="hint"><b>Changed:</b> ${esc(i.change_note)}</p>` : ""}
+    ${ev ? `<ul class="hint" style="margin:.2rem 0 0 1rem;padding:0">${ev}</ul>` : ""}
+  </div>`;
+}
+function turnBody(t, sc) {
+  const d = t.data ?? {};
+  if (t.status === "running") return `<p class="hint">${isStale(t) ? "This seat has gone quiet for too long." : "Thinking…"}</p>`;
+  if (t.status === "failed") return `<p class="kill">Failed: ${esc(t.error)}</p>`;
+  if (t.step === "pitch") return (d.ideas ?? []).map((i) => ideaHTML(i)).join("");
+  if (t.step === "critique") return (d.reviews ?? []).map((r) => {
+    const total = Object.keys(core.CHECKS).reduce((a, k) => a + (Number(r.checks?.[k]) || 0), 0);
+    return `<div class="idea"><span class="id">${esc(r.id)}</span><span class="${r.verdict === "kill" ? "kill" : r.verdict === "keep" ? "keep" : ""}">${esc(r.verdict)}</span> · <span class="score">${total}/${core.MAX_SCORE}</span>
+      <p>${esc(r.biggest_problem)}</p>${r.viewer_guess ? `<p class="hint">Viewer would guess: ${esc(r.viewer_guess)}</p>` : ""}<p class="hint"><b>Fix:</b> ${esc(r.fix)}</p></div>`;
+  }).join("");
+  if (t.step === "revise") return (d.ideas ?? []).map((i) => `<div class="idea ${i.action === "killed" ? "killed" : ""}"><span class="id">${esc(i.id)}</span><b>${esc(i.action)}</b>: ${esc(i.title ?? "")}<p class="hint">${esc(i.change_note ?? "")}</p></div>`).join("");
+  if (t.step === "vote") return `<p><b>Ranking:</b> ${(d.ranking ?? []).map(esc).join(" › ")}</p>${Object.entries(d.reasons ?? {}).map(([k, v]) => `<p class="hint"><b>${esc(k)}</b>: ${esc(v)}</p>`).join("")}${d.dissent ? `<p><b>Dissent:</b> ${esc(d.dissent)}</p>` : ""}`;
+  if (t.step === "signoff") return `<p class="${d.approve ? "keep" : "kill"}">${d.approve ? "Approved" : "Not approved"}</p>${(d.must_fix ?? []).map((m) => `<p>Must fix: ${esc(m)}</p>`).join("")}${(d.nice_to_have ?? []).map((m) => `<p class="hint">Nice to have: ${esc(m)}</p>`).join("")}`;
+  if (t.step === "final") return (d.fixes ?? []).map((m) => `<p>${esc(m)}</p>`).join("") || `<p class="hint">Package updated.</p>`;
+  if (t.step === "produce") return `<p>Package written: <b>${esc(d.package?.title)}</b> (below).</p>`;
+  return "";
+}
+function retryButton(t) { return (t.status === "failed" || isStale(t)) && !running ? ` <button class="link" data-retry="${esc(t.step)}/${esc(t.seat)}">Retry this seat</button>` : ""; }
+
+const userOpen = new Set(), userClosed = new Set();
+function renderTranscript() {
+  const sc = core.scores(withSeed(turns));
+  const cur = session?.status === "done" ? null : currentStep();
+  const html = core.STEPS.map((s) => {
+    const ts = turns.filter((t) => t.step === s.id);
+    if (!ts.length) return "";
+    let extra = "";
+    if (s.id === "critique") extra = `<p class="hint">Scores so far: ${Object.entries(sc).sort().map(([id, v]) => `${esc(id)} ${v.avg.toFixed(1)}`).join(" · ")}</p>`;
+    if (s.id === "vote" && stepDone("vote")) extra = `<p><b>Tally:</b> ${core.tally(withSeed(turns)).map((r) => `${esc(r.id)} ${r.points} pts`).join(" · ")}</p>`;
+    if (s.id === "pitch" && session?.seed) extra = ideaHTML(core.seedIdea(session.seed));
+    const isOpen = userOpen.has(s.id) || (s.id === cur && !userClosed.has(s.id));
+    return `<details data-step="${s.id}" ${isOpen ? "open" : ""}><summary>${esc(s.name)} <span class="tag">· ${ts.filter((t) => t.status === "done").length}/${ts.length} seats</span></summary>${extra}
+      ${ts.map((t) => `<div class="turn" style="border-color:var(${SEAT_COLOR[t.seat]})"><h4>${esc(seatName(t.seat))} <span class="hint">${esc(t.model ?? "")}</span>${retryButton(t)}</h4>${t.quip ? `<div class="q">“${esc(t.quip)}”</div>` : ""}${turnBody(t, sc)}
+      ${(t.sources ?? []).length ? `<details><summary class="hint">${t.sources.length} sources searched</summary><div class="sources">${t.sources.map((x) => `<div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title || x.url)}</a></div>`).join("")}</div></details>` : ""}</div>`).join("")}
+    </details>`;
+  }).join("");
+  $("#transcript").innerHTML = html || `<p class="hint">The room is getting settled.</p>`;
+  for (const d of document.querySelectorAll("#transcript > details")) d.querySelector("summary").onclick = () => {
+    const id = d.dataset.step; if (d.open) { userOpen.delete(id); userClosed.add(id); } else { userOpen.add(id); userClosed.delete(id); }
+  };
+  for (const b of document.querySelectorAll("[data-retry]")) b.onclick = () => { const [step, seat] = b.dataset.retry.split("/"); retry(step, seat); };
+}
+
+function copyBox(label, text, id) {
+  if (!text) return "";
+  return `<h3 style="margin-top:.6rem">${esc(label)}</h3><div class="copybox"><button data-copy="${id}">Copy</button><span id="${id}">${esc(text)}</span></div>`;
+}
+function renderPackage() {
+  const pkg = session?.result ?? core.lastPackage(turns);
+  const box = $("#package");
+  if (!pkg) { box.hidden = true; return; }
+  box.hidden = false;
+  const oc = pkg.obvious_ending_check ?? {};
+  const bsLen = [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(pkg.bluesky_post ?? "")].length;
+  box.innerHTML = `
+    <h2>${esc(pkg.title)}</h2>
+    <p class="why">${esc(pkg.format ?? "")}${pkg.filming_minutes ? ` · about ${esc(pkg.filming_minutes)} min to film` : ""}${pkg.idea_id ? ` · idea ${esc(pkg.idea_id)}` : ""}</p>
+    <p>${esc(pkg.why_this_won)}</p>
+    <p><b>Hook:</b> ${esc(pkg.hook)}</p>
+    <p><b>Obvious-ending check:</b> <span class="${oc.passes ? "check-pass" : "check-fail"}">${oc.passes ? "passes" : "fails"}</span><br>
+      <span class="hint">Viewer would guess: ${esc(oc.viewer_guess)}<br>Actual ending: ${esc(oc.actual_ending)}</span></p>
+    ${(pkg.verify ?? []).length ? `<div class="verify"><b>Check before filming</b><ul style="margin:.3rem 0 0 1rem;padding:0">${pkg.verify.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div>` : ""}
+    ${(pkg.script ?? []).length ? `<h3 style="margin-top:.9rem">Script</h3><div class="tablewrap"><table><thead><tr><th>Time</th><th>On screen</th><th>Matt says</th><th>Text</th></tr></thead><tbody>
+      ${pkg.script.map((r) => `<tr><td class="mono">${esc(r.t)}</td><td>${esc(r.visual)}</td><td>${esc(r.voice)}</td><td>${esc(r.on_screen)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    ${(pkg.shot_list ?? []).length ? `<h3>Shot list</h3><ol style="margin:.3rem 0 .8rem 1.1rem;padding:0">${pkg.shot_list.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
+    ${(pkg.props ?? []).length ? `<p><b>Props:</b> ${pkg.props.map(esc).join(", ")}</p>` : ""}
+    ${copyBox("Instagram caption", pkg.ig_caption, "c-ig")}
+    ${copyBox("LinkedIn post", pkg.linkedin_post, "c-li")}
+    ${copyBox(`Bluesky post (${bsLen}/300)`, pkg.bluesky_post, "c-bs")}
+    ${(pkg.risks ?? []).length ? `<h3>Risks the room flagged</h3><ul style="margin:.3rem 0 .8rem 1rem;padding:0">${pkg.risks.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+    ${(pkg.sources ?? []).length ? `<h3>Sources</h3><div class="sources">${pkg.sources.map((s) => `<div>${esc(s.claim)}: ${/^https?:/.test(s.url ?? "") ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : esc(s.url)}</div>`).join("")}</div>` : ""}
+    ${session?.status === "done" && !DEMO ? `<div class="row"><button id="sendbs" ${bsLen > 300 || /\[VERIFY/i.test(pkg.bluesky_post ?? "") ? "disabled" : ""}>Put the Bluesky post in the queue</button><span class="hint">It lands as pending; you still approve it in the dashboard.</span></div><div class="msg" id="sendmsg"></div>` : ""}`;
+  for (const b of box.querySelectorAll("[data-copy]")) b.onclick = async () => { try { await navigator.clipboard.writeText($("#" + b.dataset.copy).textContent); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); } catch { b.textContent = "Select and copy"; } };
+  const sb_ = $("#sendbs"); if (sb_) sb_.onclick = async () => { sb_.disabled = true; try { await fn("send", { session_id: session.id }); $("#sendmsg").textContent = "In the queue as pending."; } catch (e) { $("#sendmsg").textContent = e.message; $("#sendmsg").className = "msg err"; sb_.disabled = false; } };
+}
+function renderLive() {
+  if (!session) { $("#live").hidden = true; return; }
+  $("#live").hidden = false;
+  $("#livegoal").textContent = session.goal;
+  const cost = turns.reduce((a, t) => a + Number(t.cost_usd ?? 0), 0);
+  const toks = turns.reduce((a, t) => a + (t.tokens_in ?? 0) + (t.tokens_out ?? 0), 0);
+  $("#livecost").textContent = DEMO ? "demo" : `Claude $${cost.toFixed(2)} · ${Math.round(toks / 1000)}K tokens all seats`;
+  const cur = currentStep();
+  const acts = $("#liveactions");
+  const failed = turns.some((t) => t.status === "failed" || isStale(t));
+  if (DEMO) acts.innerHTML = `<button id="replay">Replay the demo</button><span class="hint">A recorded test round. Gemini played all three seats, so it's not what ChatGPT or Claude would say.</span>`;
+  else if (session.status === "done") acts.innerHTML = `<button id="newone" class="go">New session</button>`;
+  else if (running) acts.innerHTML = `<span class="hint">The room is working${cur ? `: ${esc(core.STEPS.find((s) => s.id === cur)?.name)}` : ""}. You can leave this tab open or come back later and press Continue.</span>`;
+  else acts.innerHTML = `<button class="go" id="cont">${failed ? "Retry and continue" : "Continue"}</button><button id="newone">New session</button>`;
+  $("#cont") && ($("#cont").onclick = () => drive());
+  $("#newone") && ($("#newone").onclick = () => { session = null; turns = []; resetRoom(); history.replaceState(null, "", location.pathname); showSetup(); });
+  $("#replay") && ($("#replay").onclick = () => demo());
+}
+function renderAll() { renderTicker(); renderSeats(); renderLive(); renderTranscript(); renderPackage(); }
+
+// =====================================================================================================
+// Backend
+// =====================================================================================================
+async function fn(action, body = {}) {
+  const { data: { session: s } } = await sb.auth.getSession();
+  const r = await fetch(`${URL_}/functions/v1/warroom`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${s.access_token}`, apikey: KEY }, body: JSON.stringify({ action, ...body }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error ?? r.statusText);
+  return j;
+}
+async function loadTurns() {
+  const { data, error } = await sb.from("warroom_turns").select("id,step,seat,model,status,quip,data,sources,tokens_in,tokens_out,cost_usd,error,created_at,finished_at").eq("session_id", session.id).order("id");
+  if (error) throw error;
+  turns = data ?? [];
+}
+async function loadSession(id) {
+  const { data } = await sb.from("warroom_sessions").select("*").eq("id", id).single();
+  session = data;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Runs the steps in order; each seat is its own background call on the server, and the page polls for results.
+async function drive() {
+  if (running || !session) return;
+  running = true; renderLive();
+  try {
+    for (const step of core.STEP_IDS) {
+      await loadTurns(); syncRoom(); renderAll();
+      const seats = seatsForStep(step);
+      if (!seats.length) continue;
+      for (const seat of seats) {
+        const t = turnOf(step, seat);
+        if (!t || t.status === "failed" || isStale(t)) await fn("turn", { session_id: session.id, step, seat });
+      }
+      while (true) {
+        await sleep(2500);
+        await loadTurns(); syncRoom(); renderAll();
+        const st = seats.map((s) => turnOf(step, s));
+        if (st.every((t) => t?.status === "done")) break;
+        if (st.every((t) => t && (t.status !== "running" || isStale(t)))) {
+          $("#livemsg").textContent = "A seat failed. Retry it, or press Continue to try again."; $("#livemsg").className = "msg err";
+          running = false; renderAll(); return;
+        }
+      }
+      $("#livemsg").textContent = "";
+    }
+    await fn("finish", { session_id: session.id });
+    await loadSession(session.id); await loadTurns(); syncRoom(); renderAll(); listPast();
+  } catch (e) {
+    $("#livemsg").textContent = e.message; $("#livemsg").className = "msg err";
+  } finally { running = false; renderAll(); }
+}
+async function retry(step, seat) {
+  try { await fn("turn", { session_id: session.id, step, seat }); await loadTurns(); renderAll(); drive(); } catch (e) { $("#livemsg").textContent = e.message; }
+}
+
+async function listPast() {
+  const { data } = await sb.from("warroom_sessions").select("id,goal,status,created_at,result").order("created_at", { ascending: false }).limit(30);
+  const sel = $("#past");
+  sel.classList.toggle("hidden", !(data ?? []).length);
+  sel.innerHTML = `<option value="">Earlier sessions</option>` + (data ?? []).map((s) => `<option value="${s.id}" ${s.id === session?.id ? "selected" : ""}>${esc(new Date(s.created_at).toLocaleDateString("en-CA", { month: "short", day: "numeric" }))} · ${esc(s.result?.title ?? s.goal).slice(0, 60)}${s.status === "done" ? "" : " (unfinished)"}</option>`).join("");
+  sel.onchange = () => sel.value && open(sel.value);
+}
+async function open(id) {
+  resetRoom(); await loadSession(id); await loadTurns();
+  history.replaceState(null, "", `?s=${id}`);
+  $("#setup").hidden = true; syncRoom(true); renderAll();
+}
+async function showSetup() {
+  $("#setup").hidden = false; $("#live").hidden = true; $("#package").hidden = true; renderTicker();
+  const { data } = await sb.from("warroom_docs").select("body").eq("key", "house").maybeSingle();
+  $("#house").value = data?.body ?? "";
+  const n = readySeats().length;
+  $("#costnote").textContent = n ? `${n} of 3 seats ready. A full session is roughly 18 model calls.` : "";
+  $("#start").disabled = !n;
+  if (!n) { $("#setupmsg").textContent = "No seat has an API key yet. Add them as Edge Function secrets in Supabase (see the README)."; }
+}
+
+async function boot() {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm");
+  sb = createClient(URL_, KEY);
+  const { data: { session: auth } } = await sb.auth.getSession();
+  if (!auth) { $("#login").hidden = false; return; }
+  $("#signout").classList.remove("hidden");
+  const { data: isAdmin } = await sb.rpc("is_admin");
+  if (!isAdmin) { $("#login").hidden = false; $("#loginmsg").textContent = "This login isn't on the admin list."; return; }
+  $("#login").hidden = true;
+  try { status = { ...status, ...(await fn("status")) }; } catch (e) { $("#setupmsg").textContent = e.message; }
+  renderSeats();
+  for (const s of core.SEAT_IDS) actors[s].present = true;
+  await listPast();
+  const id = new URLSearchParams(location.search).get("s");
+  if (id) { await open(id); if (session && session.status !== "done") drive(); }
+  else showSetup();
+}
+
+$("#signin").onclick = async () => {
+  const { error } = await sb.auth.signInWithPassword({ email: $("#email").value.trim(), password: $("#password").value });
+  $("#loginmsg").textContent = error ? error.message : ""; if (!error) boot();
+};
+$("#signout").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+$("#start").onclick = async () => {
+  $("#setupmsg").textContent = ""; $("#start").disabled = true;
+  try {
+    const platforms = [...document.querySelectorAll("#plats input:checked")].map((x) => x.value);
+    const { session: s } = await fn("create", { goal: $("#goal").value, seed: $("#seed").value, platforms });
+    session = s; turns = []; resetRoom();
+    history.replaceState(null, "", `?s=${s.id}`);
+    $("#setup").hidden = true; renderAll(); listPast();
+    for (const seat of core.SEAT_IDS) if (readySeats().includes(seat)) say(seat, ["Right, what are we making?", "Coffee's on. Let's go.", "I'll keep us honest."][core.SEAT_IDS.indexOf(seat)]);
+    drive();
+  } catch (e) { $("#setupmsg").textContent = e.message; } finally { $("#start").disabled = false; }
+};
+$("#savehouse").onclick = async () => {
+  const { error } = await sb.from("warroom_docs").upsert({ key: "house", body: $("#house").value, updated_at: new Date().toISOString() });
+  $("#housemsg").textContent = error ? error.message : "Saved. The next session reads it.";
+};
+
+// Demo: replays a recorded session (demo.json) without signing in.
+async function demo() {
+  resetRoom();
+  const rec = await (await fetch("demo.json")).json();
+  session = { ...rec.session, status: "running" }; turns = []; renderAll();
+  for (const step of core.STEP_IDS) {
+    const ts = rec.turns.filter((t) => t.step === step);
+    if (!ts.length) continue;
+    for (const t of ts) turns.push({ ...t, status: "running", data: null, quip: null, created_at: new Date().toISOString() });
+    syncRoom(); renderAll(); await sleep(1800);
+    for (const t of ts) { Object.assign(turnOf(step, t.seat), { ...t, status: "done" }); syncRoom(); renderAll(); await sleep(step === "pitch" ? 2600 : 1400); }
+    await sleep(1200);
+  }
+  session = { ...session, status: "done", result: rec.package }; syncRoom(); renderAll();
+}
+
+renderTicker(); renderSeats();
+requestAnimationFrame(frame);
+if (DEMO) { $("#login").hidden = true; demo(); } else boot();
+</script>
+</body>
+</html>
