@@ -1,0 +1,21 @@
+{
+  "slug": "2026-12-15-project-catch-the-bots-sales-pitch",
+  "caption": "Free lesson: Catch the Bot’s Sales Pitch (Grade 5 Language, media literacy). 🥣\n\nThe teacher asks a chatbot, on the projector, to write three short ads for one made-up cereal: one for kids, one for parents, one for grandparents. Groups highlight every persuasive trick (exaggeration, \"everyone has one,\" emotional words, \"limited time\"), say who each ad is talking to, and name what it leaves out. Then every student writes and draws an honest ad by hand.\n\nWhy it works for AI literacy: students watch an AI change its message to fit whoever is listening, which is exactly what every ad, video and post they see does. Grade 5s never touch the chatbot; the teacher runs it.\n\nOntario Grade 5 Language A2.4 and A2.5 (digital media literacy). Teaching elsewhere? It fits any upper-elementary media literacy or persuasive writing unit.\n\nFull lesson, free: growthway.ca/projects (link in bio).\n\n👇 Which audience would your class pick for a fourth ad?",
+  "hashtags": ["#MediaLiteracy", "#AIliteracy", "#Grade5", "#OntarioEducation", "#Teachers", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Free lesson · Grade 5 Language", "text": "Catch the bot’s [[sales pitch]]", "sub": "One cereal. Three audiences. Every trick marked." },
+    { "type": "list", "title": "How it runs", "items": ["The teacher’s chatbot writes three ads", "Groups highlight every trick", "Who is it for? What’s missing?", "Students draw an honest ad by hand"] },
+    { "type": "scorecard", "title": "Example: the ad for kids", "rows": [
+      { "label": "“Every kid is eating it”", "status": "part", "note": "Bandwagon" },
+      { "label": "“Most fun in the universe”", "status": "part", "note": "Exaggeration" },
+      { "label": "Sugar, price, ingredients", "status": "no", "note": "Never mentioned" }
+    ], "source": "Example ad, labelled for class" },
+    { "type": "point", "lead": "What must stay human:", "text": "Spotting the tricks, and writing an [[honest ad]]" },
+    { "type": "point", "lead": "Close with:", "text": "What makes an ad [[fair?]]" },
+    { "type": "scorecard", "title": "Ontario curriculum", "rows": [
+      { "label": "A2.4 Techniques and audience impact", "status": "yes", "note": "Grade 5 Language" },
+      { "label": "A2.5 Audience and purpose", "status": "yes", "note": "Grade 5 Language" }
+    ], "source": "Grade 5 Language, Strand A2" },
+    { "type": "outro" }
+  ]
+}
