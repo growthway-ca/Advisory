@@ -1,5 +1,5 @@
 import { robotVertical } from './robot-vertical.mjs';
-import { civicVertical, defendVertical, missionVertical, recommenderVertical, sortingVertical } from './handcuts.mjs';
+import { civicVertical, defendVertical, missionVertical, recommenderVertical, salesPitchVertical, sortingVertical } from './handcuts.mjs';
 
 // Lesson content for the explainer template (lesson.mjs). Curriculum quotes are word for word from the Ontario
 // Ministry site (ellipses mark cuts); [[...]] highlights a phrase. Demo scenes are illustrations of how the lesson
@@ -85,6 +85,42 @@ const ROBOT_FIX = {
 };
 
 export const LESSONS = {
+  'catch-the-bots-sales-pitch': {
+    vertical: salesPitchVertical,
+    vhook: "Grade 5s catch an AI's <em>sales pitch</em>", shareTo: "Grade 5 teacher",
+    vsteps: ["The teacher's chatbot writes three ads.", "Students name every trick.", "Then write an honest one by hand."],
+    tier: 'engage', glyph: 'language', mood: 'bright',
+    title: 'Catch the Bot’s Sales Pitch',
+    gradeText: 'Grade 5', subject: 'Language',
+    hook: 'The teacher asks a chatbot to sell a made-up cereal to three audiences. Students catch every trick.',
+    facts: ['60 to 75 min', 'Teacher’s chatbot', 'AI-productive'],
+    courseLine: 'Ontario Grade 5 Language · Digital media literacy',
+    expectations: [
+      { code: 'A2.4', course: 'Grade 5 Language', quote: 'demonstrate an understanding of the forms, conventions, and techniques of digital and media texts, [[consider the impact on the audience]], and apply this understanding when analyzing and creating texts' },
+      { code: 'A2.5', course: 'Grade 5 Language', quote: 'demonstrate an understanding of the interrelationships between the form, message, and context of texts, [[the intended audience, and the purpose for production]]' },
+    ],
+    goal: ['Students analyze how AI-written ads [[change their message for different audiences]],', 'then use those techniques honestly in an ad of their own.'],
+    time: '60 to 75 minutes', stepsTitle: 'The bot sells. Students see through it.',
+    steps: ['The teacher asks a chatbot for three ads.', 'Groups highlight every persuasive trick.', 'Who is it for? What does it leave out?', 'Each student draws an honest ad by hand.', 'The class writes one rule for fair ads.'],
+    demo: {
+      seconds: 16,
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
+        cap('Name the trick', 'Same cereal. Three pitches.', 'Then: what did every ad leave out?', 8),
+        `${exampleTag(P)}
+        <div class="msg a up" style="--d:.5s;max-width:100%"><b>Chatbot · ad for kids</b>Every kid is eating Glow-Crunch. The most fun breakfast in the universe!</div>
+        <div class="tbl">${[['Every kid is eating it', 'Bandwagon', 'q', '!'], ['Most fun in the universe', 'Exaggeration', 'q', '!'], ['Sugar? Price? Ingredients?', 'Never mentioned', 'n', '✗']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="paper rule up" style="--d:9s;font-size:${P ? 30 : 26}px">Class rule: a fair ad tells you what you need to decide.</div>`),
+    },
+    human: 'Spotting the techniques, [[deciding what each ad leaves out]], and writing an honest ad of their own.',
+    skills: ['Analysing media techniques', 'Identifying audience and purpose', 'Persuasive writing', 'Judging AI output'],
+    why: [
+      { b: 'Safe', s: 'The teacher runs the chatbot. Grade 5s judge what it makes; they never use it alone.' },
+      { b: 'Real', s: 'Kids meet persuasive media every day. Now they can name the tricks.' },
+      { b: 'Lasting', s: 'An AI will change its message to fit whoever is listening. So will every ad.' },
+    ],
+    evidence: { lead: 'Highlighted ads with every technique named, and a hand-drawn honest ad:', frame: 'The ad for <span class="fill">___</span> used <span class="fill">___</span>, and left out <span class="fill">___</span>.' },
+    css: DEMO_CSS,
+  },
   'debug-the-robot-teacher': {
     tier: 'learn', glyph: 'math', mood: 'bright',
     vhook: 'Teach Grade 4 coding &amp; AI literacy with <em>zero screens</em>', shareTo: 'Grade 4 teacher',

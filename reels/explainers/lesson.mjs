@@ -47,6 +47,7 @@ const GLYPH = {
   science: '<path d="M9.5 3.5h5M10.5 3.5v5.2L5.4 17.4A2 2 0 007.1 20.5h9.8a2 2 0 001.7-3.1l-5.1-8.7V3.5M7.6 14.5h8.8"/>',
   math: '<path d="M7.5 4v7M4 7.5h7M13.5 7.5h6.5M4.8 14.3l5.4 5.4M10.2 14.3l-5.4 5.4M13.5 17h6.5M16.75 14h.01M16.75 20h.01"/>',
   social: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"/>',
+  language: '<path d="M4 5.5h16v10H9l-5 4v-14zM8 9.5h8M8 12.5h5"/>',
   ai: '<path d="M12 3l2.2 6.3L20.5 11.5l-6.3 2.2L12 20l-2.2-6.3L3.5 11.5l6.3-2.2z"/>',
 };
 const icon = (size) => `<div class="appicon" style="--s:${size}px"><svg viewBox="0 0 24 24">${GLYPH[L.glyph]}</svg></div>`;

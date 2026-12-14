@@ -224,3 +224,46 @@ export function missionVertical(ctx) {
     outroScene(ctx, 'Grade 6 teacher'),
   ];
 }
+
+// ---------- #07 Catch the Bot's Sales Pitch (Grade 5) ----------
+export function salesPitchVertical(ctx) {
+  const { C } = ctx;
+  const n = 7, T = 1.35;
+  const ad = (aud, line, d, hi = '') => card(`<div class="chat2"><div class="who"><b>${ico('chat', 20, '#DCEAC9', 2)}</b>Ad for ${aud}</div><div class="msg" style="font-size:32px;line-height:1.3">${line}</div></div>`, { d, style: hi });
+  return [
+    hookScene(ctx, {
+      n, seconds: 4.2, kicker: 'Grade 5 Language · Media literacy', line1: 'Catch the bot’s', line2: 'sales pitch', sub: 'One cereal. Three audiences. Every trick marked.',
+      sfx: [[0.55, 'paper', 0.8], [T, 'hit', 1.0], [T + 0.05, 'click', 0.8]],
+      extra: `.sp .st{position:absolute;left:46px;right:46px}`,
+      stage: `<div class="punch sp" style="--t:${T}s;position:absolute;inset:0">
+        <div class="st ex" style="top:40px">Example product · Glow-Crunch cereal</div>
+        <div class="st" style="top:96px">${chat('Chatbot', '<span class="hl2" style="--d:' + (T - 0.25) + 's">Every kid</span> is eating Glow-Crunch. Get yours <span class="hl2" style="--d:' + (T - 0.1) + 's">before it’s gone!</span>', 0.05)}</div>
+        <div class="st" style="top:430px;display:flex;gap:14px;flex-wrap:wrap">${verdict('q', 'Bandwagon', T + 0.1)}${verdict('n', 'Urgency', T + 0.3)}</div>
+        ${hairlines(520, 300, T)}${bigWord('TRICK.', { x: 40, y: 720, t: T + 0.05, size: 190 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 5.6, lines: [['The teacher runs the chatbot.', 0.05], ['One made-up cereal.', 0.25], ['Three audiences.', 0.45, true]],
+      sfx: [[0.8, 'click', 0.6], [1.0, 'click', 0.5], [1.2, 'click', 0.5], [2.2, 'paper', 0.7]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example</div>
+        ${card(`<div style="padding:26px 30px;font:500 28px/1.5 Mono;color:#1F3D2C"><span style="color:#C4632A">&gt;</span> Write three short ads for Glow-Crunch cereal: one for kids, one for parents, one for grandparents.</div>`, { d: 0.7 })}
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">${['Kids', 'Parents', 'Grandparents'].map((a, i) => card(`<div style="padding:22px 10px;text-align:center;font:700 30px Jakarta;color:#1F3D2C">${a}</div>`, { d: 2.0 + i * 0.3 })).join('')}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 8.5, lines: [['Same cereal.', 0.05], ['Three different pitches.', 0.3, true]],
+      sfx: [[1.2, 'paper', 0.5], [2.8, 'paper', 0.5], [4.4, 'paper', 0.5], [5.4, 'swell', 0.4]],
+      visual: `<div class="ex fadein" style="--d:.6s">Example ads</div>
+        ${ad('kids', 'The <span class="hl2" style="--d:2s">most fun</span> breakfast in the universe!', 1.2)}
+        ${ad('parents', 'Packed with <span class="hl2" style="--d:3.6s">goodness</span> your family deserves.', 2.8)}
+        ${ad('grandparents', 'A taste of the <span class="hl2" style="--d:5.2s">good old days</span>.', 4.4, `box-shadow:inset 6px 0 0 ${C.copper},0 14px 34px -14px rgba(31,61,44,.22)`)}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 7, label: ['Persuasive techniques', 0.1], lines: [['Name every trick.', 0.2], ['Then: what’s missing?', 2.6, true]],
+      sfx: [[0.9, 'click', 0.8], [1.5, 'click', 0.8], [2.1, 'click', 0.8], [3.4, 'hit', 0.5], [4.4, 'chime', 0.6]],
+      visual: `${vrow({ t: '“Most fun in the universe”', s: 'Exaggeration', v: 'q', label: 'Trick', d: 0.8 }, C)}
+        ${vrow({ t: '“Goodness your family deserves”', s: 'Emotional words', v: 'q', label: 'Trick', d: 1.4 }, C)}
+        ${vrow({ t: 'Sugar? Price? Ingredients?', s: 'Never mentioned', v: 'n', label: 'Missing', d: 3.2, hi: true }, C)}`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 5 Language', codes: [['A2.4', 'consider the impact on the audience'], ['A2.5', 'the intended audience, and the purpose for production']], why: 'The bot writes the ads. Students <span class="hl2" style="--d:3s">see through</span> them, then write an honest one by hand.', truth: 'An AI will change its message to fit whoever is listening.' }),
+    outroScene(ctx, 'Grade 5 teacher'),
+  ];
+}
