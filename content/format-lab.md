@@ -1,104 +1,216 @@
 # Format lab: parreira.ca without a camera crew
 
-Started December 14, 2026. The constraint, in Matt's words: two young kids, winter, back to full-time work, one phone,
-no second shooter. No walking Dunlop Street with a mini mic going into businesses. The goal stays the same: show the
-most interesting people in Canada building, buying and keeping small businesses.
+Started December 14, 2026; merged with the second concept set and reviewed on December 14. The constraint, in Matt's
+words: two young kids, winter, back to full-time work, one phone, no second shooter. No walking Dunlop Street with a
+mini mic going into businesses. The goal stays the same: show the most interesting people in Canada building, buying
+and keeping small businesses, with a proud Canadian stance.
 
-So the rule for every format here: **Matt films at home in under 15 minutes, or doesn't film at all.** The guests do
-the talking from wherever they are, on their own phone, on their own time.
+The rule for every format: **Matt films at home after bedtime, batched, at most two hours a week, or doesn't film at
+all.** The owners do the talking from wherever they are, on their own phone, on their own time. The kids never appear
+on camera; their toys can.
 
-## What the research does and doesn't say
+Umbrella name for the video work: **Small Business. Small Scale.** Understanding Canadian business, one kitchen table
+at a time.
 
-The public writing on 2026 short-form formats is thin and mostly vendor blogs, so treat any numbers as directional.
-The one point most of it agrees on: talking heads still work, but the accounts that grow keep coming back to a few
-repeatable formats that aren't talking heads. Those are hands-only shots, screen recordings, point-of-view shots and
-voiceover over pictures. Long vertical "mini-documentaries" of 90 seconds to 3 minutes are also showing up.
+## The core set (January test)
 
-What's missing: no source names reliable emerging creators to learn from, and I won't make any up. **Best input from
-Matt:** save 10 to 15 reels from any niche (cooking, finance, design, parenting, sport) whose *format* you'd steal,
-in one Instagram collection, and send the links or screenshots. I'll take each one apart (hook, shot, pace, text,
-structure) and map it onto a parreira.ca episode.
+| Format | What it does | Matt's time | How often |
+| --- | --- | --- | --- |
+| 1. The kitchen table | Explains a business with toys, overhead | 45–60 min | Every 2 weeks |
+| 2. The business behind the thing | Starts from an object at home, works out the business behind it | 30–45 min + research | Every 2 weeks |
+| 3. One question, one voice memo | Puts real owners on screen without filming them | One DM; no filming | Every 2 weeks, once memos arrive |
+| 4. The napkin | Works one business question by hand on paper | 20–30 min | As a swap-in |
+| 5. Help me think through this | One unresolved thought, phone propped up, one take | 5–15 min | As a swap-in, mostly LinkedIn |
 
-## The formats
+The look carries through all of them: black, warm ivory and yellow; the editorial serif with a bold sans; real
+handwriting and a yellow highlighter; the sounds of pen, paper, coins and calculator; a static phone (overhead, close
+or eye level); curious, dry Canadian humour. Not every video needs a branded intro or a call to action. Sometimes it
+opens with a toy van hitting the table.
 
-Each one has its cost to Matt, what it's borrowed from, and a first episode.
+### 1. The kitchen table
+- **Shot:** the phone face down over the kitchen table, on a cheap overhead arm or two stacks of books and a ruler.
+  Only Matt's hands. He moves toys around to show the economics: toy vans, wooden blocks, play money, coins, sticky
+  notes, hockey cards, coffee cups. The voiceover is recorded afterward, at the table or in a closet for clean sound.
+- **Rules:** the numbers on screen match a worked example we've already checked, and every scenario is labelled
+  hypothetical. No brand gets named or favoured; household toys are just props.
+- **Episode ideas:**
+  - one street vs. three towns (route density);
+  - three customers holding half the revenue (wooden blocks);
+  - what a lease really costs (board-game houses);
+  - buying the assets vs. buying a working team (hockey cards).
 
-### 1. One question, one voice memo ✅ built
-- **Matt's cost:** one DM. No filming.
-- **Borrowed from:** podcast clips and voice-note culture: a real voice saying something unpolished beats a polished
-  narrator.
-- **How it works:** Matt asks an owner one question. They answer in a 30–60 second voice memo on their phone and
-  send a photo of their place (not of themselves, unless they want to). `node reels/memo.mjs <folder>` turns it into
-  a reel:
+### 2. The business behind the thing
+- **Shot:** one object from the house, held up or set on the counter, close on the phone. Then the working out on
+  paper or with the editorial cards. Close on the object again for the answer.
+- **The proud Canadian slot:** pick objects that lead to Canadian businesses and Canadian challenges.
+  - a hockey skate → skate sharpening;
+  - a snow shovel → snow removal in a dry winter;
+  - a work boot → the trades' succession problem;
+  - a coffee mug → why a busy café is hard to sell;
+  - a house key → what a locksmith sells.
+- **Rules:** every input is a real price Matt paid, a posted price, or an assumption labelled as one. Anything else is
+  `[VERIFY]` until it's sourced.
+
+### 3. One question, one voice memo ✅ built
+- **How:** Matt DMs an owner one question. They record 30–60 seconds on their phone and send a photo of their place.
+  `node reels/memo.mjs <folder>` builds the reel:
   1. a yellow question card;
-  2. their photo, name and town, with captions timed to their voice and a playing waveform;
-  3. the line worth keeping on a dark card, with an invite to send a memo.
-- **Why it fits the goal:** it features the people, not Matt, and every memo that arrives is the next post.
-- **Series:** weekly, same question to different owners across the country ("What's the hardest part of running a
-  business here?"), then a carousel of the best lines once there are six.
-- **Sample:** `content/memos/sample-cafe/` (fictional owner, AI voice, clearly labelled; never post it).
+  2. their photo, name and town, with captions timed to their voice;
+  3. their line worth keeping on a dark card, inviting the next memo.
+- **Why it's in the core:** it's the only format here that puts other owners on screen, and the people are the point.
+- **Sample:** `content/memos/sample-cafe/` (fictional owner, AI voice, labelled; never post it).
+- The ask and consent rules are below.
 
-### 2. The kitchen table (overhead hands)
-- **Matt's cost:** 10 minutes after bedtime.
-- **Borrowed from:** recipe accounts that only show hands, and stationery and journaling creators.
-- **Shot:** the phone face down over the kitchen table, held by a cheap overhead mount or two stacks of books and a
-  ruler. Only Matt's hands. He moves index cards, receipts, coins and a paper map to show how a business works,
-  then adds a voiceover afterward (or none, with the text on the cards).
-- **First episode:** "A snow-removal business on 12 index cards": one card per contract, spread across a paper map,
-  coins for the trucks.
-- **What I build:** card layouts to print, a shot list, captions.
+### 4. The napkin
+- **Shot:** overhead, a sheet of paper, a black pen, a yellow highlighter, coffee. Matt works one question by hand:
+  crossing out, circling, a short line at the end. People screenshot it.
+- **Example (illustrative, simplified, pre-tax):**
 
-### 3. Screen walk
-- **Matt's cost:** 15 minutes at the laptop.
-- **Borrowed from:** finance and tech explainers.
-- **Shot:** a screen recording with a voiceover, moving through something real: a public business-for-sale listing
-  (with no identifying details), a map of how far a rural business is from its nearest supplier, or a spreadsheet of
-  a route.
-- **First episode:** the distance problem. Draw the delivery area of a small-town business on a map.
-- **Check:** follow each map provider's attribution rules.
+  | Line | Amount |
+  | --- | --- |
+  | Owner earnings | $150,000 |
+  | Replace the owner with a manager | −$85,000 |
+  | Equipment reserve | −$15,000 |
+  | Loan payments | −$40,000 |
+  | **Left** | **$10,000** |
 
-### 4. Green screen over the evidence
-- **Matt's cost:** 10 minutes, phone on the counter.
-- **Borrowed from:** commentary and news-explainer creators.
-- **Shot:** Matt small in the bottom corner (the green-screen tool in Instagram's Edits app) over the thing he's
-  talking about: a StatCan chart, an owner's photo or a news headline. The evidence fills the frame, not his face.
-- **First episode:** a Canadian-business news story from the daily brief, the same day.
+  "Suddenly I'm a lot more interested in how many hours the current owner works." The words "Illustrative numbers"
+  go on the page.
 
-### 5. The object
-- **Matt's cost:** none. The guest sends photos.
-- **Borrowed from:** museum and "history of an object" accounts.
-- **How:** an owner photographs one object that tells their business's story: the first cheque, the oldest key, the
-  handwritten price list, the tool the founder used. They answer one voice memo about it.
-- **Output:** a carousel in the editorial engine, or a reel with format 1's audio.
-- **Series name idea:** "What's on the wall."
+### 5. Help me think through this
+- **Shot:** the phone propped on the counter, making coffee or folding laundry. One unresolved thought, the
+  counterargument, a genuine question. One take, no editing beyond captions. Mostly for LinkedIn.
+- **Rule:** about owners, workers and communities, not governments or parties. Frame "should towns fund
+  handovers?" as "what does a town lose when a good business closes for lack of a buyer?"
 
-### 6. Winter walk (point of view, no face)
-- **Matt's cost:** a walk he's already taking.
-- **Borrowed from:** city-walk and ambient channels.
-- **Shot:** the phone at chest height, walking his own street at dusk in the snow, storefronts from the sidewalk only.
-  Don't go inside, don't film staff or customers' faces, and don't name a business unless it agreed. The voiceover
-  is recorded later at home.
-- **First episode:** "Who's behind the counter in ten years?", the main-street post as a reel.
+## Optional extras (no setup needed, use when they fit)
+- **Green screen over the evidence:** Matt small in the corner (the green-screen tool in Instagram's Edits app) over a
+  StatCan chart or a headline from the daily brief.
+- **Winter walk:** chest-height storefronts from the sidewalk at dusk, voiceover later. Don't go inside, show no
+  faces, and name no business without its permission.
+- **Stitch and remix:** add the second question to a Canadian owner's own video where remixing is turned on, credit
+  them, and tell them first.
+- **The object, owner's edition:** an owner photographs one object that tells their story and answers a voice memo
+  about it.
 
-### 7. Stitch and remix other Canadian owners
-- **Matt's cost:** 5 minutes.
-- **Borrowed from:** reaction and duet culture.
-- **How:** owners already post about their businesses. Where remixing is turned on, add the "second question" to
-  their video, credit them, and send them a note first.
-- **Why:** it reaches their audience and puts them in the spotlight. It's the remote version of walking into their
-  shop.
+## Parked, and why
+- **I found a business for sale.** Reviewing real public listings: small-town listings are easy to identify, public
+  critique can hurt a real seller, and it sits awkwardly beside Matt's succession-contract role from January. Only
+  with a made-up composite listing, or with the seller's or broker's permission, and never as deal-sourcing.
+- **Building a buyer.** A year-long "could I buy a business?" journey. It puts Matt's job and finances in public a
+  month into leading VFC's succession lane, and it's buy-only. Check with VFC first; revisit in the spring.
+- **Two sides of the table.** Matt playing seller and buyer. Funny if perfect, cringe if slightly off; realistically
+  two hours, not 45 minutes. Revisit once the core formats are routine.
+- **Evidence board.** Already exists as the editorial carousel (the last-mechanic carousel). No separate series.
 
-### 8. The 20-second desk segment
-- **Matt's cost:** one take at 6 a.m. with coffee.
-- **Borrowed from:** creators who build a recurring segment more than a persona.
-- **Shot:** the one talking-head format that stays, kept short and named. "One business I'd buy this week," always
-  the same opening line, under 20 seconds, captions burned in, the editorial engine's slide as the cover. People
-  follow a segment more than a face.
+## Creators worth studying (checked December 14, 2026)
+- **Primate Economics:** economics explained with bananas and monkeys, about 700K followers across platforms. Steal: one
+  recurring physical metaphor.
+- **Jay Renshaw, The Chit Show:** a TikTok office mockumentary that started in May 2025, about 1.6M followers. Steal:
+  recurring situations people recognize.
+- **Betsy Lerner:** a former author, agent and editor reading her old diaries on TikTok, about 45K followers. Steal: a
+  physical document as the whole format.
+- Two names in the second concept set, Hannah Jurczak and Callia Chuang, couldn't be found. Don't cite them. The
+  mechanics still hold: an ongoing challenge with a measurable goal, and explaining the unfamiliar through something
+  familiar.
+- **Still the best input:** Matt saves 10 to 15 reels from any niche whose format he'd steal, and I take each one apart.
 
-### Built later, if the numbers say so
-- **Text thread:** a real DM exchange with an owner, posted with their permission, as animated message bubbles.
-- **Map story:** an animated map of how far a Canadian business is from its customers or suppliers, from OpenStreetMap
-  with attribution.
+## The four-week experiment
+
+| Week | Video 1 | Video 2 |
+| --- | --- | --- |
+| Jan 4 | Kitchen table: one street vs. three towns (episode A below) | Send 5 voice-memo DMs. Help me think: "What actually changes hands when you buy a business?" |
+| Jan 11 | The business behind the thing: the hockey skate (episode B below) | First real voice memo |
+| Jan 18 | Kitchen table: when three customers are half your revenue | The napkin: the $150K business |
+| Jan 25 | The business behind the thing: snow shovel (how a snow-removal business survives a dry winter) | Second voice memo |
+
+About half Canadian business, half buying and keeping.
+
+**Measure after week 4:**
+- share of each video watched;
+- shares and saves relative to views;
+- comments with substance;
+- profile visits;
+- conversations with real owners;
+- how long each one took to make;
+- **how much Matt enjoyed making it.** A format that performs and makes Sunday night a chore isn't worth keeping.
+
+Keep two formats, change one, drop the rest.
+
+## Episode A: "One street or three towns?" (kitchen table, week of Jan 4)
+
+The reel version of the routes carousel (`content/posts/2026-12-30-two-routes`). Same numbers, already checked:
+- six houses a day at $90 each, so $540;
+- 45 minutes a house;
+- route A: four nearby streets, 35 minutes driving, home at 1:05, $532 after fuel, about $105 an hour;
+- route B: three towns, 3 hours 10 minutes driving, home at 3:40, $506 after fuel, about $66 an hour;
+- fuel $8 vs. $34; other costs still apply.
+
+**Props:**
+- one toy van (any colour; yellow if there is one);
+- 12 small blocks or toy houses;
+- a sheet of paper with four short "streets" drawn on one half and three circles ("towns") spread across the other
+  half, or use the whole table;
+- coins: 6 loonies' worth for each route, or play money;
+- two sticky notes, "1:05" and "3:40";
+- a yellow highlighter.
+
+**Setup:** the phone overhead, about 60–70 cm above the table, so the frame covers roughly 50 × 90 cm. Turn on the
+grid in the camera app. Lamp light from one side, never overhead (it puts your phone's shadow in the frame). Mute the
+TV, and put the phone in airplane mode.
+
+| Time | Shot (overhead) | Voiceover (record after) |
+| --- | --- | --- |
+| 0–3 s | The van drops onto the table with a thud. | "Two window-cleaning routes. Same six houses' worth of work. One of them is a trap." |
+| 3–9 s | One hand places six houses tight together on the four streets. | "Route A: six houses on four streets near each other." |
+| 9–15 s | Six more houses go far apart, in the three towns. | "Route B: the same six jobs, spread over three towns." |
+| 15–20 s | Six coins slide beside each route; a sticky note says "$540" on both. | "Both bill five hundred and forty dollars." |
+| 20–30 s | The van drives route A in a few seconds, then route B, slowly, all the way around the table. Speed up B in the edit if it drags. | "Same work. One of them spends three hours and ten minutes on the road." |
+| 30–36 s | The "1:05" note lands on A, "3:40" on B. | "Start at eight. Route A is home at five past one. Route B, twenty to four." |
+| 36–44 s | A few coins come off each pile for fuel (less from A, more from B); write "$105/h" and "$66/h" on sticky notes. | "After fuel, A makes about a hundred and five an hour. B, sixty-six." |
+| 44–50 s | Hand pushes route A's houses even closer together; the van parks. | "When you buy a route business, don't just count the customers. Look at the map." |
+| End card | The editorial yellow card: "How far apart are your customers?" | (silence or one pen click) |
+
+**Edit:** captions burned in, about 50 seconds. Add the coin and van sounds if the phone mic missed them. The caption
+and Bluesky text reuse the carousel's. Cover: the van frame at 0–3 seconds with "One street or three towns?" in the
+editorial serif.
+
+**Sound:** read the voiceover from this sheet in one pass, then once more faster, and keep the better take. If the
+sentence about the drive home isn't obvious on screen, add "the drive home included."
+
+## Episode B: "How many skates to make a living?" (the business behind the thing, week of Jan 11)
+
+**The question:** "I paid someone to sharpen these. How many pairs would you need to sharpen to make a living doing
+this?"
+
+**Facts to gather before filming** (nothing below is a fact yet):
+- `[VERIFY: what Matt actually paid for the sharpening]`;
+- `[VERIFY: 2–3 posted prices from Barrie-area shops or rinks, with the date checked]`;
+- `[VERIFY: minutes per pair, from a shop's own posted turnaround or a quick question to the person who did it]`;
+- `[VERIFY: a sharpening machine's price, from a supplier's public price list, if we show equipment cost]`.
+
+**Do the math on the napkin, with every assumption written on the page:**
+1. Price per pair (P), from the verified prices.
+2. Minutes per pair (M), including the line-up and the chat.
+3. Pairs per hour = 60 / M.
+4. Revenue per hour = P × (60 / M).
+5. The target: pick a plain, stated target ("say you want $60,000 a year before costs") and divide, giving pairs a
+   year → pairs a week.
+6. The Canadian twist: it's seasonal. Most of those pairs come in the months the rinks are open, so show the same
+   number squeezed into a shorter season (the season length is `[VERIFY: months, from local rink schedules]`).
+
+| Time | Shot | Voiceover |
+| --- | --- | --- |
+| 0–3 s | Close on the skate blade on the kitchen counter, a slow push in. | "I paid someone to sharpen these the other day." |
+| 3–7 s | The skate turns; the receipt (or a sticky note with the price) is set beside it. | "And now I can't stop wondering how many pairs you'd have to do to make a living." |
+| 7–25 s | Overhead napkin: the price, minutes a pair, pairs an hour, the target, pairs a week, written and circled. | Read the working, stating each assumption out loud. |
+| 25–33 s | The highlighter goes over the season months; the weekly number gets crossed out and rewritten, bigger. | "Except in Canada most of that happens while the rinks are open, so squeeze it into the season." |
+| 33–42 s | Back to the skate. A hand sets down a hockey card or puck beside it. | The insight: what the shop really sells (skill, being open on a Saturday morning before a game, being the place the whole team goes) and why the business usually sells more than sharpening. |
+| End | The editorial card: "What's an everyday business you've wondered about?" | — |
+
+**After filming:**
+- if a real shop helped with the numbers, ask before naming it;
+- otherwise keep it generic: "a local shop."
 
 ## Asking an owner for a voice memo
 
@@ -119,18 +231,8 @@ refuses a real memo without it.
 - Real people only with their consent, and they see the cut before it posts.
 - Their words are quotes: correct `words.json` against the audio, and don't trim a memo in a way that changes what
   they meant.
-- No faces of staff, customers or kids without permission. Matt's kids stay out of frame.
+- No faces of staff, customers or kids without permission. Matt's kids stay out of frame; their toys don't.
+- Hypotheticals are labelled as hypotheticals on screen. Every real number has a source opened that week, or it's
+  `[VERIFY]`.
 - Same content rules as everything else: no invented stats or stories, vendor-agnostic, no politics, nothing about
   VFC, ISED or the succession contract.
-
-## The four-week experiment
-
-| Week | Try | Measure |
-| --- | --- | --- |
-| 1 (Jan 4) | Send 5 voice-memo DMs. Post the first kitchen-table reel. | Replies to the DMs. Reel saves and shares. |
-| 2 | First real voice memo. One green-screen news reel from the brief. | Watch-through rate, shares, new followers. |
-| 3 | Second voice memo. One winter walk. | The same, plus comments from owners. |
-| 4 | Third voice memo. The 20-second desk segment. | The same. Keep the two best formats, drop the rest. |
-
-On Instagram, saves and shares beat likes. Compare each format against the editorial carousels already queued,
-not against nothing.
