@@ -328,9 +328,11 @@ conversations is how a 20K account reaches new people, and small accounts count 
    - source `social:<YYYY-MM-DD>/reply-scan-am` or `-pm`;
    - `scheduled_for` now.
    Never approve them.
-5. **Don't stack.** Before queuing, delete your own still-pending replies from this scan's earlier run that day if
+5. **Don't double up.** Skip any post that already has a reply waiting from an earlier scan or run:
+   `select reply_to from posts where reply_to is not null and status in ('pending','approved','publishing','published') and created_at > now() - interval '3 days'`.
+6. **Don't stack.** Before queuing, delete your own still-pending replies from this scan's earlier run that day if
    their parent post is now over 12 hours old: a late reply reads oddly. Never touch posts in any other status.
-6. Finish with a 3-line summary:
+7. Finish with a 3-line summary:
    - how many inbox answers and new replies are waiting;
    - the best one, with its link;
    - anything Matt should just like in the app.
