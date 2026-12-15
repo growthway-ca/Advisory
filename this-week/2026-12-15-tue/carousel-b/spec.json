@@ -1,0 +1,13 @@
+{
+  "slug": "cb-myth-digital-natives",
+  "caption": "\"Kids already know how to use AI.\" Not quite. Here's what they know, and what they don't. 📱\n\nKids are fast with apps. That's not the same as knowing how a tool works, when it's wrong, or what it keeps. Those are skills, and skills get taught.\n\nSave this for the next time someone at a school meeting says kids don't need AI lessons. 👇 What surprised you most about how your kids use AI?",
+  "hashtags": ["#AIliteracy", "#Parents", "#Teachers", "#DigitalLiteracy", "#CanadianEducation", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Myth vs. fact", "text": "\"Kids already know AI.\" [[Not quite.]]", "sub": "What they know, and what they don't." },
+    { "type": "item", "n": 1, "of": 4, "kicker": "They know the app", "text": "Fast thumbs aren't [[good judgement.]]", "body": "Getting an answer in seconds is one skill. Deciding whether to trust it is another.", "tip": "Ask: \"How would you know if this was wrong?\"" },
+    { "type": "item", "n": 2, "of": 4, "kicker": "They know it sounds sure", "text": "Confident isn't [[correct.]]", "body": "AI writes a wrong answer in the same calm voice as a right one.", "tip": "Test it together on something they know cold." },
+    { "type": "item", "n": 3, "of": 4, "kicker": "They know how to ask", "text": "Not always what it [[keeps.]]", "body": "What you type into a free chatbot may be stored and used.", "tip": "Rule of thumb: don't type it if you wouldn't post it." },
+    { "type": "item", "n": 4, "of": 4, "kicker": "They know it helps", "text": "Not always when it's [[skipping the learning.]]", "body": "Help that does the thinking for you feels great until the test.", "tip": "Use it to explain, not to answer." },
+    { "type": "outro" }
+  ]
+}

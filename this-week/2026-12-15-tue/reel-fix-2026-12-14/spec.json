@@ -1,0 +1,85 @@
+{
+  "slug": "2026-12-14-ai-for-all",
+  "title": "Canada's new AI course is for everyone. Who's teaching the kids?",
+  "caption": "Ottawa just launched \"AI for All: Essentials for Canadians.\" Good. Now: who's teaching the kids? 🍎\n\nWhat's happening: AI Minister Evan Solomon launched the free, bilingual, six-chapter course in Toronto on Dec. 14. Amii built it, and it's part of Canada's $13-million National AI Literacy Initiative (ISED, Dec. 14).\n\nWhy it matters: the people who'd teach AI literacy to kids are mostly on their own. About 63 per cent of Grade 6–12 teachers say they've had no training on how to instruct students to use AI reasonably (Leger for the Fraser Institute, via The Canadian Press). The initiative promises foundational AI learning for \"more than 50,000 educators.\" That's about one in eight of Canada's 420,000 public educators (ISED; Canadian Teachers' Federation). And Ottawa's position is that education falls under provincial jurisdiction. A Winnipeg educator put it simply: \"It leads to less consistency across the education system when everybody's doing their own thing.\"\n\nOur take: AI literacy for everyone has to start with the people who teach it. A course for adults is a good start. Teachers need paid time to take it.\n\nThis week: try the free course yourself, ask your board if teachers get PD time for it, and ask your school what its AI plan is. 👇\n\nSources: ISED (Dec. 14, 2026); The Canadian Press (Sept. 4, 2026); Canadian Teachers' Federation (June 8, 2026).\n\n#AIliteracy #AIinEducation #Teachers #CanadianEducation #Parents #Growthway",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "New this week",
+      "text": "Canada's new AI course is for everyone. [[Who's teaching the kids?]]",
+      "seconds": 5
+    },
+    {
+      "type": "hook",
+      "kicker": "What's new",
+      "text": "\"AI for All\" is now free for [[all Canadians.]]",
+      "sub": "Six chapters, bilingual, built by Amii. ISED, Dec. 14.",
+      "seconds": 6
+    },
+    {
+      "type": "stat",
+      "kicker": "Why it matters",
+      "value": 63,
+      "prefix": "~",
+      "suffix": "%",
+      "label": "of Grade 6–12 teachers: no training on teaching students to use AI",
+      "source": "Leger for the Fraser Institute, via The Canadian Press",
+      "seconds": 7
+    },
+    {
+      "type": "gap",
+      "kicker": "The national plan",
+      "title": "Educators the national initiative will reach",
+      "bars": [
+        {
+          "label": "Public educators in Canada",
+          "value": 100,
+          "display": "420,000"
+        },
+        {
+          "label": "Reached by the initiative",
+          "value": 12,
+          "display": "50,000+"
+        }
+      ],
+      "gapLabel": "about 1 in 8",
+      "source": "ISED, Dec. 14, 2026; Canadian Teachers' Federation",
+      "seconds": 7.5
+    },
+    {
+      "type": "point",
+      "lead": "And Ottawa's position:",
+      "text": "Education falls under [[provincial jurisdiction]]",
+      "seconds": 5.5
+    },
+    {
+      "type": "quote",
+      "text": "It leads to less consistency across the education system when everybody's doing their own thing.",
+      "name": "Michelle Carlos",
+      "role": "Pembina Trails School Division, Winnipeg, via The Canadian Press",
+      "seconds": 7
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "AI literacy for everyone starts with [[the people who teach it]]",
+      "seconds": 6
+    },
+    {
+      "type": "notes",
+      "title": "This week",
+      "seconds": 9,
+      "notes": [
+        "Try the free course yourself",
+        {
+          "text": "Ask if teachers get [[PD time]] for it",
+          "hot": true
+        },
+        "Ask your school what its AI plan is"
+      ]
+    },
+    {
+      "type": "outro"
+    }
+  ]
+}

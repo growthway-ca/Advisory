@@ -1,0 +1,74 @@
+{
+  "slug": "2026-12-15-ai-course-at-home",
+  "title": "Canada's free AI course: take it with your teen",
+  "caption": "Canada now has a free AI course for everyone. Here's how to use it at home this holiday. 🏠\n\nWhat's new: \"AI for All: Essentials for Canadians\" launched Dec. 14. It's free, bilingual and six chapters long, built by Amii, and it covers \"AI fundamentals, AI-generated content and misinformation, privacy, digital safety, and responsible AI use\" (ISED, Dec. 14). There's a digital badge at the end.\n\nWhy it matters: teens are already using AI, and most of us parents were never taught it either. A free course you can do side by side is a rare thing: a shared starting point. The same initiative promises training for \"more than 50,000 educators,\" so your kids' teachers may be learning this too.\n\nOur take: don't hand it to your teen as homework. Do one chapter together and talk about it.\n\nTry this over the break: one chapter a night with your teen, pause on the misinformation chapter and test a real example together, and ask their teacher whether the class is using it. 👇\n\nSource: Government of Canada news release (Dec. 14, 2026).\n\n#AIliteracy #Parents #ParentsOfTeens #CanadianParents #DigitalLiteracy #Growthway",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Free, new this week",
+      "text": "Canada's free AI course: [[take it with your teen]]",
+      "sub": "Six chapters. Bilingual. A badge at the end.",
+      "seconds": 5
+    },
+    {
+      "type": "fineprint",
+      "kicker": "What it covers",
+      "doc": "Government of Canada news release · Dec. 14, 2026",
+      "quote": "AI fundamentals, AI-generated content and misinformation, privacy, digital safety, and responsible AI use.",
+      "note": "Free for everyone. Built by Amii.",
+      "source": "ISED, Dec. 14, 2026",
+      "seconds": 10
+    },
+    {
+      "type": "quote",
+      "text": "This course is free, it's in both official languages and it's open to everyone.",
+      "name": "Evan Solomon",
+      "role": "Minister of AI and Digital Innovation, Dec. 14",
+      "seconds": 6
+    },
+    {
+      "type": "point",
+      "lead": "Why it matters:",
+      "text": "Most of us were never taught AI [[either]]",
+      "seconds": 5
+    },
+    {
+      "type": "point",
+      "lead": "So this is rare:",
+      "text": "A [[shared starting point]] you can do side by side",
+      "seconds": 5.5
+    },
+    {
+      "type": "stat",
+      "kicker": "Meanwhile, in classrooms",
+      "value": 50,
+      "suffix": ",000+",
+      "label": "educators the same initiative promises to train",
+      "source": "Government of Canada, Dec. 14, 2026",
+      "seconds": 6.5
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "Don't assign it. [[Do one chapter together.]]",
+      "seconds": 5.5
+    },
+    {
+      "type": "notes",
+      "title": "Over the holiday break",
+      "seconds": 9.5,
+      "notes": [
+        "One chapter a night, side by side",
+        {
+          "text": "Test a real [[misinformation]] example together",
+          "hot": true
+        },
+        "Ask the teacher if the class is using it"
+      ]
+    },
+    {
+      "type": "outro"
+    }
+  ],
+  "titleB": "The free course [[most parents]] haven't heard of"
+}
