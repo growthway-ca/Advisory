@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Tue, Dec 15
+
+🎬 [reel.mp4](2026-12-15-tue/reel/reel.mp4) · [folder](2026-12-15-tue/reel)
+
+<img src="2026-12-15-tue/reel/cover.png" width="200">
+
+**Ontario's Community Sport and Recreation Infrastructure Fund closes Dec. 22: up to 50% cost share for non-profits.** Kind: news (deadline). Format: `fineprint`. Regular reel. Hook: "Ontario's sport fund closes Dec. 22". Score 8.5/10: useful 2 (act this week), local 1.5 (Ontario), fresh 2 (deadline in 7 days), sourced rule 2, tension 1 (you fund half). Sources, read on ontario.ca: [Available funding opportunities from the Ontario government (updated Dec. 14, 2026)](https://www.ontario.ca/page/available-funding-opportunities-ontario-government) for the $500M program, the Dec. 22, 4 p.m. EST deadline and eligible applicants; [CSRIF Stream 1: repair and rehabilitation (updated Aug. 14, 2026)](https://www.ontario.ca/document/community-sport-and-recreation-infrastructure-fund/stream-1-repair-and-rehabilitation) for $100,000 to $1 million, the cost-sharing line (quoted word for word, trimmed with …), example projects, and completion within 24 months and by March 31, 2029. Stream 2 (new builds) wasn't covered. Friday's reel listed this deadline in passing; this one is the fund itself.
+
+---
+
 ## Mon, Dec 14
 
 🎬 [reel.mp4](2026-12-14-mon/reel/reel.mp4) · [folder](2026-12-14-mon/reel)
