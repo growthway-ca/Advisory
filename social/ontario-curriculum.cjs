@@ -3,8 +3,11 @@
 // Find a page from the course or grade home, e.g. .../elementary-mathematics/grades/g4-math/strand-c/c3,
 // .../canadian-and-world-studies/courses/chv2o/c/c2. Quote the text exactly; never write codes from memory.
 const { chromium } = require('playwright');
+const { existsSync } = require('fs');
+// The pre-installed browser; a global Playwright of another version won't find its own.
+const EXE = process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
   const p = await b.newPage();
   for (const u of process.argv.slice(2)) {
     await p.goto(u, { waitUntil: 'networkidle', timeout: 60000 });
