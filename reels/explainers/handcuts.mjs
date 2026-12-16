@@ -267,3 +267,72 @@ export function salesPitchVertical(ctx) {
     outroScene(ctx, 'Grade 5 teacher'),
   ];
 }
+
+// ---------- #08 Trace It by Hand (Grade 11 Computer Science) ----------
+// Hook mechanic: a printed program and a handwritten trace table; the last row never runs.
+export function traceVertical(ctx) {
+  const { C } = ctx;
+  const n = 8, T = 1.45;
+  const css = `.tr8 .st{position:absolute;left:46px;right:46px}
+.code8{padding:26px 30px;font:500 29px/1.6 Mono;color:${C.forest};white-space:pre}
+.code8 .k{color:${C.copper}}
+.code8 .bug{position:relative;display:inline-block}
+.code8 .bug::before{content:'';position:absolute;inset:-4px -6px;border:3px solid ${C.copper};border-radius:12px;transform:scale(.9);opacity:0;animation:ring .5s ${EASE} calc(var(--d,0s) * var(--k,1)) forwards}
+@keyframes ring{to{transform:none;opacity:1}}
+.tt{display:grid;grid-template-columns:120px 1.25fr 1fr;border-top:1px solid rgba(31,61,44,.18)}
+.tt>div{padding:14px 22px;border-bottom:1px solid rgba(31,61,44,.12);font:500 italic 40px/1.1 Newsreader;color:${C.forest}}
+.tt .h{font:600 20px/1 Mono;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:${C.mute};padding-top:18px}
+.tt .w{opacity:0;animation:ink .45s ${EASE} calc(var(--d,0s) * var(--k,1)) forwards;clip-path:inset(0 100% 0 0)}
+@keyframes ink{to{opacity:1;clip-path:inset(0 0 0 0)}}
+.tt .gone{color:${C.copper}}
+.diff{padding:24px 30px;display:grid;gap:10px;font:500 30px/1.4 Mono;color:${C.forest}}
+.diff .old{opacity:.6}`;
+  const code = (d, bugD) => card(`<div class="code8"><span class="k">def</span> highest(marks):
+    top = marks[0]
+    <span class="k">for</span> i <span class="k">in</span> <span class="bug" style="--d:${bugD}s">range(1, len(marks) - 1)</span>:
+        <span class="k">if</span> marks[i] &gt; top:
+            top = marks[i]
+    <span class="k">return</span> top</div>`, { d });
+  const row = (cells, d, cls = '') => cells.map((c) => `<div class="w ${cls}" style="--d:${d}s">${c}</div>`).join('');
+  return [
+    hookScene(ctx, {
+      n, seconds: 4.4, kicker: 'Grade 11 Computer Science · ICS3U', line1: 'Find the bug', line2: 'by hand', sub: 'Laptops closed. Pencil, paper, one sneaky loop.',
+      sfx: [[0.5, 'paper', 0.8], [T, 'hit', 1.0], [T + 0.05, 'click', 0.8]],
+      extra: css,
+      stage: `<div class="punch tr8" style="--t:${T}s;position:absolute;inset:0">
+        <div class="st ex" style="top:40px">Example program · marks = [72, 85, 64, 91]</div>
+        <div class="st" style="top:90px">${code(0.05, T - 0.15)}</div>
+        <div class="st" style="top:470px">${card(`<div style="padding:26px 30px;display:grid;gap:10px"><div class="tag"><i></i>Returns</div><div style="font:800 64px/1 Jakarta;color:${C.forest}"><span class="strike" style="--d:${T}s">85</span> <span style="color:${C.copper}">should be 91</span></div></div>`, { d: 0.5 })}</div>
+        ${hairlines(560, 560, T)}${bigWord('BUG.', { x: 40, y: 740, t: T + 0.05, size: 200 })}</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 7.4, lines: [['Laptops closed.', 0.05], ['Trace every step by hand.', 0.3, true]],
+      sfx: [[1.0, 'paper', 0.6], [1.8, 'click', 0.5], [2.8, 'click', 0.5], [3.8, 'click', 0.5], [5.0, 'hit', 0.5]],
+      extra: css,
+      visual: `<div class="ex fadein" style="--d:.5s">Example trace table</div>
+        ${card(`<div class="tt"><div class="h">i</div><div class="h">marks[i]</div><div class="h">top</div>
+          ${row(['–', '–', '72'], 1.0)}${row(['1', '85', '85'], 1.8)}${row(['2', '64', '85'], 2.8)}
+          ${row(['<span class="strike" style="--d:5s">3</span>', '<span class="strike" style="--d:5.1s">91</span>', 'never runs'], 3.8, 'gone')}</div>`, { d: 0.6 })}
+        <div class="serif rise" style="--d:5.4s">The loop stops <span class="hl2" style="--d:5.8s">one item early</span>.</div>`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 7.6, lines: [['Then write the tests', 0.05], ['that would catch it.', 0.3, true]],
+      sfx: [[1.0, 'paper', 0.5], [1.7, 'click', 0.8], [2.6, 'paper', 0.5], [3.3, 'click', 0.8], [4.2, 'paper', 0.5], [4.9, 'hit', 0.6]],
+      extra: css,
+      visual: `<div class="ex fadein" style="--d:.5s">Example test cases</div>
+        ${vrow({ t: 'Highest mark first: [95, 60, 70]', s: 'Expect 95 · got 95', v: 'y', label: 'Pass', d: 1.0 }, C)}
+        ${vrow({ t: 'Highest mark last: [72, 85, 64, 91]', s: 'Expect 91 · got 85', v: 'n', label: 'Fail', d: 2.6 }, C)}
+        ${vrow({ t: 'Empty list: [ ]', s: 'marks[0] crashes', v: 'q', label: 'Crash', d: 4.2, hi: true }, C)}`,
+    }),
+    beatScene(ctx, {
+      n, seconds: 7, label: ['Desk check · 2 minutes', 0.1], lines: [['Defend the fix out loud.', 0.2], ['Then laptops open.', 3.4, true]],
+      sfx: [[0.9, 'click', 0.6], [2.0, 'paper', 0.7], [2.6, 'chime', 0.5], [4.4, 'swell', 0.5]],
+      extra: css,
+      visual: `<div class="ask rise" style="--d:.8s">What if the highest mark is the last one?</div>
+        ${card(`<div class="diff"><div class="tag"><i></i>The fix</div><div class="old"><span class="strike" style="--d:2.4s">range(1, len(marks) - 1)</span></div><div><span class="hl2" style="--d:2.8s">range(1, len(marks))</span></div></div>`, { d: 1.8 })}
+        <div class="serif rise" style="--d:4.4s">The teacher changes one input. The pair traces it <span class="hl2" style="--d:4.9s">live</span>.</div>`,
+    }),
+    proofScene(ctx, { n, course: 'Ontario Grade 11 Computer Science (ICS3U)', codes: [['A4.4', 'use a tracing technique to understand program flow'], ['A4.5', 'validate a program using a full range of test cases'], ['A2.3', 'find highest or lowest value']], why: 'A tool can run the code. Students <span class="hl2" style="--d:3s">prove</span> they understand it.', truth: 'AI writes code fast. Only someone who can read it can trust it.' }),
+    outroScene(ctx, 'computer science teacher'),
+  ];
+}

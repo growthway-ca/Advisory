@@ -1,5 +1,5 @@
 import { robotVertical } from './robot-vertical.mjs';
-import { civicVertical, defendVertical, missionVertical, recommenderVertical, salesPitchVertical, sortingVertical } from './handcuts.mjs';
+import { civicVertical, defendVertical, missionVertical, recommenderVertical, salesPitchVertical, sortingVertical, traceVertical } from './handcuts.mjs';
 
 // Lesson content for the explainer template (lesson.mjs). Curriculum quotes are word for word from the Ontario
 // Ministry site (ellipses mark cuts); [[...]] highlights a phrase. Demo scenes are illustrations of how the lesson
@@ -338,5 +338,42 @@ export const LESSONS = {
     ],
     evidence: { lead: 'A claim-check table, a one-page brief, the disclosure log and a reflection:', frame: 'The AI left out <span class="fill">___</span>. We found them in <span class="fill">___</span>.' },
     css: DEMO_CSS,
+  },
+  'trace-it-by-hand': {
+    vertical: traceVertical,
+    vhook: "Grade 11s find the bug <em>before the computer does</em>", shareTo: "computer science teacher",
+    vsteps: ["Laptops closed. Trace it by hand.", "Write the tests that catch it.", "Defend the fix out loud."],
+    tier: 'build', glyph: 'code', mood: 'bright',
+    title: 'Trace It by Hand',
+    gradeText: 'Grade 11', subject: 'Computer Science',
+    hook: 'Laptops closed. Students trace a program on paper, find the bug, and defend the fix out loud.',
+    facts: ['75 minutes', 'No AI: on paper', 'AI-resistant'],
+    courseLine: 'Ontario ICS3U Introduction to Computer Science',
+    expectations: [
+      { code: 'A4.4', course: 'ICS3U Introduction to Computer Science', quote: '[[use a tracing technique to understand program flow]] and to identify and correct logic and run-time errors in computer programs' },
+      { code: 'A4.5', course: 'ICS3U Introduction to Computer Science', quote: 'demonstrate the ability to [[validate a program using a full range of test cases]]' },
+      { code: 'A2.3', course: 'ICS3U Introduction to Computer Science', quote: 'write algorithms with nested structures (e.g., to count elements in an array, calculate a total, [[find highest or lowest value]], or perform a linear search)' },
+    ],
+    goal: ['Students [[trace program flow by hand]] to find and fix a logic error,', 'then design test cases that would have caught it.'],
+    time: '75 minutes', stepsTitle: 'Paper first. Laptops last.',
+    steps: ['Pairs get a printed program with one hidden bug.', 'They trace it by hand in a trace table.', 'They mark the line and write the fix.', 'They write test cases that would catch it.', 'Two-minute desk check, out loud. Then they run it.'],
+    demo: {
+      seconds: 16,
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
+        cap('The trace table', 'Every variable. Every step.', 'The loop stops one item early. The trace shows it.', 8),
+        `${exampleTag(P)}
+        <div class="code paper up" style="--d:.5s"><div>def highest(marks):</div><div>&nbsp;&nbsp;top = marks[0]</div><div class="bugline">&nbsp;&nbsp;for i in range(1, len(marks) - 1):</div><div>&nbsp;&nbsp;&nbsp;&nbsp;if marks[i] &gt; top: top = marks[i]</div><div>&nbsp;&nbsp;return top</div></div>
+        <div class="tbl">${[['i = 1 · marks[i] = 85', 'top becomes 85', 'y', '✓'], ['i = 2 · marks[i] = 64', 'top stays 85', 'y', '✓'], ['i = 3 · marks[i] = 91', 'Never runs: returns 85, not 91', 'n', '✗']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="paper rule up" style="--d:9s;font-size:${P ? 30 : 26}px">Fix: range(1, len(marks)). Test the last item, and an empty list.</div>`),
+    },
+    human: 'Tracing the program step by step, [[finding the line that causes the error]], and explaining the fix out loud.',
+    skills: ['Tracing program flow', 'Finding logic errors', 'Designing test cases', 'Explaining code out loud'],
+    why: [
+      { b: 'Observable', s: 'Handwritten in class and explained out loud. The thinking is on the page and in the room.' },
+      { b: 'Real', s: 'Off-by-one errors are among the most common bugs there are. Now students catch them on paper.' },
+      { b: 'Lasting', s: 'AI writes code fast. Reading code you didn’t write, and proving it works, is the skill that lasts.' },
+    ],
+    evidence: { lead: 'The trace table, the marked line and fix, the test-case sheet, and the desk-check note:', frame: 'The bug was on line <span class="fill">___</span>. The test that catches it is <span class="fill">___</span>.' },
+    css: (ctx) => DEMO_CSS(ctx) + `.code{padding:18px 24px;font:600 ${ctx.P ? 26 : 22}px/1.55 Mono;color:${ctx.C.ink}}.code .bugline{background:rgba(196,99,42,.16);border-radius:6px;margin:0 -8px;padding:0 8px}`,
   },
 };
