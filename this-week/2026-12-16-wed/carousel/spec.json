@@ -1,0 +1,14 @@
+{
+  "slug": "2026-12-16-if-it-happens-carousel",
+  "caption": "If a nude or AI-made image of your teen is being shared, here's what to do. Save this so you have it if you ever need it. 🔖\n\nThis week, students at Martensville High School in Saskatchewan walked out of class after a classmate was accused of using AI to make nude images of other students. RCMP are investigating (CTV News, Dec. 15).\n\nThese steps come from NeedHelpNow.ca, run by the Canadian Centre for Child Protection. Their support team can help with next steps and can send takedown notices to platforms.\n\nThe most important one is step 5. Kids need to know they can come to you.\n\nKids Help Phone: 1-800-668-6868. Report at Cybertip.ca. In immediate danger, call 911.\n\nSources: NeedHelpNow.ca; Cybertip.ca; CTV News via CP24 (Dec. 15, 2026).",
+  "hashtags": ["#Parents", "#DigitalSafety", "#AIliteracy", "#Consent", "#CanadianParents", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Save this", "text": "If an image of your teen is shared, [[here's what to do.]]", "sub": "Steps from NeedHelpNow.ca, by the Canadian Centre for Child Protection." },
+    { "type": "item", "n": 1, "of": 5, "kicker": "First", "text": "Don't [[respond.]]", "body": "\"In the thousands of cases we have seen, responding makes the harassment worse.\" If there are threats or blackmail, tell a safe adult right away.", "source": "NeedHelpNow.ca" },
+    { "type": "item", "n": 2, "of": 5, "kicker": "Before you block", "text": "Save the [[messages.]]", "body": "Screenshot everything before stopping contact. You may need to share it with police. Try not to keep re-reading it.", "source": "NeedHelpNow.ca" },
+    { "type": "item", "n": 3, "of": 5, "kicker": "Report it", "text": "Report to the app, or to [[Cybertip.ca.]]", "body": "Cybertip.ca is Canada's national tipline for the online sexual exploitation of children. Don't share the image, not even to warn others.", "source": "NeedHelpNow.ca; Cybertip.ca" },
+    { "type": "item", "n": 4, "of": 5, "kicker": "Cut contact", "text": "Delete and [[block.]]", "body": "Ask close friends to do the same if they're connected to the person on social media.", "source": "NeedHelpNow.ca" },
+    { "type": "item", "n": 5, "of": 5, "kicker": "Most important", "text": "Tell [[a safe adult.]]", "body": "A parent, teacher or school counsellor. In crisis, Kids Help Phone: 1-800-668-6868.", "tipLabel": "Say it tonight", "tip": "\"You won't be in trouble for telling me.\"", "source": "NeedHelpNow.ca" },
+    { "type": "outro" }
+  ]
+}
