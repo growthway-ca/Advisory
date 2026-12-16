@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-17-project-trace-it-by-hand",
+  "caption": "Free lesson: Trace It by Hand (Grade 11 Computer Science, ICS3U). ✏️\n\nEach pair gets a printed program of about fifteen lines that looks finished and runs without an error, and is still wrong. Laptops stay closed. Pairs trace it with a handwritten trace table, find the line that causes the bug, write the fix, and write the test cases that would have caught it. Then a two-minute desk check: they walk the teacher through the trace, and the teacher changes one input on the spot. Only then do laptops open.\n\nWhy it works for AI literacy: AI tools now write code faster than any student can type it. The skill that keeps its value is reading code you didn't write and proving whether it works. Handwritten in class and explained out loud, so the thinking is the student's.\n\nOntario ICS3U A4.4, A4.5 and A2.3. Teaching elsewhere? It fits any senior programming course, in whatever language your class uses.\n\nFull lesson, free: growthway.ca/projects (link in bio).\n\n👇 What's the bug your students miss most often?",
+  "hashtags": ["#ComputerScience", "#CSforAll", "#AIliteracy", "#Grade11", "#OntarioEducation", "#Teachers", "#Growthway"],
+  "slides": [
+    { "type": "title", "kicker": "Free lesson · Grade 11 Computer Science", "text": "Trace it [[by hand]]", "sub": "Laptops closed. Find the bug before the computer does." },
+    { "type": "list", "title": "How it runs", "items": ["Pairs get a printed program with one bug", "They trace it by hand, step by step", "They write the tests that catch it", "Two-minute desk check, out loud"] },
+    { "type": "scorecard", "title": "Example: their test cases", "rows": [
+      { "label": "Highest mark first: [95, 60, 70]", "status": "yes", "note": "Expect 95, got 95" },
+      { "label": "Highest mark last: [72, 85, 91]", "status": "no", "note": "Expect 91, got 85" },
+      { "label": "Empty list: [ ]", "status": "part", "note": "Crashes" }
+    ], "source": "Example program: the loop stops one item early" },
+    { "type": "point", "lead": "What must stay human:", "text": "Tracing the code, and [[explaining the fix]] out loud" },
+    { "type": "point", "lead": "Close with:", "text": "Which test would have caught it [[first?]]" },
+    { "type": "scorecard", "title": "Ontario curriculum", "rows": [
+      { "label": "A4.4 Tracing program flow", "status": "yes", "note": "ICS3U" },
+      { "label": "A4.5 A full range of test cases", "status": "yes", "note": "ICS3U" },
+      { "label": "A2.3 Find highest or lowest value", "status": "yes", "note": "ICS3U" }
+    ], "source": "ICS3U Introduction to Computer Science, Strand A" },
+    { "type": "outro" }
+  ]
+}

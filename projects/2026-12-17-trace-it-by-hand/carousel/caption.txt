@@ -1,0 +1,13 @@
+Free lesson: Trace It by Hand (Grade 11 Computer Science, ICS3U). ✏️
+
+Each pair gets a printed program of about fifteen lines that looks finished and runs without an error, and is still wrong. Laptops stay closed. Pairs trace it with a handwritten trace table, find the line that causes the bug, write the fix, and write the test cases that would have caught it. Then a two-minute desk check: they walk the teacher through the trace, and the teacher changes one input on the spot. Only then do laptops open.
+
+Why it works for AI literacy: AI tools now write code faster than any student can type it. The skill that keeps its value is reading code you didn't write and proving whether it works. Handwritten in class and explained out loud, so the thinking is the student's.
+
+Ontario ICS3U A4.4, A4.5 and A2.3. Teaching elsewhere? It fits any senior programming course, in whatever language your class uses.
+
+Full lesson, free: growthway.ca/projects (link in bio).
+
+👇 What's the bug your students miss most often?
+
+#ComputerScience #CSforAll #AIliteracy #Grade11 #OntarioEducation #Teachers #Growthway
