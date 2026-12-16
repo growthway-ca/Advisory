@@ -4,6 +4,16 @@ A reel for charity and non-profit people every morning (stats, news and tips), b
 
 ---
 
+## Wed, Dec 16
+
+🎬 [reel.mp4](2026-12-16-wed/reel/reel.mp4) · [folder](2026-12-16-wed/reel)
+
+<img src="2026-12-16-wed/reel/cover.png" width="200">
+
+**Free police checks for volunteers in Ontario, and the exceptions.** Kind: tip. Format: `search`. Regular reel. Hook: "Police checks can be free for volunteers". Score 8/10: useful 2 (volunteer coordinators, new-year intake), local 1.5 (Ontario), fresh 1 (evergreen), sourced rule 2, tension 1.5 (third-party checks and vulnerable sector checks still cost money). Source: [Government of Ontario, "Police record checks" (updated Sept. 22, 2026)](https://www.ontario.ca/page/police-record-checks), read in full, for free criminal record and criminal record and judicial matters checks "from police services only", third-party checks not eligible, volunteers paying any police fee for vulnerable sector checks, vulnerable sector checks done only by local police, and the organization letter (quoted word for word). Barrie Police's current volunteer fee wasn't confirmed (sources disagreed), so the reel gives no dollar figure.
+
+---
+
 ## Tue, Dec 15
 
 🎬 [reel.mp4](2026-12-15-tue/reel/reel.mp4) · [folder](2026-12-15-tue/reel)

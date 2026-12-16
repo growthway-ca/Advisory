@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-16-volunteer-police-checks",
+  "scenes": [
+    { "type": "title", "kicker": "For volunteer coordinators", "text": "Police checks can be [[free for volunteers]]", "sub": "But not every kind, and not from everyone.", "seconds": 4.5 },
+    { "type": "search", "query": "are police checks free for volunteers in Ontario", "seconds": 14, "results": [
+      { "label": "Free", "text": "Criminal record checks and criminal record and judicial matters checks, from police services only.", "source": "ontario.ca, Police record checks (updated Sept. 22, 2026)" },
+      { "label": "Not free", "text": "Vulnerable sector checks: volunteers still pay any fee the police service charges.", "source": "ontario.ca, Police record checks" }
+    ] },
+    { "type": "point", "lead": "The catch:", "text": "Even for volunteers, checks from third-party websites [[aren't free]]", "seconds": 5.5 },
+    { "type": "point", "lead": "And:", "text": "Only your [[local police service]] can do a vulnerable sector check", "seconds": 5 },
+    { "type": "quote", "text": "A police service may require a letter from the organization where you want to volunteer to confirm your eligibility and the type of check required for a free police record check.", "name": "Government of Ontario", "role": "Police record checks page", "seconds": 8.5 },
+    { "type": "point", "lead": "Our take:", "text": "Your volunteers give their time. [[Don't make them pay to start]]", "seconds": 5 },
+    { "type": "notes", "kicker": "Do this week", "title": "Before the new year's shifts", "seconds": 11.5, "notes": [
+      { "text": "Write one standard police check letter", "hot": true },
+      "List which check each role needs",
+      "Cover vulnerable sector fees if you can"
+    ], "source": "ontario.ca" },
+    { "type": "outro" }
+  ],
+  "caption": "Police checks can be free for volunteers. But not every kind, and not from everyone.\n\nOntario's police record checks page (updated Sept. 22, 2026) says \"volunteers can receive free criminal record checks and criminal record and judicial matters checks from police services only.\" Checks done through a third-party provider \"are not eligible for a free police record check,\" and \"Volunteers are still required to pay any fees charged by police services for a vulnerable sector check.\" Vulnerable sector checks \"must be completed by your local police service.\"\n\nWhy it matters: \"A police service may require a letter from the organization where you want to volunteer to confirm your eligibility and the type of check required for a free police record check.\" Our take: your volunteers give their time. Don't make them pay to start.\n\nThis week: write one standard police check letter, list which check each role needs, and cover vulnerable sector fees if you can.\n\nSources: Government of Ontario, \"Police record checks\" (ontario.ca, updated Sept. 22, 2026).",
+  "hashtags": ["#VolunteerManagement", "#VolunteerOntario", "#Nonprofit", "#SimcoeCounty", "#Barrie"]
+}
