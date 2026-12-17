@@ -14,7 +14,7 @@ the text drafts himself.
 | **Matt, X** (@matthewparreira, small) | Growing | Mirror of Bluesky | Same take, tightened to fit X. Suggest one larger Canadian account to reply to when relevant. |
 | **Growthway, Bluesky** (growthway.ca) | Organizations: small businesses, nonprofits, schools | Practical tips that used to sit in Matt's set (moved Dec. 13, 2026) | Plain, useful, non-partisan. No first-person stories. Up to 300 characters. |
 | **Growthway, X** (@growthway_, ~4.4K) | School leaders, educators, boards | The organization's news desk | Neutral and useful: what happened → what it means for schools. No hot takes. Link the primary source. |
-| **Growthway, Instagram** (growthway.ca, ~2K) | Parents and teachers | Visual, practical help | Plain language. Carousels in the "Why this matters" style; a reel every weekday. |
+| **Growthway, Instagram** (growthway.ca, ~2K) | Parents and teachers | Visual, practical help | Plain language. Reels Mon, Wed and Fri; project carousels Tue and Thu; one post a day at most (see "Instagram reset"). |
 
 Read `social/positions.md` before drafting. New drafts must agree with it; if a story pushes against a position, say so
 in the brief rather than quietly contradicting it.
@@ -169,14 +169,53 @@ hooked to this week's news; otherwise take one from the bank. For each:
 
 Same sourcing rules as everything else: every number comes from a source you opened.
 
-## Reels (every weekday)
+## Instagram reset (Matt, Dec. 17, 2026)
 
-- **Monday to Thursday:** an explainer reel on the strongest story from the last few days (it may be today's top pick).
+Views collapsed in December: in the two weeks to Dec. 16, 20 trial reels averaged 15 views and reached 13 accounts
+each, carousels about 20 views, and no post in 45 days got a single save or share. Account Status is clean
+(recommendation eligibility ✓), so the cause is the content and the cadence: near-duplicate A/B pairs, about 30 posts
+in two weeks to a small following, and a grid of identical green text cards with no person in it. Until the review
+on **Jan. 4, 2027**, these rules override anything below:
+
+- **At most one Instagram post a day, about six a week:**
+
+  | Day | Instagram post |
+  |---|---|
+  | Mon | news reel |
+  | Tue | weekly project carousel (built Monday) |
+  | Wed | news reel, or a save-worthy news carousel instead of the reel |
+  | Thu | weekly project carousel (built Wednesday) |
+  | Fri | reel: the week's single most useful thing, not a recap |
+  | Sat | content bank carousel (built Tuesday, queued for Matt to schedule for Saturday) |
+
+  No reel on Tuesdays or Thursdays; those days get a **Matt on camera** script instead (below).
+- **No A/B pairs and no trial reels.** One reel per story, posted as a regular reel (`trial`, `variant_group` and
+  `variant` all null; no `titleB`).
+- **Shareable or skip.** Before building anything, ask: would a parent or teacher send this to someone? It has to be a
+  tool they keep (steps, a script, a checklist, questions to ask) or one surprising, sourced fact that changes what
+  they'd do. A summary of the news is not enough; if the day's story has no such angle, make an evergreen how-to
+  instead. Every caption ends with a reason to send it ("Send this to a parent who…", "Tag a teacher who…").
+- **Break up the grid.** Give every `title` scene (and carousel title slide) a `theme` different from the last two
+  Instagram posts' covers. Rotate `cream`, `rust`, `paper`, `sage`, `forest`, `deep`; forest at most once in any three
+  posts. Check the last covers with
+  `select title, kind, created_at from posts where account_id = (select id from ig_accounts where handle = 'growthway.ca' and platform = 'instagram') and status in ('pending','approved','published') order by created_at desc limit 3`
+  and the covers in `this-week/`.
+- **Matt on camera (Tuesdays and Thursdays).** Add a section to the brief, "**Matt on camera**": a 30–45 second
+  talking-head script on that day's best story or tool, in Matt's voice. Include an opening line that works in the first
+  2 seconds, 3 short beats, a closing line telling viewers what to do, 3–5 on-screen text lines, and a caption. Every
+  fact must be sourced, and there are no invented anecdotes: where a personal story would help, write
+  "[your story: …]" for Matt to fill in. Matt records and posts it himself; nothing is queued.
+- **Measure what matters.** Monday's scorecard reports reach, shares and saves per post (from `post_stats`) as well as
+  views, and judges formats on shares + saves per reach.
+
+## Reels (Monday, Wednesday and Friday)
+
+- **Monday and Wednesday:** an explainer reel on the strongest story from the last few days (it may be today's top pick).
   Don't repeat a story that already has a reel in `this-week/` or `last-week/`; if nothing new is strong enough, make an
   evergreen practical reel instead (a parent or teacher how-to, a "myth vs fact", a "before/after" on assessment or
   homework), still sourced.
-- **Friday:** "This week in AI & schools": the week's 2–4 biggest developments told in that day's format (sticky notes,
-  a timeline or a scorecard work best for a roundup), then a "why it matters" breakdown of the most important one.
+- **Friday:** the week's single most useful thing for parents or teachers, built around one story or tool, in that
+  day's format. No roundups of several stories (they don't get shared).
 
 **Length and depth (every reel): about 60 seconds (55–65 s), and thought leadership, not headline relay.** Matt's
 direction (Nov. 27): "Let's try to be thought leaders, not just headline regurgitators." Every reel has three acts:
@@ -212,14 +251,10 @@ never push to the code branch. Delete the spec from `reels/growthway/specs/` aft
 **Sound:** reels get an original music bed automatically (synthesised, nothing to license). Leave it on; set
 `"music": "calm" | "bright" | "focus"` in the spec only to override the mood, or `"none"` to skip it.
 
-**Regular reel or A/B trial pair:**
-- Time-sensitive news Growthway's followers need now (a vote, a deadline, a policy that changes this week), or a
-  direct call to action: one **regular** reel.
-- Everything else (explainers, evergreen how-tos, new formats): an **A/B hook test**. Add `"titleB"` (and optionally
-  `"kickerB"`) to the spec: a genuinely different angle on the same story, not a reworded copy (a question vs. a
-  number, a myth vs. a promise). The build makes `<slug>` and `<slug>-b`. Queue both as **trial reels** with
-  `trial = 'SS_PERFORMANCE'` and one shared `variant_group`; Matt approves them, and the better one graduates itself.
-- Aim for 2–3 regular reels a week; the rest are trial pairs.
+**Regular reel or A/B trial pair:** paused until the Jan. 4, 2027 review (see "Instagram reset"). Every reel is one
+**regular** reel. When pairs come back: add `"titleB"` (and optionally `"kickerB"`) for a genuinely different angle,
+the build makes `<slug>` and `<slug>-b`, and both are queued as trial reels with `trial = 'SS_PERFORMANCE'` and one
+shared `variant_group`.
 
 **Queue it for approval** (after the reel is built and checked):
 1. With the Supabase connector (project "Growthway posting", `gacwxtcdzmxfvxqrrveb`), insert one row per reel. For an
@@ -245,17 +280,18 @@ Thursday's. It needs the `growthway-ca/growthway-platform` repo; if it isn't in 
 push access) and clone it to /home/user/growthway-platform. This is separate from the news carousel below. Skip a day
 if both of this week's projects are already in `weekly.js`.
 
-## Carousels (Mondays and Wednesdays)
+## Carousels (Wednesdays, instead of the reel)
 
-When the top story has an Instagram carousel outline, also build it: write `reels/growthway/specs/<date>-<slug>-carousel.json`
+On Wednesdays only, and only when the story's best angle is a tool people will save (steps, a checklist, a script,
+questions to ask), build a carousel **instead of** that day's reel: write `reels/growthway/specs/<date>-<slug>-carousel.json`
 with `"slides"` (title slide, 3–6 content slides in the narrative formats, then `{"type": "outro"}`; one idea per
 slide), run `npm run carousel:growthway -- <spec>`, check `preview.png`, copy `01.jpg…`, `preview.png`, `caption.txt` and the
 spec to the day's `carousel/` folder, and queue it like a reel with `kind = 'carousel'` and the `carousel/` folder.
 Same sourcing rules. Carousels are never trial posts.
 
-## Content bank (Tuesdays and Thursdays)
+## Content bank (Tuesdays, for Saturday)
 
-Besides the news reel, build one evergreen carousel (or, when the idea suits motion, a second reel) from
+Build one evergreen carousel from
 `social/content-bank.md`: Matt's swipe file of formats that get saved (lists, steps, before/after, myths, mistakes,
 stories, breakdowns, opinions, personal, templates), adapted to Growthway. Find the ideas already used with
 `select source from posts where source like 'social:content-bank/%'`, take the next unused one from a different family
@@ -263,6 +299,7 @@ than the last, and build it with the `item` and `index` slide types (see the ban
 need his real experience: don't invent it; ask for it in the summary instead and take the next idea. Copy the slides,
 `preview.png`, `caption.txt` and the spec to the day's `carousel-b/` folder and queue it like a carousel with
 `source = 'social:content-bank/<id>'` and `format` set to `item` or `index`. Same sourcing rules for any number.
+Say in the summary that it's for Matt to schedule on Saturday.
 
 ## Engagement and learning (every day, after the reel)
 

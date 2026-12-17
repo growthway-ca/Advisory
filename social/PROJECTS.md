@@ -76,4 +76,6 @@ Two free classroom projects a week. Each one is a full lesson on growthway.ca/pr
     Copy the 16:9 `explainer.mp4` and `poster.png` to growthway-platform `public/projects/media/<id>.mp4` / `<id>.jpg`
     (jpg via ffmpeg) and add `video: { src, poster, length }` to the project. Queue the vertical one as a reel
     (`kind = 'reel'`, `category = 'project'`, after-school slot, on a different day from the carousel).
+    **Until the Jan. 4, 2027 review** (BRIEF.md, "Instagram reset"): don't queue the vertical; one Instagram post a day
+    is the cap and the project carousel already uses that day. Keep the vertical on the lesson page and in `social`.
 11. Copy the out folder and spec to `social` under `projects/<date>-<id>/`, and list the project in the brief.
