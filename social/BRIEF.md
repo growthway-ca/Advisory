@@ -191,6 +191,9 @@ on **Jan. 4, 2027**, these rules override anything below:
   No reel on Tuesdays or Thursdays; those days get a **Matt on camera** script instead (below).
 - **No A/B pairs and no trial reels.** One reel per story, posted as a regular reel (`trial`, `variant_group` and
   `variant` all null; no `titleB`).
+  The account's dashboard "Default audience" was set to trial reels, so 27 of 35 posts in the 30 days to Dec. 17
+  went out as trials that followers never saw. It is now Regular; if a queued post comes back with `trial` set, clear it
+  and tell Matt.
 - **Shareable or skip.** Before building anything, ask: would a parent or teacher send this to someone? It has to be a
   tool they keep (steps, a script, a checklist, questions to ask) or one surprising, sourced fact that changes what
   they'd do. A summary of the news is not enough; if the day's story has no such angle, make an evergreen how-to
