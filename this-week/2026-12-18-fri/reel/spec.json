@@ -1,0 +1,80 @@
+{
+  "slug": "2026-12-18-phone-under-the-tree",
+  "title": "A phone under the tree? Read this first.",
+  "caption": "Is there a phone under your tree this year? Read this before it's unwrapped. 🎁📱\n\nMost kids didn't ask for their first phone. MediaSmarts found that \"more than half of Canadian kids got their first phone because their parents or guardians wanted to be able to call or text them, not because they asked for it.\"\n\nThe one rule that matters at every age, in MediaSmarts' words: \"if something goes wrong, come and tell me right away and we'll find a solution together.\" After this week's news from Martensville, Sask., that rule matters more than any app setting.\n\nBefore you wrap it:\n• Decide where phones don't go: bedrooms, meals, family outings.\n• Write the house rules with your kid, not for them. Be specific about privacy and respect.\n• Start with training wheels. Ready for a phone isn't the same as ready for everything on it.\n• Don't oversell the scary stuff. Only one in ten Canadian kids has ever sent a sext, and the more common teens think something is, the more likely they are to think it's okay.\n\nOur take: a first phone should build independence, not more monitoring.\n\nSend this to a parent who's already wrapped one. 💬\n\nSource: MediaSmarts, \"Helping kids get a healthy start with phones.\"",
+  "hashtags": [
+    "#Parents",
+    "#FirstPhone",
+    "#DigitalParenting",
+    "#CanadianParents",
+    "#AIliteracy",
+    "#Growthway"
+  ],
+  "music": "bright",
+  "scenes": [
+    {
+      "type": "title",
+      "theme": "cream",
+      "kicker": "Before you wrap it",
+      "text": "A phone under the tree? [[Read this first.]]",
+      "seconds": 5
+    },
+    {
+      "type": "hook",
+      "kicker": "The surprise",
+      "text": "Most kids [[didn't ask]] for their first phone.",
+      "sub": "More than half got one because parents wanted to call or text them. MediaSmarts.",
+      "seconds": 7
+    },
+    {
+      "type": "quote",
+      "kicker": "The one rule for every age",
+      "text": "If something goes wrong, come and tell me right away and we'll find a solution together.",
+      "name": "MediaSmarts",
+      "role": "Helping kids get a healthy start with phones",
+      "seconds": 7
+    },
+    {
+      "type": "point",
+      "lead": "After this week's news from Martensville, Sask.:",
+      "text": "That rule beats [[any app setting]]",
+      "seconds": 5.5
+    },
+    {
+      "type": "notes",
+      "title": "Before you wrap it",
+      "seconds": 11,
+      "notes": [
+        "Pick places phones don't go: bedrooms, meals",
+        {
+          "text": "Write the rules [[together]]",
+          "hot": true
+        },
+        "Training wheels: not every app on day one"
+      ]
+    },
+    {
+      "type": "point",
+      "lead": "Only 1 in 10 Canadian kids has ever sent a sext.",
+      "text": "Don't [[oversell]] the scary stuff",
+      "seconds": 6,
+      "theme": "sage"
+    },
+    {
+      "type": "point",
+      "lead": "MediaSmarts: the more common teens think something is,",
+      "text": "the more likely they [[think it's okay]]",
+      "seconds": 6,
+      "theme": "deep"
+    },
+    {
+      "type": "point",
+      "lead": "Our take: more freedom, not more monitoring.",
+      "text": "A first phone should build [[independence.]]",
+      "seconds": 6
+    },
+    {
+      "type": "outro"
+    }
+  ]
+}
