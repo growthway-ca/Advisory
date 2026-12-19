@@ -171,6 +171,11 @@
   .mini .body { padding:10px 12px 12px; display:flex; flex-direction:column; gap:4px; }
   .mini .t { font-weight:700; font-size:14px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .mini .m { font-size:12px; color:var(--muted); }
+  .mini .m.when b { color:var(--ink); font-weight:700; }
+  .qa { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+  .qa button { padding:7px 4px; font-size:12.5px; line-height:1.2; min-width:0; white-space:nowrap; }
+  .qa button[data-qa="sched"] { grid-column:1 / -1; }
+  .qa button.no { color:var(--rust); }
   .empty { padding:40px 20px; text-align:center; }
   .mini .pill, .mini .chip { font-size:11px; padding:2px 8px; }
   html, body { overflow-x:hidden; }
@@ -310,6 +315,28 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.displa
 function fmt(ts) { return ts ? new Date(ts).toLocaleString("en-CA", { dateStyle: "medium", timeStyle: "short" }) : ""; }
 function localInput(d) { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
 function defaultSlot() { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(11, 30, 0, 0); return d; }
+// When a pending post would go out if Matt taps Schedule: its own time if that's still ahead; a reply about 10 minutes
+// from now (replies only work while the conversation is fresh); anything else the next open slot (8:30, 11:30, 16:30,
+// 19:30 local) that no other scheduled post on the same account already uses.
+const SLOTS = [[8, 30], [11, 30], [16, 30], [19, 30]];
+let queuePosts = [];
+function suggestTime(p) {
+  const soon = Date.now() + 10 * 60000;
+  if (p.scheduled_for && new Date(p.scheduled_for) > soon && !p.reply_to) return new Date(p.scheduled_for);
+  if (p.reply_to) { const d = new Date(soon); d.setSeconds(0, 0); d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5); return d; }
+  const taken = new Set(queuePosts.filter((q) => q.id !== p.id && q.account_id === p.account_id && q.status === "approved" && q.scheduled_for).map((q) => Math.round(new Date(q.scheduled_for) / 60000)));
+  for (let day = 0; day < 14; day++) for (const [h, m] of SLOTS) {
+    const d = new Date(); d.setDate(d.getDate() + day); d.setHours(h, m, 0, 0);
+    if (d > soon && !taken.has(Math.round(d / 60000))) return d;
+  }
+  return defaultSlot();
+}
+const whenLabel = (d) => { const t = new Date(), tm = new Date(t); tm.setDate(t.getDate() + 1);
+  const time = d.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+  if (d.toDateString() === t.toDateString()) return (d - t < 30 * 60000 ? "in a few minutes" : `today ${time}`);
+  if (d.toDateString() === tm.toDateString()) return `tomorrow ${time}`;
+  return `${d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" })} ${time}`; };
+const bskyOk = (p) => p.kind !== "text" || isLi(p) || (p.caption ?? "").trim() && bskyLen(p.caption) <= 300;
 const acct = (id) => accounts.find((a) => a.id === id) ?? {};
 const isBsky = (p) => acct(p.account_id).platform === "bluesky";
 const isLi = (p) => acct(p.account_id).platform === "linkedin";
@@ -430,6 +457,7 @@ async function renderQueue() {
   const el = $("#queue");
   const { data: posts, error } = await scope(sb.from("posts").select(POST_COLS)).in("status", ["pending", "approved", "publishing", "failed"]).order("created_at", { ascending: false });
   if (error) { el.innerHTML = `<p class="err">${esc(error.message)}</p>`; return; }
+  queuePosts = posts;
   const byPlat = (pl) => posts.filter((p) => platOf(p) === pl).length;
   const inPlat = posts.filter((p) => !platf || platOf(p) === platf);
   const n = (st) => inPlat.filter((p) => p.status === st).length;
@@ -442,20 +470,48 @@ async function renderQueue() {
   $("#runpub").onclick = async (e) => { e.target.disabled = true; try { const r = await callFn("publisher"); toast(r.log.length ? r.log.join(" · ") : "Nothing due right now"); } catch (err) { toast(err.message); } e.target.disabled = false; renderQueue(); };
   for (const b of el.querySelectorAll("[data-qf]")) b.onclick = () => { queueFilter = b.dataset.qf; renderQueue(); };
   for (const b of el.querySelectorAll("[data-plat]")) b.onclick = () => { platf = platf === b.dataset.plat ? "" : b.dataset.plat; try { localStorage.setItem("platf", platf); } catch {} renderQueue(); };
-  for (const p of shown) $(`#m-${p.id}`).onclick = () => { openSheet(postCard(p)); wirePost(p); };
+  for (const p of shown) {
+    const card = $(`#m-${p.id}`);
+    const open = () => { openSheet(postCard(p)); wirePost(p); };
+    card.onclick = (e) => { if (!e.target.closest("[data-qa]")) open(); };
+    card.onkeydown = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); open(); } };
+    for (const b of card.querySelectorAll("[data-qa]")) b.onclick = (e) => { e.stopPropagation(); quickAct(p, b.dataset.qa, b); };
+  }
+}
+async function quickAct(p, a, btn) {
+  const who = isLi(p) ? acct(p.account_id).label : "@" + acct(p.account_id).handle;
+  if (a === "sched" || a === "now") {
+    if (!bskyOk(p)) { toast("Open the post to fix it first: it's over 300 characters or empty"); return; }
+    if (a === "now" && !confirm(`Post this to ${who}${onNet(acct(p.account_id))} now?`)) return;
+    const t = a === "now" ? new Date() : suggestTime(p);
+    btn.disabled = true;
+    const { error } = await sb.from("posts").update({ status: "approved", scheduled_for: t.toISOString(), approved_at: new Date().toISOString(), error: null }).eq("id", p.id).eq("status", "pending");
+    if (error) { toast(error.message); btn.disabled = false; return; }
+    if (a === "now") { try { const r = await callFn("publisher"); toast(r.log.join(" · ") || "Sent"); } catch (e) { toast(e.message); } }
+    else toast(`Scheduled ${whenLabel(t)}`);
+  }
+  if (a === "reject") {
+    btn.disabled = true;
+    const { error } = await sb.from("posts").update({ status: "rejected" }).eq("id", p.id).eq("status", "pending");
+    if (error) { toast(error.message); btn.disabled = false; return; }
+    toast("Rejected");
+  }
+  renderQueue();
 }
 function miniPost(p) {
   const img = thumbOf(p);
-  const when = p.status === "approved" && p.scheduled_for ? shortTime(p.scheduled_for) : `Added ${shortTime(p.created_at)}`;
-  return `<button class="mini" id="m-${p.id}" aria-label="${esc(p.title ?? "Post")}">
+  const when = p.status === "approved" && p.scheduled_for ? `Posts <b>${whenLabel(new Date(p.scheduled_for))}</b>`
+    : p.status === "pending" ? `Posts <b>${whenLabel(suggestTime(p))}</b>` : `Added ${shortTime(p.created_at)}`;
+  const qa = p.status === "pending" ? `<div class="qa"><button data-qa="sched">Schedule</button><button class="ghost" data-qa="now">Post now</button><button class="ghost no" data-qa="reject">Reject</button></div>` : "";
+  return `<div class="mini" id="m-${p.id}" role="button" tabindex="0" aria-label="${esc(p.title ?? "Post")}">
     ${p.kind === "text" ? `<div class="bskmini"><div class="top"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span>${p.category ? `<span class="chip dark">${esc(p.category)}</span>` : ""}</div>${bskPreview(p)}</div>` : `<div class="thumb">${img ? `<img src="${esc(img)}" loading="lazy" alt="">` : p.video_path ? `<video src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : ""}
       <div class="top"><span class="pill ${p.status}">${STATUS_LABEL[p.status] ?? p.status}</span>${p.variant ? `<span class="chip dark">A/B · ${esc(p.variant)}</span>` : ""}</div>
       <div class="over">${isSlides(p) ? `<span class="chip">${isLi(p) ? "LinkedIn · " : ""}${p.kind === "document" ? "Document" : "Carousel"} · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>`}
-    <div class="body"><div class="t">${esc(p.title ?? "Untitled")}</div><div class="m">${isLi(p) ? esc(acct(p.account_id).label ?? "") : `@${esc(acct(p.account_id).handle ?? "")}`} · ${when}</div>${p.error ? `<div class="m err">Needs attention</div>` : ""}</div></button>`;
+    <div class="body"><div class="t">${esc(p.title ?? "Untitled")}</div><div class="m">${isLi(p) ? esc(acct(p.account_id).label ?? "") : `@${esc(acct(p.account_id).handle ?? "")}`}</div><div class="m when">${when}</div>${p.error ? `<div class="m err">Needs attention</div>` : ""}${qa}</div></div>`;
 }
 function postCard(p) {
   const a = acct(p.account_id);
-  const when = p.scheduled_for ? new Date(p.scheduled_for) : defaultSlot();
+  const when = p.status === "pending" ? suggestTime(p) : p.scheduled_for ? new Date(p.scheduled_for) : defaultSlot();
   const editable = p.status === "pending" || p.status === "failed";
   return `<div class="post" id="p-${p.id}">
     ${p.kind === "text" ? "" : isSlides(p) ? `<div class="strip">${(p.media ?? []).map((m) => `<img src="${PUBLIC}${esc(m)}" loading="lazy">`).join("")}</div>` : `<video src="${PUBLIC}${esc(p.video_path)}" ${p.cover_path ? `poster="${PUBLIC}${esc(p.cover_path)}"` : ""} controls playsinline preload="metadata"></video>`}
