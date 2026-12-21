@@ -339,6 +339,42 @@ export const LESSONS = {
     evidence: { lead: 'A claim-check table, a one-page brief, the disclosure log and a reflection:', frame: 'The AI left out <span class="fill">___</span>. We found them in <span class="fill">___</span>.' },
     css: DEMO_CSS,
   },
+  'test-the-tower': {
+    tier: 'learn', glyph: 'science', mood: 'calm',
+    vhook: "The computer said squares are strongest. <em>Grade 3s test it.</em>", shareTo: 'Grade 3 teacher',
+    vsteps: ['Read the computer’s answer.', 'Build two paper towers.', 'Stack books. Who was right?'],
+    title: 'Test the Tower',
+    gradeText: 'Grade 3', subject: 'Science',
+    hook: 'A “computer” says square towers are strongest. Grade 3s build paper towers and find out for themselves.',
+    facts: ['50 to 60 min', 'No screens', 'AI-resistant'],
+    courseLine: 'Ontario Grade 3 Science and Technology · Strong and Stable Structures',
+    expectations: [
+      { code: 'A1.3', course: 'Grade 3 Science and Technology', quote: 'use an engineering design process and associated skills to [[design, build, and test]] devices, models, structures, and/or systems' },
+      { code: 'D2.3', course: 'Grade 3 Science and Technology', quote: 'identify the strength of a structure as its ability to support a load and [[describe ways to increase the strength of structures]], including ways to increase the strength of different materials used to build them' },
+      { code: 'D2.7', course: 'Grade 3 Science and Technology', quote: 'explain the role of [[struts and ties]] in structures under load' },
+    ],
+    goal: ['Students build and test paper towers to find out [[what makes a structure strong]],', 'and learn that a confident computer answer is something to test.'],
+    time: '50 to 60 minutes', stepsTitle: 'Paper, tape and a stack of books',
+    steps: ['Read the “computer’s” answer out loud. Vote.', 'Groups build a square tower and a triangle-braced tower.', 'Predict, then stack books one at a time.', 'Add a strut or a tie to the weaker tower. Test again.', 'Pool the results. Was the computer right?'],
+    demo: {
+      seconds: 16,
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
+        cap('The fair test', 'Same paper. Same tape. Same books.', 'The class checks the claim with its own evidence.', 8),
+        `${exampleTag(P)}
+        <div class="paper up" style="--d:.5s;padding:14px 20px;font-size:${P ? 30 : 26}px"><b>What the computer said:</b> “Square towers are always the strongest. Triangles are weak.”</div>
+        <div class="tbl">${[['Square tower', 'Held 3 books, then leaned and folded', 'n', '✗'], ['Triangle-braced tower', 'Held 7 books and stayed standing', 'y', '✓'], ['Square tower + one strut', 'Held 5 books: stronger than before', 'y', '✓']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="bubble tail up" style="--d:9s">“The computer sounded sure. Our test says it was wrong!”</div>`),
+    },
+    human: 'Building, testing and counting, and [[deciding together whether the claim holds up]].',
+    skills: ['Designing a fair test', 'Building and testing structures', 'Struts and ties', 'Recording results', 'Questioning a confident claim'],
+    why: [
+      { b: 'Hands-on', s: 'Paper, tape and books. Every result happens on the desk, where everyone can see it.' },
+      { b: 'No screens', s: 'AI is the topic, not a tool. Grade 3s never touch a device.' },
+      { b: 'Lasting', s: 'Sounding sure isn’t the same as being right. Testing a claim is the habit they’ll need with AI.' },
+    ],
+    evidence: { lead: 'Each group’s recording sheet, both towers, and one sentence:', frame: 'The computer said <span class="fill">___</span>. Our test showed <span class="fill">___</span>.' },
+    css: (ctx) => DEMO_CSS(ctx),
+  },
   'trace-it-by-hand': {
     vertical: traceVertical,
     vhook: "Grade 11s find the bug <em>before the computer does</em>", shareTo: "computer science teacher",
