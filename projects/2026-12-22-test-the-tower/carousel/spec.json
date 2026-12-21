@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-22-project-test-the-tower",
+  "caption": "Free lesson: Test the Tower (Grade 3 Science and Technology). 📚🏗️\n\nThe teacher reads a card labelled \"What the computer said\": square towers are always the strongest, and triangles are weak. The class votes: do we believe it? Then groups build two paper towers from the same paper and tape, one with square sides and one braced with triangles, predict which is stronger, and stack books on top one at a time. They add a strut or a tie to the weaker tower and test it again. The class pools its results and decides: was the computer right?\n\nWhy it works for AI literacy: Grade 3s never touch a device. They learn the habit that matters most with AI: something can sound very sure and still be wrong, so we test it. Paper, tape and a stack of books. A calm, hands-on lesson for the last days before the break.\n\nOntario Grade 3 Science and Technology A1.3, D2.3 and D2.7. Teaching elsewhere? It fits any early-grade unit on structures and forces.\n\nFull lesson, free: growthway.ca/projects (link in bio).\n\n👇 Squares or triangles: what would your class predict?",
+  "hashtags": ["#Grade3", "#ScienceTeacher", "#STEM", "#AIliteracy", "#OntarioEducation", "#Teachers", "#Growthway"],
+  "slides": [
+    { "type": "title", "theme": "cream", "kicker": "Free lesson · Grade 3 Science", "text": "Test the [[tower]]", "sub": "The computer sounded sure. The class checks." },
+    { "type": "list", "title": "How it runs", "items": ["Read the computer's answer. Vote.", "Build a square and a triangle tower", "Stack books until one falls", "Add a strut or tie. Test again."] },
+    { "type": "scorecard", "title": "Example: one group's results", "rows": [
+      { "label": "Square tower", "status": "no", "note": "Held 3 books, then folded" },
+      { "label": "Triangle-braced tower", "status": "yes", "note": "Held 7 books" },
+      { "label": "Square tower + one strut", "status": "part", "note": "Held 5 books" }
+    ], "source": "Example: \"What the computer said\": square towers are always strongest" },
+    { "type": "point", "lead": "What must stay human:", "text": "Building, testing, and [[deciding together]] if the claim holds up" },
+    { "type": "point", "theme": "sage", "lead": "Close with:", "text": "It sounded sure. [[How did we find out?]]" },
+    { "type": "scorecard", "title": "Ontario curriculum", "rows": [
+      { "label": "A1.3 Design, build and test", "status": "yes", "note": "Grade 3" },
+      { "label": "D2.3 Increase a structure's strength", "status": "yes", "note": "Grade 3" },
+      { "label": "D2.7 Struts and ties under load", "status": "yes", "note": "Grade 3" }
+    ], "source": "Grade 3 Science and Technology, Strands A and D" },
+    { "type": "outro" }
+  ]
+}
