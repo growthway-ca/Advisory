@@ -1,0 +1,82 @@
+{
+  "slug": "2026-12-21-ai-agent-every-student",
+  "title": "Every college student gets an AI agent. Is your teen ready?",
+  "caption": "Ottawa says every post-secondary student will get a \"trusted\" AI agent in the new year. Is your teen ready for one? 🎓🤖\n\nWhat happened: in an update on the federal AI for All strategy, Prime Minister Mark Carney said: \"In the new year we will give post-secondary students, every post-secondary student, access to a trusted AI agent\" (VOCM, Dec. 20).\n\nWhy it matters: handing a student an AI agent is the easy part. Knowing when not to trust it is the skill, and it's built in high school, at home and in class, not on day one of college.\n\nOur take: three habits are worth practising before graduation. Check an AI answer against a real source. Say when AI helped. Keep personal details out of the chat.\n\nThis week: the free federal course \"AI for All: Essentials for Canadians\" covers \"AI fundamentals, AI-generated content and misinformation, privacy, digital safety, and responsible AI use.\" It's a good one to do together over the break.\n\nSend this to a parent of a Grade 11 or 12 student. 💬\n\nSources: VOCM News (Dec. 20, 2026); Government of Canada, AI for All course release (Dec. 2026).",
+  "hashtags": [
+    "#Parents",
+    "#HighSchool",
+    "#AIliteracy",
+    "#PostSecondary",
+    "#CanadianParents",
+    "#Growthway"
+  ],
+  "music": "focus",
+  "scenes": [
+    {
+      "type": "title",
+      "theme": "rust",
+      "kicker": "For parents of teens",
+      "text": "Every college student gets an AI agent. [[Is your teen ready?]]",
+      "seconds": 5
+    },
+    {
+      "type": "quote",
+      "kicker": "Ottawa's promise",
+      "text": "In the new year we will give post-secondary students, every post-secondary student, access to a trusted AI agent.",
+      "name": "Prime Minister Mark Carney",
+      "role": "Via VOCM News, Dec. 20, 2026",
+      "seconds": 8
+    },
+    {
+      "type": "point",
+      "lead": "The tool is the easy part.",
+      "text": "Knowing when [[not to trust it]] is the skill",
+      "seconds": 6,
+      "theme": "deep"
+    },
+    {
+      "type": "point",
+      "lead": "And that skill isn't learned on day one of college.",
+      "text": "It's built in [[high school]]",
+      "seconds": 5.5,
+      "theme": "sage"
+    },
+    {
+      "type": "notes",
+      "title": "3 habits before graduation",
+      "seconds": 11,
+      "notes": [
+        "Check an AI answer against a real source",
+        {
+          "text": "Say when AI [[helped]]",
+          "hot": true
+        },
+        "Keep personal details out of the chat"
+      ]
+    },
+    {
+      "type": "point",
+      "theme": "cream",
+      "lead": "Ask your teen tonight:",
+      "text": "\"How do you check if AI is [[right]]?\"",
+      "seconds": 5.5
+    },
+    {
+      "type": "quote",
+      "kicker": "Free this week",
+      "text": "AI fundamentals, AI-generated content and misinformation, privacy, digital safety, and responsible AI use.",
+      "name": "AI for All: Essentials for Canadians",
+      "role": "What the free federal course covers",
+      "seconds": 8
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "Take it [[together]] over the break",
+      "seconds": 5.5
+    },
+    {
+      "type": "outro"
+    }
+  ]
+}
