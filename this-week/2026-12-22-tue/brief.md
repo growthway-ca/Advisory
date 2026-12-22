@@ -33,7 +33,7 @@ CBC reports that girls at Martensville High School say a classmate made fake nud
 **Matt · Bluesky:** none today (it's in your on-camera script instead).
 **Matt · X**
 ```text
-Worth saying to your teen over the break: sharing a fake nude of someone without consent is now a crime in Canada. Bill C-16 got royal assent in June. "It was just AI" isn't a defence.
+Worth saying to your teen over the break: sharing a fake nude of someone without consent is now a crime in Canada. Bill C-16 got royal assent in June. And if it happens to them, they can tell you.
 ```
 **Growthway · X**
 ```text
