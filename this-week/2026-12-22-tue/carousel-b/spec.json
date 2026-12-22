@@ -1,0 +1,16 @@
+{
+  "slug": "cb-7-day-family",
+  "caption": "A 7-day plan to start talking about AI as a family, for the slow days between holidays. Save it, and start tomorrow. 🗓️\n\nNo tech skills needed. Ten minutes a day, mostly questions, and your kid does most of the talking.\n\nDay 7 is the one that matters most. In MediaSmarts' words, the rule for kids of every age is \"if something goes wrong, come and tell me right away and we'll find a solution together.\"\n\nSend this to a parent who's looking for something to do on Boxing Day. 💬\n\nSource for Day 7: MediaSmarts, \"Helping kids get a healthy start with phones.\"",
+  "hashtags": ["#Parents", "#FamilyTime", "#AIliteracy", "#HolidayBreak", "#CanadianParents", "#Growthway"],
+  "slides": [
+    { "type": "title", "theme": "sage", "kicker": "Save this", "text": "A 7-day plan to talk about AI [[as a family]]", "sub": "Ten minutes a day over the break. Mostly questions." },
+    { "type": "item", "n": 1, "of": 7, "kicker": "Day 1", "text": "Ask, then [[just listen.]]", "body": "\"What do you and your friends actually use AI for?\" No judging, no lecture. Today is for finding out.", "tipLabel": "Try", "tip": "Ask what they like about it, too." },
+    { "type": "item", "n": 2, "of": 7, "kicker": "Day 2", "text": "Try one [[together.]]", "body": "Ask a chatbot about something you both know well: your town, a team, a family recipe. Spot what it gets wrong." },
+    { "type": "item", "n": 3, "of": 7, "kicker": "Day 3", "text": "Play [[real or fake?]]", "body": "Find a few viral photos or videos. Ask: how would we check? Who posted it first? Does anyone else report it?" },
+    { "type": "item", "n": 4, "of": 7, "kicker": "Day 4", "text": "Write one house rule [[together.]]", "body": "One rule, written by both of you. Where AI is fine (brainstorming, explaining) and where it isn't (doing the work)." },
+    { "type": "item", "n": 5, "of": 7, "kicker": "Day 5", "text": "Make a [[never type this]] list.", "body": "Full name, address, school, passwords, photos of friends. What else goes on it? Let them add to the list." },
+    { "type": "item", "n": 6, "of": 7, "kicker": "Day 6", "text": "Homework mode: [[explain, don't answer.]]", "body": "Practise asking AI to explain a topic they're stuck on, then have them teach it back to you in their own words." },
+    { "type": "item", "n": 7, "of": 7, "kicker": "Day 7", "text": "Say [[the one rule]] out loud.", "body": "\"If something goes wrong, come and tell me right away and we'll find a solution together.\"", "source": "MediaSmarts" },
+    { "type": "outro" }
+  ]
+}
