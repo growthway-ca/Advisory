@@ -2,3 +2,5 @@ node_modules/
 reels/*/out-draft/
 site/publish/
 content/posts/*/out-draft/
+reels/day-one/out/frames/
+reels/day-one/out/day-one.html
