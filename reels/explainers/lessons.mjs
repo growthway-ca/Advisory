@@ -339,6 +339,42 @@ export const LESSONS = {
     evidence: { lead: 'A claim-check table, a one-page brief, the disclosure log and a reflection:', frame: 'The AI left out <span class="fill">___</span>. We found them in <span class="fill">___</span>.' },
     css: DEMO_CSS,
   },
+  'shrink-the-solar-system': {
+    tier: 'build', glyph: 'science', mood: 'calm',
+    vhook: "The AI shrank the solar system. <em>Grade 9s checked its math.</em>", shareTo: 'Grade 9 science teacher',
+    vsteps: ['Ask AI to scale it to the hallway.', 'Check every distance against NASA.', 'Build it. Walk it.'],
+    title: 'Shrink the Solar System',
+    gradeText: 'Grade 9', subject: 'Science',
+    hook: 'Grade 9s ask an AI to shrink the solar system to fit the hallway, check its math against NASA’s own numbers, then walk it.',
+    facts: ['1 to 2 classes', 'AI + disclosure', 'AI-productive'],
+    courseLine: 'Ontario SNC1W Science · Earth and Space Science: Space Exploration',
+    expectations: [
+      { code: 'E2.5', course: 'SNC1W Science', quote: '[[quantify distances in the solar system]] and the universe by applying an understanding of relative distances and sizes and using appropriate units of measure' },
+      { code: 'E2.4', course: 'SNC1W Science', quote: 'describe major components of the solar system and the universe and [[compare their characteristics]]' },
+      { code: 'A1.1', course: 'SNC1W Science', quote: 'apply a [[scientific research process]] and associated skills to conduct investigations, making connections between their research and the scientific concepts they are learning' },
+    ],
+    goal: ['Students use AI to draft a scale model of the solar system,', 'then [[verify every distance against a primary source]] and build it.'],
+    time: '1 to 2 classes', stepsTitle: 'Draft with AI. Check with NASA. Walk it.',
+    steps: ['Guess first: where does Earth go?', 'Ask the chatbot to scale the distances to your hallway.', 'Check each one against NASA’s Planetary Fact Sheet.', 'Fix what’s wrong. Log what the AI did.', 'Tape it out and walk it together.'],
+    demo: {
+      seconds: 16,
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
+        cap('The verification table', 'Every distance. Every source.', 'The AI drafts it. Students prove it.', 8),
+        `${exampleTag(P)}
+        <div class="paper up" style="--d:.5s;padding:14px 20px;font-size:${P ? 30 : 26}px"><b>The AI's draft:</b> “Space the eight planets evenly down your 30 m hallway.”</div>
+        <div class="tbl">${[['Planets evenly spaced', 'NASA fact sheet: the inner planets crowd near the Sun', 'n', '✗'], ['Our scaling: Earth just steps from the Sun', 'Checked against the fact sheet', 'y', '✓'], ['Neptune at the far end', 'Matches the scale we chose', 'y', '✓']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="bubble tail up" style="--d:9s">“The AI made it look like a poster. The real thing is mostly empty space!”</div>`),
+    },
+    human: 'Checking each number against the source, doing the scaling, and [[deciding what to trust when the AI and the data disagree]].',
+    skills: ['Scaling and units', 'Using a primary data source', 'Checking an AI answer', 'Disclosing AI use', 'Comparing planets'],
+    why: [
+      { b: 'Real data', s: 'Every distance is checked against NASA’s own fact sheet, not the chatbot’s memory.' },
+      { b: 'Honest AI use', s: 'The AI does the first draft. Students log what it did and what they fixed.' },
+      { b: 'Unforgettable', s: 'Walking the hallway makes the scale real: the inner planets crowd together, the outer ones are a long walk away.' },
+    ],
+    evidence: { lead: 'The verification table, the disclosure log, and a photo of the model:', frame: 'The AI said <span class="fill">___</span>. The source showed <span class="fill">___</span>.' },
+    css: (ctx) => DEMO_CSS(ctx),
+  },
   'test-the-tower': {
     tier: 'learn', glyph: 'science', mood: 'calm',
     vhook: "The computer said squares are strongest. <em>Grade 3s test it.</em>", shareTo: 'Grade 3 teacher',

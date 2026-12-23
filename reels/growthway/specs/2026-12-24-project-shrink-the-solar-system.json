@@ -1,0 +1,22 @@
+{
+  "slug": "2026-12-24-project-shrink-the-solar-system",
+  "caption": "Free lesson: Shrink the Solar System (Grade 9 Science). 🪐📏\n\nEach group asks an AI chatbot to scale the planets' distances from the Sun to fit the school hallway. Then they check every number against NASA's Planetary Fact Sheet, redo the scaling themselves, and mark each AI answer right, close or wrong. They log what the AI did and what they fixed, tape out the corrected model, and walk it together.\n\nWhy it works for AI literacy: the AI does the fiddly first draft, and students prove which parts hold up using real data. Walking the hallway makes the scale stick: the inner planets crowd near the Sun, and the outer ones are a long walk away. Low prep, and a calm one for the first week back.\n\nOntario SNC1W Science E2.5, E2.4 and A1.1. Teaching elsewhere? It fits any Grade 9 unit on the solar system.\n\nFull lesson, free: growthway.ca/projects (link in bio).\n\n👇 Where would your class put Earth on a 30 m hallway?",
+  "hashtags": ["#Grade9", "#ScienceTeacher", "#Space", "#AIliteracy", "#OntarioEducation", "#Teachers", "#Growthway"],
+  "slides": [
+    { "type": "title", "theme": "deep", "kicker": "Free lesson · Grade 9 Science", "text": "Shrink the [[solar system]]", "sub": "AI drafts the scale model. The class checks it against NASA." },
+    { "type": "list", "title": "How it runs", "items": ["Guess first: where does Earth go?", "Ask AI to scale it to the hallway", "Check every distance against NASA", "Fix it, tape it out, walk it"] },
+    { "type": "scorecard", "title": "Example: one group's check", "rows": [
+      { "label": "Planets evenly spaced", "status": "no", "note": "Inner planets crowd near the Sun" },
+      { "label": "Earth near the Sun end", "status": "yes", "note": "Matches the fact sheet" },
+      { "label": "Neptune at the far end", "status": "yes", "note": "Matches the scale chosen" }
+    ], "source": "Example: checked against NASA's Planetary Fact Sheet" },
+    { "type": "point", "lead": "What must stay human:", "text": "Checking each number, and [[deciding what to trust]]" },
+    { "type": "point", "theme": "sage", "lead": "Close with:", "text": "Where were our guesses furthest off? [[And the AI's?]]" },
+    { "type": "scorecard", "title": "Ontario curriculum", "rows": [
+      { "label": "E2.5 Quantify distances in space", "status": "yes", "note": "SNC1W" },
+      { "label": "E2.4 Compare solar system components", "status": "yes", "note": "SNC1W" },
+      { "label": "A1.1 Scientific research process", "status": "yes", "note": "SNC1W" }
+    ], "source": "SNC1W Science, Strands A and E" },
+    { "type": "outro" }
+  ]
+}
