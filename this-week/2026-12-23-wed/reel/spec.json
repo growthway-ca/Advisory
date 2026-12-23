@@ -1,0 +1,84 @@
+{
+  "slug": "2026-12-23-google-ai-switch",
+  "title": "Google paid $1B over AI and kids. Here's what changes.",
+  "caption": "Google agreed to pay US$1 billion to settle US Federal Trade Commission charges about AI and kids. Here's what changes for schools and families. 🔍\n\nWhat happened: the FTC alleged Google \"deceptively and unfairly integrated\" AI chatbot features into Google Search without giving parents the option to turn them off. Under the settlement, Google says schools and parents will \"in the coming months\" be able to choose a Google Search without AI Overviews, AI Mode or Lens, and schools can decide by grade level (K-12 Dive, Dec. 16).\n\nWhy it matters: \"Parents, not technology companies, get to decide when and how their children interact with powerful new technologies,\" said Christopher Mufarrige of the FTC. It's a US settlement, so Canadian schools on Google should ask whether the same controls come here.\n\nOur take: choice by grade beats all or nothing. Younger kids and senior students don't need the same settings.\n\nThis week: sit down with your kid and look at what's switched on in their accounts together.\n\nSend this to a parent whose kids use a school Google account. 💬\n\nSource: K-12 Dive, \"Schools, and parents, can turn off AI in Google Search under $1B settlement with FTC\" (Dec. 16, 2026).",
+  "hashtags": [
+    "#Parents",
+    "#Google",
+    "#AIliteracy",
+    "#EdTech",
+    "#CanadianParents",
+    "#Growthway"
+  ],
+  "music": "focus",
+  "scenes": [
+    {
+      "type": "title",
+      "theme": "deep",
+      "kicker": "For parents and schools",
+      "text": "Google paid $1B over AI and kids. [[Here's what changes.]]",
+      "seconds": 5
+    },
+    {
+      "type": "stat",
+      "kicker": "The settlement",
+      "value": 1,
+      "prefix": "US$",
+      "suffix": "B",
+      "label": "What Google agreed to pay the US Federal Trade Commission",
+      "source": "K-12 Dive, Dec. 16, 2026",
+      "seconds": 6
+    },
+    {
+      "type": "point",
+      "theme": "forest",
+      "lead": "The FTC's claim:",
+      "text": "AI went into Search with [[no off switch]] for parents",
+      "seconds": 6
+    },
+    {
+      "type": "quote",
+      "kicker": "Why it matters",
+      "text": "Parents, not technology companies, get to decide when and how their children interact with powerful new technologies.",
+      "name": "Christopher Mufarrige",
+      "role": "US Federal Trade Commission",
+      "seconds": 8
+    },
+    {
+      "type": "notes",
+      "title": "What changes, in the coming months",
+      "seconds": 11,
+      "notes": [
+        "Search without AI Overviews, AI Mode or Lens",
+        {
+          "text": "Schools choose [[by grade]]",
+          "hot": true
+        },
+        "Parents get controls for child accounts"
+      ]
+    },
+    {
+      "type": "point",
+      "theme": "cream",
+      "lead": "It's a US settlement.",
+      "text": "Canadian schools: [[ask for the same switch]]",
+      "seconds": 6
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "Choice by grade beats [[all or nothing]]",
+      "seconds": 5.5
+    },
+    {
+      "type": "point",
+      "theme": "sage",
+      "lead": "This week, at home:",
+      "text": "Look at what's [[switched on]] together",
+      "seconds": 5.5
+    },
+    {
+      "type": "outro"
+    }
+  ]
+}
