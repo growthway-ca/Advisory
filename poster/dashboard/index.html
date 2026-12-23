@@ -316,15 +316,25 @@ function fmt(ts) { return ts ? new Date(ts).toLocaleString("en-CA", { dateStyle:
 function localInput(d) { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
 function defaultSlot() { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(11, 30, 0, 0); return d; }
 // When a pending post would go out if Matt taps Schedule: its own time if that's still ahead; a reply about 10 minutes
-// from now (replies only work while the conversation is fresh); anything else the next open slot (8:30, 11:30, 16:30,
-// 19:30 local) that no other scheduled post on the same account already uses.
+// from now (replies only work while the conversation is fresh); an Instagram post 11:30 on the next day with no other
+// Instagram post scheduled on that account (one a day); anything else the next open slot (8:30, 11:30, 16:30, 19:30).
 const SLOTS = [[8, 30], [11, 30], [16, 30], [19, 30]];
 let queuePosts = [];
 function suggestTime(p) {
   const soon = Date.now() + 10 * 60000;
   if (p.scheduled_for && new Date(p.scheduled_for) > soon && !p.reply_to) return new Date(p.scheduled_for);
   if (p.reply_to) { const d = new Date(soon); d.setSeconds(0, 0); d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5); return d; }
-  const taken = new Set(queuePosts.filter((q) => q.id !== p.id && q.account_id === p.account_id && q.status === "approved" && q.scheduled_for).map((q) => Math.round(new Date(q.scheduled_for) / 60000)));
+  const mine = queuePosts.filter((q) => q.id !== p.id && q.account_id === p.account_id && q.status === "approved" && q.scheduled_for);
+  // Instagram: one post a day at most (the reset), at 11:30, on the first day with nothing scheduled for that account.
+  if (platOf(p) === "instagram") {
+    const busy = new Set(mine.map((q) => new Date(q.scheduled_for).toDateString()));
+    for (let day = 0; day < 30; day++) {
+      const d = new Date(); d.setDate(d.getDate() + day); d.setHours(11, 30, 0, 0);
+      if (d > soon && !busy.has(d.toDateString())) return d;
+    }
+    return defaultSlot();
+  }
+  const taken = new Set(mine.map((q) => Math.round(new Date(q.scheduled_for) / 60000)));
   for (let day = 0; day < 14; day++) for (const [h, m] of SLOTS) {
     const d = new Date(); d.setDate(d.getDate() + day); d.setHours(h, m, 0, 0);
     if (d > soon && !taken.has(Math.round(d / 60000))) return d;
