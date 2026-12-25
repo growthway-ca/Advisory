@@ -1,0 +1,86 @@
+{
+  "slug": "2026-12-25-ask-in-january",
+  "title": "3 questions to ask your school about AI in January",
+  "caption": "Three questions to ask your kid's school about AI when classes start again in January. Save this one. 📌\n\nWhy now: \"over 75 per cent of students use generative AI for schoolwork in Canada,\" yet \"59 per cent of Canadian educators don't believe the education system is adequately prepared,\" New Westminster trustee Liz Fajber said, citing KPMG. Her B.C. board just voted unanimously to write its own AI policy, and asked the province for one too (Freshet News, Dec. 23).\n\nThe three questions:\n1. Do we have an AI policy, and can families read it?\n2. Who helped write it? Were students and parents asked?\n3. Have teachers had paid time to learn AI this year?\n\nOur take: clear policy and real teacher training come first. Bans and hype don't help kids learn.\n\nSend this to a parent who'll be at the first school meeting of the year. 💬\n\nSource: Freshet News, \"New Westminster Schools to advocate for provincewide school AI policy\" (Dec. 23, 2026).",
+  "hashtags": [
+    "#Parents",
+    "#BackToSchool",
+    "#AIliteracy",
+    "#SchoolPolicy",
+    "#CanadianParents",
+    "#Growthway"
+  ],
+  "music": "bright",
+  "scenes": [
+    {
+      "type": "title",
+      "theme": "paper",
+      "kicker": "Save for January",
+      "text": "3 questions to ask your school [[about AI]]",
+      "seconds": 5
+    },
+    {
+      "type": "stat",
+      "kicker": "Why now",
+      "value": 75,
+      "suffix": "%+",
+      "label": "of Canadian students use generative AI for schoolwork",
+      "source": "KPMG, cited by Trustee Liz Fajber (Freshet News)",
+      "seconds": 6
+    },
+    {
+      "type": "stat",
+      "theme": "forest",
+      "kicker": "But",
+      "value": 59,
+      "suffix": "%",
+      "label": "of Canadian educators say the system isn't adequately prepared",
+      "source": "KPMG, cited by Trustee Liz Fajber (Freshet News)",
+      "seconds": 6
+    },
+    {
+      "type": "point",
+      "theme": "cream",
+      "lead": "One B.C. board just voted, unanimously,",
+      "text": "to write its own [[AI policy]]",
+      "seconds": 5.5
+    },
+    {
+      "type": "quote",
+      "kicker": "Another trustee, same meeting",
+      "text": "Parents are concerned about the use of AI.",
+      "name": "Trustee Mary Trentadue",
+      "role": "New Westminster Board of Education",
+      "seconds": 6
+    },
+    {
+      "type": "notes",
+      "title": "Ask in January",
+      "seconds": 12,
+      "notes": [
+        "Do we have an AI policy? Can families read it?",
+        {
+          "text": "Who helped [[write it]]?",
+          "hot": true
+        },
+        "Have teachers had paid time to learn AI?"
+      ]
+    },
+    {
+      "type": "point",
+      "lead": "Our take:",
+      "text": "Policy and training [[before]] bans or hype",
+      "seconds": 6
+    },
+    {
+      "type": "point",
+      "theme": "sage",
+      "lead": "Ask kindly. Ask once.",
+      "text": "Then [[offer to help]]",
+      "seconds": 5.5
+    },
+    {
+      "type": "outro"
+    }
+  ]
+}
