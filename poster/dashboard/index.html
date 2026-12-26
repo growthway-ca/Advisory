@@ -247,6 +247,56 @@
   @keyframes slidein { from { transform:translateX(40px); opacity:0; } }
   @keyframes slideup { from { transform:translateY(60px); opacity:0; } }
   @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+  /* Swipe review: one post at a time. Right = post now, left = reject, up = schedule. */
+  .swbtn { display:inline-flex; align-items:center; gap:8px; }
+  .sw { position:fixed; inset:0; z-index:45; display:flex; flex-direction:column; background:#EEF0E8;
+    background-image:radial-gradient(70vw 50vw at -10% -10%, rgba(209,231,174,.95), transparent 60%), radial-gradient(60vw 50vw at 110% 110%, rgba(196,99,47,.14), transparent 60%);
+    padding:max(10px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); overscroll-behavior:contain; }
+  .sw .bar { display:flex; align-items:center; gap:10px; max-width:560px; width:100%; margin:0 auto 10px; }
+  .sw .bar .x { width:38px; height:38px; padding:0; border-radius:50%; background:var(--glass-strong); color:var(--ink); box-shadow:none; border:1px solid var(--line); font-size:20px; line-height:1; }
+  .sw .bar .count { font-weight:800; letter-spacing:-.01em; }
+  .sw .bar .sp { flex:1; }
+  .sw .stage { position:relative; flex:1; min-height:0; max-width:560px; width:100%; margin:0 auto; }
+  .sw .card2 { position:absolute; inset:0; border-radius:24px; background:#fff; box-shadow:0 2px 4px rgba(8,31,21,.05), 0 24px 50px -20px rgba(8,31,21,.35);
+    display:flex; flex-direction:column; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; will-change:transform; }
+  .sw .card2.under { transform:scale(.95) translateY(14px); opacity:.7; pointer-events:none; }
+  .sw .card2.fly { transition:transform .32s ease-in, opacity .32s ease-in; }
+  .sw .card2.back { transition:transform .25s cubic-bezier(.2,.9,.3,1.2); }
+  .sw .chead { display:flex; align-items:center; gap:8px; padding:14px 16px 10px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .sw .chead .pl { width:22px; height:22px; flex:none; } .sw .chead .pl svg { width:22px; height:22px; display:block; }
+  .sw .chead b { font-size:15px; } .sw .chead .muted { font-size:13px; }
+  .sw .cbody { flex:1; min-height:0; overflow:hidden; padding:14px 16px 0; position:relative; }
+  .sw .cbody::after { content:""; position:absolute; left:0; right:0; bottom:0; height:28px; background:linear-gradient(transparent, #fff); pointer-events:none; }
+  .sw .cfoot { padding:10px 16px 14px; font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:center; }
+  .sw .cfoot b { color:var(--ink); }
+  .sw .lbl { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .sw .tp { display:grid; grid-template-columns:36px 1fr; gap:0 10px; }
+  .sw .tp .av { width:36px; height:36px; border-radius:50%; background:#dfe6da center/cover; display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--forest); }
+  .sw .tp .rail { grid-column:1; justify-self:center; width:2px; background:#d8ded4; min-height:10px; }
+  .sw .tp .who { font-size:14px; line-height:1.3; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; } .sw .tp .who span { color:var(--muted); }
+  .sw .tp .txt { font-size:15px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; margin:2px 0 4px; }
+  .sw .tp.root .txt { font-size:13.5px; color:#46534b; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .sw .tp.parent .txt { font-size:16.5px; display:-webkit-box; -webkit-line-clamp:10; -webkit-box-orient:vertical; overflow:hidden; }
+  .sw .tp .meta { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .sw .tp .pics { display:flex; gap:6px; margin:6px 0 8px; } .sw .tp .pics img { height:96px; max-width:48%; object-fit:cover; border-radius:10px; }
+  .sw .tp .qt { border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:13px; color:#46534b; margin:6px 0 8px; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .sw .gap { font-size:12px; color:var(--muted); margin:0 0 8px 46px; }
+  .sw .mine { margin-top:6px; background:var(--forest); color:#fff; border-radius:18px; padding:12px 14px; }
+  .sw .mine .lbl { color:var(--sage); }
+  .sw .mine .txt { font-size:16.5px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .sw .media { width:100%; max-height:46vh; object-fit:cover; border-radius:14px; display:block; background:#000; }
+  .sw .cap { white-space:pre-wrap; font-size:14.5px; margin-top:10px; overflow-wrap:anywhere; }
+  .sw .stamp { position:absolute; top:22px; z-index:3; padding:6px 14px; border:3px solid; border-radius:12px; font-weight:800; font-size:22px; letter-spacing:.04em; opacity:0; pointer-events:none; background:rgba(255,255,255,.9); }
+  .sw .stamp.r { left:20px; color:#1d7a46; transform:rotate(-12deg); } .sw .stamp.l { right:20px; color:#b2442a; transform:rotate(12deg); }
+  .sw .stamp.u { left:50%; top:auto; bottom:80px; transform:translateX(-50%); color:var(--forest); }
+  .sw .acts2 { display:flex; justify-content:center; align-items:flex-end; gap:22px; margin-top:14px; }
+  .sw .acts2 button { display:flex; flex-direction:column; align-items:center; gap:4px; background:transparent; box-shadow:none; color:var(--ink); padding:0; font-size:12px; font-weight:700; }
+  .sw .acts2 i { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:#fff; box-shadow:0 8px 20px -10px rgba(8,31,21,.45); font-style:normal; font-size:24px; }
+  .sw .acts2 .rej i { color:#b2442a; } .sw .acts2 .now i { color:#1d7a46; } .sw .acts2 .sch i { width:48px; height:48px; font-size:20px; color:var(--forest); }
+  .sw .undo { position:fixed; left:50%; top:calc(max(10px, env(safe-area-inset-top)) + 52px); transform:translateX(-50%); z-index:46; display:flex; gap:14px; align-items:center; background:rgba(8,31,21,.9); color:#fff; padding:10px 12px 10px 16px; border-radius:999px; font-size:14px; white-space:nowrap; }
+  .sw .undo button { background:var(--sage); color:var(--deep); padding:6px 14px; box-shadow:none; }
+  .sw .done { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px; color:var(--muted); }
+  .sw .done b { font-size:22px; color:var(--ink); }
 </style>
 </head>
 <body>
@@ -289,6 +339,7 @@
   <section id="inspo" hidden></section>
   <section id="accounts" hidden></section>
 </main>
+<div id="swipe" class="sw" hidden></div>
 <div id="toast"></div>
 <div id="sheet" class="sheet" hidden><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true"><button class="close" data-close aria-label="Close">×</button><div id="sheet-body"></div></div></div>
 
@@ -472,11 +523,12 @@ async function renderQueue() {
   const inPlat = posts.filter((p) => !platf || platOf(p) === platf);
   const n = (st) => inPlat.filter((p) => p.status === st).length;
   const shown = inPlat.filter((p) => queueFilter === "all" || p.status === queueFilter);
-  el.innerHTML = `<div class="pagehead"><div><h1>Queue</h1><div class="muted">Nothing posts until you approve it. Scheduled posts go out within 15 minutes of their time.</div></div><span class="sp"></span><button class="ghost" id="runpub">Run posting check</button></div>
+  el.innerHTML = `<div class="pagehead"><div><h1>Queue</h1><div class="muted">Nothing posts until you approve it. Scheduled posts go out within 15 minutes of their time.</div></div><span class="sp"></span>${n("pending") ? `<button class="swbtn" id="swopen">Review one by one · ${n("pending")}</button>` : ""}<button class="ghost" id="runpub">Run posting check</button></div>
     <div class="plat">${["instagram", "bluesky", "linkedin"].filter((k) => k !== "linkedin" || accounts.some((a) => a.platform === "linkedin") || byPlat(k)).map((k) => `<button data-plat="${k}" title="${netName({ platform: k })}" aria-label="${netName({ platform: k })}" class="${platf === k ? "on" : platf ? "off" : ""}" aria-pressed="${platf === k}">${LOGO[k]}<em>${byPlat(k)}</em></button>`).join("")}</div>
     <div class="stats">${[["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<div class="stat glass"><b>${n(k)}</b><span>${t}</span></div>`).join("")}</div>
     <div class="seg glass">${[["all", `All ${inPlat.length}`], ["pending", "Needs review"], ["approved", "Scheduled"], ["failed", "Failed"]].map(([k, t]) => `<button data-qf="${k}" class="${queueFilter === k ? "on" : ""}">${t}</button>`).join("")}</div>
     ${shown.length ? `<div class="grid">${shown.map(miniPost).join("")}</div>` : `<div class="card empty muted">${filt ? `Nothing here for @${esc(acct(filt).handle)}.` : "Nothing here."} New posts land in the queue as they're made.</div>`}`;
+  if ($("#swopen")) $("#swopen").onclick = openSwipe;
   $("#runpub").onclick = async (e) => { e.target.disabled = true; try { const r = await callFn("publisher"); toast(r.log.length ? r.log.join(" · ") : "Nothing due right now"); } catch (err) { toast(err.message); } e.target.disabled = false; renderQueue(); };
   for (const b of el.querySelectorAll("[data-qf]")) b.onclick = () => { queueFilter = b.dataset.qf; renderQueue(); };
   for (const b of el.querySelectorAll("[data-plat]")) b.onclick = () => { platf = platf === b.dataset.plat ? "" : b.dataset.plat; try { localStorage.setItem("platf", platf); } catch {} renderQueue(); };
@@ -519,6 +571,191 @@ function miniPost(p) {
       <div class="over">${isSlides(p) ? `<span class="chip">${isLi(p) ? "LinkedIn · " : ""}${p.kind === "document" ? "Document" : "Carousel"} · ${(p.media ?? []).length}</span>` : `<span class="chip">${p.trial ? "Trial reel" : "Reel"}</span>`}${p.format ? `<span class="chip">${esc(p.format)}</span>` : ""}</div></div>`}
     <div class="body"><div class="t">${esc(p.title ?? "Untitled")}</div><div class="m">${isLi(p) ? esc(acct(p.account_id).label ?? "") : `@${esc(acct(p.account_id).handle ?? "")}`}</div><div class="m when">${when}</div>${p.error ? `<div class="m err">Needs attention</div>` : ""}${qa}</div></div>`;
 }
+// ---------- swipe review ----------
+// One pending post at a time, like a dating app. Right = post now, left = reject, up = schedule at the suggested time.
+// Every swipe waits 5 seconds with an Undo before anything is saved. Tap the card to open the full editor.
+// For replies the thread is fetched live from Bluesky (top of the thread + the post being replied to); the
+// reply_context saved with the post is the fallback.
+let deck = [], deckAt = 0, swHeld = null, swThreads = new Map();
+const swAtUri = (url) => { const m = String(url ?? "").match(/bsky\.app\/profile\/([^/]+)\/post\/([^/?#]+)/); return m ? `at://${m[1]}/app.bsky.feed.post/${m[2]}` : null; };
+async function swThread(p) {
+  const uri = swAtUri(p.reply_context?.url);
+  if (!uri) return null;
+  if (swThreads.has(uri)) return swThreads.get(uri);
+  const job = fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getPostThread?uri=${encodeURIComponent(uri)}&depth=0&parentHeight=20`, { signal: AbortSignal.timeout(6000) })
+    .then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!d?.thread?.post) return null;
+      const chain = []; let t = d.thread;
+      while (t?.post) { chain.unshift(t.post); t = t.parent; }
+      return chain; // root first, the post being replied to last
+    }).catch(() => null);
+  swThreads.set(uri, job);
+  return job;
+}
+function swPost(post, cls, label) {
+  const a = post.author ?? {}, r = post.record ?? {}, e = post.embed ?? {};
+  const imgs = e.images ?? e.media?.images ?? [];
+  const q = e.record?.value ? e.record : e.record?.record?.value ? e.record.record : null;
+  const ext = e.external ?? e.media?.external;
+  return `<div class="tp ${cls}">
+    <div class="av" ${a.avatar ? `style="background-image:url('${esc(a.avatar)}')"` : ""}>${a.avatar ? "" : esc((a.displayName || a.handle || "?").slice(0, 1).toUpperCase())}</div>
+    <div>${label ? `<div class="lbl">${label}</div>` : ""}<div class="who"><b>${esc(a.displayName || a.handle)}</b> <span>@${esc(a.handle)}</span></div>
+      <div class="txt">${esc(r.text ?? "")}</div>
+      ${imgs.length ? `<div class="pics">${imgs.slice(0, 2).map((i) => `<img src="${esc(i.thumb)}" alt="${esc(i.alt ?? "")}">`).join("")}</div>` : ""}
+      ${q ? `<div class="qt"><b>@${esc(q.author?.handle ?? "")}</b> ${esc(q.value?.text ?? "")}</div>` : ext ? `<div class="qt">🔗 ${esc(ext.title || ext.uri)}</div>` : ""}
+      ${cls === "parent" ? `<div class="meta">♥ ${nfmt(post.likeCount ?? 0)} · ${nfmt(post.replyCount ?? 0)} replies · ${shortTime(r.createdAt ?? post.indexedAt)}</div>` : ""}
+    </div></div>`;
+}
+function swReplyBody(p, chain) {
+  let ctx;
+  if (chain?.length) {
+    const parent = chain[chain.length - 1], root = chain.length > 1 ? chain[0] : null, hidden = chain.length - 2;
+    ctx = (root ? swPost(root, "root", "Thread started by") + (hidden > 0 ? `<div class="gap">⋯ ${hidden} more in between</div>` : "") : "")
+      + swPost(parent, "parent", "You're replying to");
+  } else {
+    const c = p.reply_context ?? {};
+    ctx = `<div class="tp parent"><div class="av">${esc((c.author ?? "?").slice(0, 1).toUpperCase())}</div><div><div class="lbl">You're replying to</div>
+      <div class="who"><b>@${esc(c.author ?? "")}</b></div><div class="txt">${esc(c.text ?? "")}</div>
+      <div class="meta">${c.likes != null ? `♥ ${nfmt(c.likes)} · ` : ""}${chain === undefined ? "Loading the thread…" : "Couldn't load the thread"}</div></div></div>`;
+  }
+  return ctx + `<div class="mine"><div class="lbl">Your reply</div><div class="txt">${esc(p.caption ?? "")}</div></div>`;
+}
+function swCardBody(p) {
+  if (p.reply_to) return swReplyBody(p, undefined);
+  if (p.kind === "text") return bskPreview(p);
+  const img = thumbOf(p);
+  return `${p.video_path && !img ? `<video class="media" src="${PUBLIC}${esc(p.video_path)}#t=1" muted playsinline preload="metadata"></video>` : img ? `<img class="media" src="${esc(img)}" alt="">` : ""}
+    <div class="cap">${esc(p.caption ?? "")}</div>`;
+}
+function swCard(p, under) {
+  const a = acct(p.account_id), net = platOf(p);
+  const kind = p.reply_to ? "Reply" : p.kind === "text" ? "Post" : isSlides(p) ? `Carousel · ${(p.media ?? []).length}` : "Reel";
+  return `<div class="card2 ${under ? "under" : ""}" data-id="${p.id}">
+    <div class="stamp r">POST NOW</div><div class="stamp l">REJECT</div><div class="stamp u">SCHEDULE</div>
+    <div class="chead"><span class="pl">${LOGO[net] ?? ""}</span><b>${esc(kind)}</b><span class="muted">${isLi(p) ? esc(a.label ?? "") : `@${esc(a.handle ?? "")}`}</span></div>
+    <div class="cbody">${swCardBody(p)}</div>
+    <div class="cfoot"><span>${esc(p.title ?? "")}</span><span class="sp" style="flex:1"></span><span>Tap for details</span></div></div>`;
+}
+function openSwipe() {
+  deck = queuePosts.filter((p) => p.status === "pending" && (!platf || platOf(p) === platf));
+  deckAt = 0;
+  for (const p of deck.slice(0, 4)) if (p.reply_to) swThread(p);
+  $("#swipe").hidden = false; document.body.style.overflow = "hidden";
+  swDraw();
+}
+async function closeSwipe() {
+  await swCommit();
+  $("#swipe").hidden = true; $("#swipe").innerHTML = ""; document.body.style.overflow = "";
+  renderQueue();
+}
+function swDraw() {
+  const el = $("#swipe"), p = deck[deckAt], next = deck[deckAt + 1];
+  const left = deck.length - deckAt;
+  el.innerHTML = `<div class="bar"><button class="x" data-sw="close" aria-label="Close">×</button><span class="count">${left ? `${left} to review` : "All done"}</span><span class="sp"></span>
+      ${p ? `<span class="muted" style="font-size:13px">↑ schedules for <b>${whenLabel(suggestTime(p))}</b></span>` : ""}</div>
+    <div class="stage">${p ? (next ? swCard(next, true) : "") + swCard(p) : `<div class="done"><b>Queue cleared</b><span>Nothing left that needs your review.</span><button data-sw="close">Back to the queue</button></div>`}</div>
+    ${p ? `<div class="acts2"><button class="rej" data-sw="reject"><i>✕</i>Reject</button><button class="sch" data-sw="sched"><i>⏱</i>Schedule</button><button class="now" data-sw="now"><i>➤</i>Post now</button></div>` : ""}
+    ${swHeld ? `<div class="undo"><span>${swHeld.msg}</span><button data-sw="undo">Undo</button></div>` : ""}`;
+  for (const b of el.querySelectorAll("[data-sw]")) b.onclick = () => {
+    const a = b.dataset.sw;
+    if (a === "close") return closeSwipe();
+    if (a === "undo") return swUndo();
+    swFling(a);
+  };
+  if (!p) return;
+  for (const q of [p, next]) if (q?.reply_to) swThread(q).then((chain) => {
+    const body = el.querySelector(`.card2[data-id="${q.id}"] .cbody`);
+    if (body) body.innerHTML = swReplyBody(q, chain);
+  });
+  for (const q of deck.slice(deckAt + 2, deckAt + 5)) if (q.reply_to) swThread(q);
+  swGestures(el.querySelector(`.card2[data-id="${p.id}"]:not(.under)`), p);
+}
+function swGestures(card, p) {
+  let x0 = 0, y0 = 0, dx = 0, dy = 0, down = false;
+  const st = (k) => card.querySelector(".stamp." + k);
+  const paint = () => {
+    card.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 18}deg)`;
+    const up = -dy > Math.abs(dx);
+    st("r").style.opacity = !up && dx > 0 ? Math.min(dx / 100, 1) : 0;
+    st("l").style.opacity = !up && dx < 0 ? Math.min(-dx / 100, 1) : 0;
+    st("u").style.opacity = up ? Math.min(-dy / 100, 1) : 0;
+  };
+  card.onpointerdown = (e) => { down = true; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; card.classList.remove("back"); card.setPointerCapture(e.pointerId); };
+  card.onpointermove = (e) => { if (!down) return; dx = e.clientX - x0; dy = Math.min(e.clientY - y0, 40); paint(); };
+  const end = () => {
+    if (!down) return; down = false;
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { card.style.transform = ""; return swDetails(p); }
+    const up = -dy > Math.abs(dx);
+    if (up && -dy > 110) return swFling("sched");
+    if (!up && dx > 110) return swFling("now");
+    if (!up && dx < -110) return swFling("reject");
+    dx = dy = 0; card.classList.add("back"); paint();
+  };
+  card.onpointerup = end; card.onpointercancel = end;
+}
+function swFling(a) {
+  const p = deck[deckAt]; if (!p) return;
+  if ((a === "now" || a === "sched") && !bskyOk(p)) { toast("Tap the card to fix this one first: it's over 300 characters or empty"); swDraw(); return; }
+  const card = $(`#swipe .card2[data-id="${p.id}"]:not(.under)`);
+  if (card) {
+    card.classList.add("fly");
+    card.style.transform = a === "now" ? "translate(140%, 40px) rotate(24deg)" : a === "reject" ? "translate(-140%, 40px) rotate(-24deg)" : "translate(0, -130%)";
+    card.style.opacity = "0";
+    card.querySelector(".stamp." + ({ now: "r", reject: "l", sched: "u" })[a]).style.opacity = 1;
+  }
+  setTimeout(() => swAct(p, a), card ? 260 : 0);
+}
+async function swAct(p, a) {
+  await swCommit();
+  const t = a === "now" ? null : a === "sched" ? suggestTime(p) : null;
+  const msg = a === "now" ? "Posting now" : a === "reject" ? "Rejected" : `Scheduled ${whenLabel(t)}`;
+  // Count it as scheduled straight away, so the next Instagram post's suggested day moves along.
+  if (a === "sched") queuePosts = queuePosts.map((q) => q.id === p.id ? { ...q, status: "approved", scheduled_for: t.toISOString() } : q);
+  swHeld = { p, a, t, msg, at: deckAt, timer: setTimeout(swCommit, 5000) };
+  deckAt++;
+  swDraw();
+}
+function swUndo() {
+  if (!swHeld) return;
+  clearTimeout(swHeld.timer);
+  const { p, at } = swHeld; swHeld = null;
+  queuePosts = queuePosts.map((q) => q.id === p.id ? { ...q, status: "pending", scheduled_for: p.scheduled_for } : q);
+  deckAt = at; swDraw();
+}
+async function swCommit() {
+  const h = swHeld; if (!h) return;
+  clearTimeout(h.timer); swHeld = null;
+  const u = $("#swipe .undo"); if (u) u.remove();
+  const { p, a, t } = h;
+  const patch = a === "reject" ? { status: "rejected" }
+    : { status: "approved", scheduled_for: (a === "now" ? new Date() : t).toISOString(), approved_at: new Date().toISOString(), error: null };
+  const { error } = await sb.from("posts").update(patch).eq("id", p.id).eq("status", "pending");
+  if (error) { toast(`${p.title ?? "Post"}: ${error.message}`); return; }
+  if (a === "now") { try { const r = await callFn("publisher"); toast(r.log.join(" · ") || "Sent"); } catch (e) { toast(e.message); } }
+}
+function swDetails(p) {
+  openSheet(postCard(p)); wirePost(p);
+  // When the editor closes, pick up anything changed there (edited text, approved or rejected from the sheet).
+  const sheet = $("#sheet");
+  const mo = new MutationObserver(async () => {
+    if (!sheet.hidden) return;
+    mo.disconnect();
+    const { data } = await sb.from("posts").select(POST_COLS).eq("id", p.id).maybeSingle();
+    if (!data) return swDraw();
+    queuePosts = queuePosts.map((q) => q.id === p.id ? data : q);
+    if (data.status === "pending") deck[deckAt] = data; else deck.splice(deckAt, 1);
+    swDraw();
+  });
+  mo.observe(sheet, { attributes: true, attributeFilter: ["hidden"] });
+}
+document.addEventListener("keydown", (e) => {
+  if ($("#swipe").hidden || !$("#sheet").hidden || e.target.closest?.("input,textarea")) return;
+  if (e.key === "ArrowRight") swFling("now");
+  else if (e.key === "ArrowLeft") swFling("reject");
+  else if (e.key === "ArrowUp") { e.preventDefault(); swFling("sched"); }
+  else if (e.key === "Escape") closeSwipe();
+  else if ((e.key === "z" || e.key === "u") && swHeld) swUndo();
+});
 function postCard(p) {
   const a = acct(p.account_id);
   const when = p.status === "pending" ? suggestTime(p) : p.scheduled_for ? new Date(p.scheduled_for) : defaultSlot();
