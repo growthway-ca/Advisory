@@ -11,7 +11,8 @@ feed monthly (public API: app.bsky.feed.getAuthorFeed) and update this file.
   "what makes a community safe is the absence of poverty" (446).
 - **Recent posts are longer, wonkier policy explainers** and get a median of 4 likes. Keep some, but most of the daily
   set should be punchier.
-- **Replies** get a median of 1 like but build relationships; reply to people with an audience, adding something real.
+- **Replies** get a median of 1 like but build relationships. They must add a point of view, not agreement (Matt, Dec. 27,
+  2026: "we are just agreeing it's good to buy local"). The bar is in BRIEF.md, "Reply scan".
 
 ## Links and images (Matt, Dec. 8)
 - When a post references someone or something specific, give people the article: the source link goes alone on the
@@ -30,6 +31,7 @@ unless Matt gave it; punch at situations, not people; nothing about the news of 
 Under 300 characters, no hashtags, category `personal`.
 
 ## Voice
+- First-person experience comes only from `social/matt-experience.md`.
 - First person, direct, warm. Clear take in the first line. Short paragraphs or 2–3 short sentences.
 - Main lane since Dec. 13, 2026: parreira.ca, a proud Canadian stance on business. Building, buying and keeping
   Canadian businesses, and the challenges that are ours: distance and density, winter and seasonality, a small home

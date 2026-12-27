@@ -99,25 +99,20 @@ select count(*) from posts p join ig_accounts a on a.id = p.account_id
 where a.handle = 'mattparreira.bsky.social' and p.source like 'parreira:%'
   and (p.scheduled_for at time zone 'America/Toronto')::date = (now() at time zone 'America/Toronto')::date;
 ```
-If that's 5 or more, queue only the reply options. The set:
-- 1 **thought-leadership** take on the top pick, one take, not two: education and AI, **or** a fresh Canadian-business
-  story the scan turned up (a StatCan, BDC or CFIB release, a Canadian company scaling, closing or selling abroad,
-  interprovincial trade rules, a Main Street trend). The stance is proud of Canadian business and honest about what
-  makes it hard here; it is about owners and workers, never parties or politicians. Sourced figures only.
-- 1–2 **reply** posts to fresh Bluesky posts. Find them with the poster's discovery call:
-  `select call_fn('bluesky', '{"discover":{"handle":"mattparreira.bsky.social","queries":[...],"hours":8}}'::jsonb)`
-  (queries from today's topics plus small business Canada, buying a business, succession, entrepreneur, AI, teachers),
-  then read the posts from `net._http_response` (`content->'posts'`: uri, url, author, text, likes). Prefer small-business,
-  succession and education conversations; pick posts with real engagement from credible accounts; add something (a fact,
-  a Canadian angle, a practical point); never pile on, never reply to bait, harassment, minors or political threads, and
-  quote the parent post's text exactly in `reply_context`.
+If that's 5 or more, queue nothing. The set:
+- 1–2 **thought-leadership** posts that start a conversation on one of the five topics in "Reply scan" below; rotate, never
+  the same topic two days running (Matt, Dec. 27, 2026). This is now the main event: the topics are thin on Bluesky, so
+  Matt leads them rather than waiting for a post to answer. One arguable claim, the reason, and who it's hard for. Draw on
+  `social/matt-experience.md` when an entry fits, and never invent experience. A fresh Canadian-business story or an
+  education-and-AI take can replace one when it's strong. Owners and workers, never parties. Sourced figures only.
+- **Replies** come from the reply scan, not the brief. Don't add any here.
 - On Fridays only, 1 **personal** option may be added (see "Personal and funny" in `social/bluesky-voice.md`).
 
-No politics, no partisan current-events takes, and no business tips in Matt's set: those go to Growthway's Bluesky.
+No politics and no partisan current-events takes. No generic business tips either ("pin your holiday hours"): Matt's set is
+about what owning, buying and modernizing a business is really like.
 
 **Paused (Matt, Dec. 27, 2026): don't queue anything for Growthway's Bluesky.** Posts there kept failing, so the
-account is set inactive in `ig_accounts` and Bluesky work goes to Matt's own account (mattparreira.bsky.social) only. Keep
-business tips out of Matt's set as before. When Matt turns it back on, the old instructions follow.
+account is set inactive in `ig_accounts` and Bluesky work goes to Matt's own account (mattparreira.bsky.social) only. When Matt turns it back on, the old instructions follow.
 
 ~~Growthway's Bluesky set~~ (paused; was every brief, @growthway.ca on Bluesky): 1–2 practical tips for organizations (small
 business, nonprofits, schools), the kind that used to be the "business" slot in Matt's set. Plain and useful, Growthway's
@@ -330,58 +325,46 @@ Say in the summary that it's for Matt to schedule on Saturday.
   a format clearly leads (2+ posts, about 1.5× the others), use it up to twice this week, and drop the weakest format
   for a week. Say what you changed.
 
-## Reply scan (10 a.m. and 3 p.m. Toronto, every day; Matt, Dec. 14, 2026)
+## Reply scan (10 a.m. and 3 p.m. Toronto, every day; rewritten Dec. 27, 2026)
 
-A separate, short run, not part of the morning brief. It fires on its own schedule with the prompt "Run the reply scan".
-Do only this section; don't rebuild the brief. Replies are a priority: being early and useful in other people's
-conversations is how a 20K account reaches new people, and small accounts count as much as big ones.
+A separate, short run. Do only this section; don't rebuild the brief. **Matt's note, Dec. 27:** too many replies just
+agreed that buying local is nice. He wants insight, with his experience as the starting point, on five conversations:
 
-1. `git pull` this branch, then run `node social/reply-scan.mjs 6` (use `5` on the 3 p.m. run so it only covers
-   what's new). It reads Bluesky's public search, so nothing is posted. It prints JSON:
-   - `inbox`: replies to Matt's own posts from the last 3 days that he hasn't answered;
-   - `small` (under 1,000 followers), `mid` and `large`: keyword and hashtag finds, scored for a Canadian angle, an
-     owner talking about their own business, being early (few replies), freshness and a question asked. Selling
-     posts are pushed down.
-   - `adjacent`: posts from neighbouring worlds (trades, farming, small towns, co-ops and employee ownership, career
-     changers, working parents, newcomers, hockey and Canadian life, personal finance) that touch work or money,
-     each with the `bridge` Matt replies from.
-   If `api.bsky.app` is blocked, use the poster's discover call from "Matt's daily Bluesky set" with business
-   keywords instead, and say so in the summary.
-2. **Inbox first.** Draft an answer to every substantive reply to Matt: thank them by building on their point, or
-   ask one follow-up. A plain "thanks!"-style reply needs no answer; list it in the summary so Matt can like it in
-   the app.
-3. **Then 3 to 5 new conversations, at least half from small accounts.**
-   - Read each candidate yourself; the score only sorts. Pick real people talking about running, starting, buying,
-     selling or keeping a business, or about Canadian business.
-   - Skip ads and self-promotion, other people's sales posts, bots, rage threads, anything political, posts
-     about minors, and anyone Matt already replied to today.
-   - A good reply adds something:
-     - a practical point;
-     - a Canadian angle;
-     - a question that shows Matt read the post;
-     - congratulations with substance ("Thirty years is a lot of Saturday mornings. Who's taking it from here?").
-   - No links, no pitching, no "great post". Under 300 characters, Matt's voice (`social/bluesky-voice.md`).
-   - **Plus 1 or 2 adjacent conversations** when a good one exists. These bring in people outside the business
-     crowd, so the reply meets them in their world first (the farm, the apprenticeship, the rink) and only then
-     uses the bridge. Never turn their post into a pitch. A reply that just shares their enthusiasm with one
-     specific question is often best.
-4. Queue each reply as a pending text post with the same insert as the daily set, with:
-   - `reply_to` set to the post's `uri`;
-   - `reply_context` holding author, likes, url and the text **exactly** as posted;
-   - category `reply`;
-   - source `social:<YYYY-MM-DD>/reply-scan-am` or `-pm`;
-   - `scheduled_for` now.
+1. **Hardships of ownership:** payroll, cash flow, hiring, loneliness, personal guarantees, pricing, letting go.
+2. **Buying a business:** buy vs. start, financing, diligence, the first 90 days, what sellers care about.
+3. **Succession and selling:** what makes a business sellable, handovers, employees as buyers.
+4. **New tech in old businesses:** where AI and software help, what breaks, getting staff on side.
+5. **Local founder communities:** young owners and entrepreneurs, pairing them with established owners, keeping them here.
+
+**There is no quota. 0 to 3 replies a run; zero is a normal result.** Never lower the bar to fill the list, or to include
+small accounts (they're welcome, but only on merit).
+
+1. `git pull` this branch, then run `node social/reply-scan.mjs 24`. Reads only. It prints `inbox` (unanswered replies to
+   Matt, last 3 days), `watch` (recent posts by people worth knowing) and `pillars` (finds by topic). The scores only sort.
+   When you come across someone who posts real thinking on these topics, add them to `WATCH` in the script.
+2. **Inbox first.** Answer every substantive reply to Matt by building on the point. List plain thank-yous for him to like.
+3. **Choose the post.** It must make a claim, describe a real decision or problem, or ask a real question on one of the
+   five. Skip, however charming: holiday and hometown stories, shopping trips, thank-yous, shop-local cheer, product
+   posts, chains and celebrity CEOs. Also skip ads, bots, rage, politics and bills, minors, family disputes, posts over
+   48 hours old (72 for `watch`), and anyone Matt answered in the
+   last 3 days (unless they replied to him). Read the whole thread first.
+4. **Write the reply.** It must do at least one of these:
+   - disagree or complicate the point, politely, and say why;
+   - name the trade-off or the second-order problem the author left out;
+   - give a specific way to do it, or a test an owner could run this week;
+   - bring in something from Matt's own work, **only** from `social/matt-experience.md`.
+   **The test:** delete the compliment and the restatement. If nothing is left, don't queue it. Nor if anyone could have
+   written it without knowing about ownership. No "love this", no "that's the magic of it". A question is fine only after
+   a point. No links or pitching. Under 300 characters, Matt's voice (`social/bluesky-voice.md`). No invented experience:
+   without a matching entry, make the argument in general terms, never "I've seen" or "when I".
+5. Queue each as a pending text post: `reply_to` the post's `uri`; `reply_context` with author, likes, url and the text
+   **exactly** as posted; category `reply`; source `social:<YYYY-MM-DD>/reply-scan-am` or `-pm`; `scheduled_for` now.
    Never approve them.
-5. **Don't double up.** Skip any post that already has a reply waiting from an earlier scan or run:
+6. **Don't double up.** Skip any post that already has a reply:
    `select reply_to from posts where reply_to is not null and status in ('pending','approved','publishing','published') and created_at > now() - interval '3 days'`.
-6. **Don't stack.** Before queuing, delete your own still-pending replies from this scan's earlier run that day if
-   their parent post is now over 12 hours old: a late reply reads oddly. Never touch posts in any other status.
-7. Finish with a 3-line summary:
-   - how many inbox answers and new replies are waiting;
-   - the best one, with its link;
-   - anything Matt should just like in the app.
-
-If a scan finds nothing worth replying to, queue nothing and say so. Weak replies cost more than none.
+7. **Don't stack.** Delete your own still-pending replies from that day's earlier run if the parent is now over 48 hours
+   old. Never touch posts in any other status.
+8. Finish with a 3-line summary: what's waiting; the best one, its link and the point it adds; anything to just like.
 
 ## Publish
 
