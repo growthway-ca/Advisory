@@ -31,6 +31,32 @@ const PILLARS = [
       '"entrepreneurs" canada talent', '"founders" canada', '"startups" canada leaving', '"brain drain" canada startups', '"mentorship" founders', '"first-time founder"'],
     match: /\b(ecosystem|communit\w+|young (entrepreneur|founder|business|people)\w*|students?|youth|incubator|accelerator|cowork\w*|co-work\w*|mentor\w*|economic development|talent|brain drain|founders?|entrepreneurs?)\b/i },
 ];
+// Adjacent worlds (Matt, Dec. 27, 2026: "adjacent is always good so we expand the niche"). Same insight bar; `bridge` is what
+// Matt can add. Tested on a week of posts first. Tried and dropped as noise: "new manager" and "community-owned" (football),
+// "quit my job" and "career change" (jokes, personal news), "scope creep" (hobby projects), "micromanage" (family and games), "credit union", farm succession.
+const ADJACENT = [
+  { pillar: 'adjacent: founders building', bridge: 'finding customers from zero vs. buying a business that already has them',
+    q: ['"building in public"', '"solo founder"', '"bootstrapped"', '"first customers"', '"talk to customers"', '"indie hackers"', '"product market fit"'],
+    match: /\b(customers?|founders?|bootstrap\w*|clients?|revenue|onboard\w*|sell(ing)?|market fit)\b/i },
+  { pillar: 'adjacent: managing people', bridge: 'what happens when the know-how lives in one head; managers as future owners',
+    q: ['"middle managers"', '"middle manager"', '"institutional knowledge"', '"bus factor"', '"employee retention"', '"good boss"'],
+    match: /\b(managers?|institutional knowledge|bus factor|retention|boss(es)?|staff|team)\b/i },
+  { pillar: 'adjacent: AI and early careers', bridge: 'where young people learn judgement if AI does the junior work; small firms as the training ground',
+    q: ['"entry-level jobs" AI', '"entry level jobs" AI', '"junior" developers AI', '"AI at work"', '"AI adoption" companies', '"AI" productivity workers'],
+    match: /\b(entry[- ]level|juniors?|graduates?|AI at work|AI adoption|productivity|training|workflows?)\b/i },
+  { pillar: 'adjacent: who owns it', bridge: 'private equity is often the only buyer who calls; employees, locals and young buyers as the alternative',
+    q: ['"private equity" bought', '"private equity" vet', '"private equity" local', '"worker-owned"', '"worker co-op"', '"employee-owned"', '"corporate consolidation"', '"locally owned"'],
+    match: /\b(private equity|worker[- ](owned|co-?op)|employee[- ]owned|consolidation|locally owned|bought (out|up|by)|new owners?)\b/i },
+  { pillar: 'adjacent: pricing your own work', bridge: 'pricing nerve is an ownership skill; a business that underprices is hard to sell',
+    q: ['"undercharging"', '"undercharge"', '"charge more" clients', '"late invoice"', '"unpaid invoice"', '"freelancers" rates', '"freelance" clients pay'],
+    match: /\b(undercharg\w*|charg(e|ing)|rates?|invoices?|pric(e|es|ing)|clients?)\b/i },
+  { pillar: 'adjacent: old systems', bridge: 'an outdated system is usually a workaround for something nobody wrote down',
+    q: ['"legacy systems"', '"legacy system"', '"ERP" implementation', '"fax machine" office', '"technical debt" business', '"the way we\'ve always done it"'],
+    match: /\b(legacy systems?|ERP|fax|technical debt|always done it)\b/i },
+  { pillar: 'adjacent: restaurants and main streets', bridge: 'thin margins, rent and regulars; what keeps a street full of independent owners',
+    q: ['"restaurant owner"', '"opening a restaurant"', '"empty storefronts"', '"downtown" revitalization', '"commercial rent"', '"third places"', '"third place" cafe'],
+    match: /\b(restaurants?|storefronts?|downtown|commercial rent|third places?|regulars|landlords?)\b/i },
+].map((n) => ({ ...n, adjacent: true }));
 // What makes a reply possible: the person argues something, asks something, or describes a real decision or problem.
 const ARGUES = /\b(because|should|shouldn't|why|how (do|did|can|to)|instead|problem|the (hard|real|biggest|worst|hardest) (part|thing|problem|reason|mistake)|nobody (tells|talks)|no one (tells|talks)|mistakes?|learned|lesson|realiz\w+|turns out|unpopular|most (people|owners|founders|businesses)|deciding|decided|considering|thinking (about|of)|worth it|regret|wish (i|we)|advice|struggl\w+|vs\.?|rather than|the truth|wrong|need(s)? to)\b/i;
 const BIZ = /\b(business(es)?|compan(y|ies)|owners?|ownership|entrepreneur\w*|founders?|startups?|shop|store|firm|contractors?|trades?|clients?|employees?)\b/i;
@@ -76,7 +102,7 @@ try {
 // 2. Keyword search.
 const found = new Map();
 const ANY = { pillar: 'extra', match: /./ };
-const jobs = [...PILLARS.flatMap((n) => n.q.map((q) => ({ q, niche: n }))), ...extra.map((q) => ({ q, niche: ANY }))];
+const jobs = [...PILLARS, ...ADJACENT].flatMap((n) => n.q.map((q) => ({ q, niche: n }))).concat(extra.map((q) => ({ q, niche: ANY })));
 const stats = {};
 const runOne = async ({ q, niche, sort }) => {
   try {
@@ -110,7 +136,7 @@ for (const { p, via, niche } of found.values()) {
   if (POLITICS.test(text) || NSFW.test(text) || isNoise(handle, text)) continue;
   if (PROMO.test(text) || SMALLTALK.test(text)) continue;
   // The gate: about business, about this pillar, and long enough to hold a thought.
-  if (!BIZ.test(text) || !niche.match.test(text) || text.length < 90) continue;
+  if ((!niche.adjacent && !BIZ.test(text)) || !niche.match.test(text) || text.length < 90) continue;
   // A headline and a link with no words of their own isn't a conversation.
   const own = text.replace(/https?:\/\/\S+|\b[\w-]+\.(com|ca|org|net|io|co)\S*|#\S+/g, '').trim();
   if (own.length < 80) continue;
@@ -130,14 +156,15 @@ for (const { p, via, niche } of found.values()) {
   if (/https?:\/\/|\.(com|ca|io|co)\//.test(text) || p.embed?.external) score -= 1.5; // usually pushing the link
   score += Math.min(3, ((p.likeCount ?? 0) + 2 * (p.repostCount ?? 0) + 2 * replies) / 8); // people are already in it
   const tier = f.n < 1000 ? 'small' : f.n < 10000 ? 'mid' : 'large';
-  rows.push({ pillar: niche.pillar, argues, score: Math.round(score * 10) / 10, tier, followers: f.n, author: handle, name: p.author.displayName ?? '', bio: f.bio,
+  if (niche.adjacent && !argues) continue;       // wider net, so a firmer gate
+  rows.push({ pillar: niche.pillar, bridge: niche.bridge, argues, score: Math.round(score * 10) / 10, tier, followers: f.n, author: handle, name: p.author.displayName ?? '', bio: f.bio,
     age_h: Math.round(ageH * 10) / 10, likes: p.likeCount ?? 0, replies, reposts: p.repostCount ?? 0, is_reply: !!p.record?.reply,
     via, uri: p.uri, url: `https://bsky.app/profile/${handle}/post/${p.uri.split('/').pop()}`, text });
 }
 rows.sort((a, b) => b.score - a.score);
 // Best few per pillar, one per author, so one topic (or one loud account) can't fill the list.
 // People worth talking to regularly (checked by hand). Their own posts from the last 72 hours, whatever the keywords.
-const WATCH = ['premarcu.bsky.social', 'zolotokrylin.bsky.social', 'rdukes.bsky.social', 'thomasjthompson.bsky.social', 'mendelmatt.bsky.social', 'mapcenter.com'];
+const WATCH = ['premarcu.bsky.social', 'zolotokrylin.bsky.social', 'rdukes.bsky.social', 'thomasjthompson.bsky.social', 'mendelmatt.bsky.social', 'mapcenter.com', 'bobminhas.bsky.social'];
 const watch = [];
 await Promise.all(WATCH.map(async (actor) => {
   try {
@@ -156,6 +183,6 @@ const seen = new Set(), pillars = {};
 for (const r of rows) {
   if (seen.has(r.author)) continue;
   const list = (pillars[r.pillar] ??= []);
-  if (list.length < 8) { list.push(r); seen.add(r.author); }
+  if (list.length < (r.bridge ? 5 : 8)) { list.push(r); seen.add(r.author); }
 }
 console.log(JSON.stringify({ since, inbox, scanned: found.size, kept: rows.length, watch, pillars }, null, 1));

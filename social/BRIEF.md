@@ -336,6 +336,12 @@ agreed that buying local is nice. He wants insight, with his experience as the s
 4. **New tech in old businesses:** where AI and software help, what breaks, getting staff on side.
 5. **Local founder communities:** young owners and entrepreneurs, pairing them with established owners, keeping them here.
 
+**Adjacent topics are welcome** (Matt, Dec. 27: "adjacent is always good so we expand the niche"): founders building, managing
+people, AI and early careers, who owns it (private equity, worker ownership), pricing your own work, old systems, restaurants
+and main streets. Each comes with a `bridge`, the angle Matt can add. Meet the person on their topic first, and the same
+insight bar applies: adjacent widens the subject, never the standard. Each Monday, check which adjacent groups produced replies Matt
+approved, drop the dead ones and test two or three new searches on a week of posts before adding them.
+
 **There is no quota. 0 to 3 replies a run; zero is a normal result.** Never lower the bar to fill the list, or to include
 small accounts (they're welcome, but only on merit).
 
