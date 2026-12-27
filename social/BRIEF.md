@@ -12,7 +12,7 @@ the text drafts himself.
 |---|---|---|---|
 | **Matt, Bluesky** (@mattparreira.bsky.social, ~20K) | Small-business owners, would-be buyers and successors, plus the educators and public-good crowd who already follow | Since Dec. 13, 2026 the main lane is parreira.ca: proud of Canadian business, and honest about what makes it hard here (building, buying and keeping Canadian businesses; written and scheduled separately, see "Matt's daily Bluesky set"). The brief adds education and AI, and timely Canadian-business news, as the second track. **No politics.** | First person, a clear take, names the gap or tension. Model: "Let's notice the gap between adoption and instruction, it's the actual policy problem, not the technology." Up to 300 characters. |
 | **Matt, X** (@matthewparreira, small) | Growing | Mirror of Bluesky | Same take, tightened to fit X. Suggest one larger Canadian account to reply to when relevant. |
-| **Growthway, Bluesky** (growthway.ca) | Organizations: small businesses, nonprofits, schools | Practical tips that used to sit in Matt's set (moved Dec. 13, 2026) | Plain, useful, non-partisan. No first-person stories. Up to 300 characters. |
+| **Growthway, Bluesky** (growthway.ca), **paused Dec. 27** | Organizations: small businesses, nonprofits, schools | Practical tips that used to sit in Matt's set (moved Dec. 13, 2026) | Plain, useful, non-partisan. No first-person stories. Up to 300 characters. |
 | **Growthway, X** (@growthway_, ~4.4K) | School leaders, educators, boards | The organization's news desk | Neutral and useful: what happened → what it means for schools. No hot takes. Link the primary source. |
 | **Growthway, Instagram** (growthway.ca, ~2K) | Parents and teachers | Visual, practical help | Plain language. Reels Mon, Wed and Fri; project carousels Tue and Thu; one post a day at most (see "Instagram reset"). |
 
@@ -115,7 +115,11 @@ If that's 5 or more, queue only the reply options. The set:
 
 No politics, no partisan current-events takes, and no business tips in Matt's set: those go to Growthway's Bluesky.
 
-**Growthway's Bluesky set** (every brief, @growthway.ca on Bluesky): 1–2 practical tips for organizations (small
+**Paused (Matt, Dec. 27, 2026): don't queue anything for Growthway's Bluesky.** Posts there kept failing, so the
+account is set inactive in `ig_accounts` and Bluesky work goes to Matt's own account (mattparreira.bsky.social) only. Keep
+business tips out of Matt's set as before. When Matt turns it back on, the old instructions follow.
+
+~~Growthway's Bluesky set~~ (paused; was every brief, @growthway.ca on Bluesky): 1–2 practical tips for organizations (small
 business, nonprofits, schools), the kind that used to be the "business" slot in Matt's set. Plain and useful, Growthway's
 voice, non-partisan, no first-person stories, no invented numbers. Insert them like Matt's text posts below, with
 `handle = 'growthway.ca'`, category `business` and source `'social:<YYYY-MM-DD-ddd>/growthway-bluesky'`.
