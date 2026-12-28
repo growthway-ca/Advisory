@@ -351,7 +351,7 @@ small accounts (they're welcome, but only on merit).
 2. **Inbox first.** Answer every substantive reply to Matt by building on the point. List plain thank-yous for him to like.
 3. **Choose the post.** It must make a claim, describe a real decision or problem, or ask a real question on one of the
    five. Skip, however charming: holiday and hometown stories, shopping trips, thank-yous, shop-local cheer, product
-   posts, chains and celebrity CEOs. Also skip ads, bots, rage, politics and bills, minors, family disputes, posts over
+   posts, chains and celebrity CEOs, and side remarks inside friends' personal chats (Matt passed on one, Dec. 28). Also skip ads, bots, rage, politics and bills, minors, family disputes, posts over
    48 hours old (72 for `watch`), and anyone Matt answered in the
    last 3 days (unless they replied to him). Read the whole thread first.
 4. **Write the reply.** It must do at least one of these:
