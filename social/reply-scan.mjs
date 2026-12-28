@@ -75,7 +75,9 @@ const OWNER = /\b(my|our) (small )?(business|shop|store|bakery|cafe|café|restau
 const get = async (method, params) => {
   const url = new URL(`${API}/${method}`);
   for (const [k, v] of Object.entries(params)) for (const x of [].concat(v)) url.searchParams.append(k, x);
-  const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  let r = await fetch(url, { signal: AbortSignal.timeout(15000) });
+  // Bluesky search throws the odd 5xx under load; two short retries recover nearly all of them.
+  for (let i = 1; i <= 2 && r.status >= 500; i++) { await new Promise((ok) => setTimeout(ok, 800 * i)); r = await fetch(url, { signal: AbortSignal.timeout(15000) }); }
   if (!r.ok) throw new Error(`${method} ${r.status}`);
   return r.json();
 };
