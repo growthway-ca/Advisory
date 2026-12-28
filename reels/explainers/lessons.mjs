@@ -339,6 +339,53 @@ export const LESSONS = {
     evidence: { lead: 'A claim-check table, a one-page brief, the disclosure log and a reflection:', frame: 'The AI left out <span class="fill">___</span>. We found them in <span class="fill">___</span>.' },
     css: DEMO_CSS,
   },
+  'same-data-two-stories': {
+    tier: 'build', glyph: 'math', mood: 'bright',
+    vhook: "Every number is true. <em>The graph still misleads.</em>", shareTo: 'Grade 8 math teacher',
+    vsteps: ['Draw the data fairly.', 'Draw it again so it misleads.', 'Swap. Catch the trick.'],
+    title: 'Same Data, Two Stories',
+    gradeText: 'Grade 8', subject: 'Math',
+    hook: 'Grade 8s draw an honest graph and a misleading one from the same numbers, then catch each other’s tricks.',
+    facts: ['60 to 75 min', 'No screens', 'AI-resistant'],
+    courseLine: 'Ontario Grade 8 Mathematics · Data',
+    expectations: [
+      { code: 'D1.6', course: 'Grade 8 Mathematics', quote: 'analyse different sets of data presented in various ways, including in scatter plots and in [[misleading graphs]], by asking and answering questions about the data, challenging preconceived notions, and drawing conclusions …' },
+      { code: 'D1.3', course: 'Grade 8 Mathematics', quote: '… display the data in the graphs with proper sources, titles, and labels, and [[appropriate scales]]; and justify their choice of graphs' },
+    ],
+    goal: ['Students graph one data set [[fairly and then misleadingly]]', 'so they learn to check the axis before they believe a chart.'],
+    time: '60 to 75 minutes', stepsTitle: 'One data set. Two graphs.',
+    steps: ['Read the “AI summary”. Vote. Then see the numbers.', 'Pairs draw their data fairly, with a headline.', 'Draw it again to mislead. Every number stays true.', 'Swap graphs. Find the trick and name it.', 'Defend the fair graph out loud.'],
+    demo: {
+      seconds: 16,
+      html: ({ P, V, hook }) => {
+        const H = P ? 330 : 300;
+        const graph = (head, lo, hi, d, tone) => `<div class="gcard up" style="--d:${d}s"><b style="color:${tone}">${head}</b>
+          <div class="g2"><i class="top">${hi}</i><i class="bot">${lo}</i>${[96, 100].map((v, i) => `<div class="bar" style="--d:${d + 0.7 + i * 0.3}s;height:${((v - lo) / (hi - lo) * H).toFixed(1)}px"><em>${v}</em></div>`).join('')}</div>
+          <div class="g2x"><span>Term 1</span><span>Term 2</span></div></div>`;
+        return demoShell({ P, V, hook },
+          cap('Spot the trick', 'Same two numbers.', 'One axis starts at 0. The other starts at 95.', 8),
+          `${exampleTag(P)}<div class="gpair">${graph('“Popcorn sales soar!”', 95, 101, 0.8, '#C4632A')}${graph('“Popcorn sales up slightly”', 0, 120, 4.2, '#1F3D2C')}</div>
+          <div class="bubble tail up" style="--d:9.5s">“The numbers were true. The axis told the story.”</div>`);
+      },
+    },
+    human: 'Drawing both graphs, spotting the trick, and [[explaining out loud why one version is fair]].',
+    skills: ['Choosing a graph', 'Setting a fair scale', 'Spotting misleading graphs', 'Writing an honest headline', 'Defending a choice'],
+    why: [
+      { b: 'Built by hand', s: 'Grid paper and rulers. To mislead with a graph on purpose, you have to understand how it works.' },
+      { b: 'No screens', s: 'The “AI summary” is a card the teacher writes. No device is needed.' },
+      { b: 'Lasting', s: 'Anyone, or any AI, can make a polished chart. Students learn to check the axis first.' },
+    ],
+    evidence: { lead: 'Both graphs, their headlines, and the other pair’s note:', frame: 'The trick was <span class="fill">___</span>. The honest headline is <span class="fill">___</span>.' },
+    css: (ctx) => DEMO_CSS(ctx) + `
+.gpair{display:grid;grid-template-columns:1fr 1fr;gap:${ctx.P ? 26 : 30}px}
+.gcard{background:${ctx.C.paper};border:3px solid ${ctx.C.ink};border-radius:22px;padding:20px 22px 16px;display:grid;gap:14px}
+.gcard>b{font:800 ${ctx.P ? 28 : 26}px/1.2 Jakarta;min-height:${ctx.P ? 68 : 34}px}
+.g2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;height:${ctx.P ? 330 : 300}px;margin-left:46px;padding:0 14px;border-left:4px solid ${ctx.C.ink};border-bottom:4px solid ${ctx.C.ink}}
+.g2 i{position:absolute;right:calc(100% + 10px);font:700 ${ctx.P ? 22 : 20}px Mono;font-style:normal}
+.g2 i.top{top:-4px}.g2 i.bot{bottom:-10px;color:${ctx.C.copper}}
+.g2 .bar em{display:block;text-align:center;font:800 ${ctx.P ? 26 : 24}px Jakarta;padding-top:6px}
+.g2x{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-left:46px;padding:0 14px;text-align:center;font:700 ${ctx.P ? 22 : 20}px Jakarta;color:${ctx.C.mute}}`,
+  },
   'shrink-the-solar-system': {
     tier: 'build', glyph: 'science', mood: 'calm',
     vhook: "The AI shrank the solar system. <em>Grade 9s checked its math.</em>", shareTo: 'Grade 9 science teacher',
