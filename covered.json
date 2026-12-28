@@ -1,40 +1,5 @@
 [
   {
-    "url": "https://www.newswire.ca/news-releases/ampere-and-canada-learning-code-bring-national-ai-literacy-initiative-to-classrooms-across-canada-853821017.html",
-    "title": "Hour of AI Week Dec. 7–11: Ampere and Canada Learning Code",
-    "date": "2026-11-25"
-  },
-  {
-    "url": "https://globalnews.ca/news/12164088/ontario-property-tax-change-could-hike-affordable-housing-costs-critics/",
-    "title": "Bill 143: up to 12,000 student homes could be taxed (COU)",
-    "date": "2026-11-25"
-  },
-  {
-    "url": "https://ca.news.yahoo.com/smart-watches-glasses-no-longer-183033392.html",
-    "title": "Manitoba adds smart watches and AI glasses to school phone ban",
-    "date": "2026-11-26"
-  },
-  {
-    "url": "https://www2.gov.bc.ca/assets/gov/government/ministries-organizations/premier-cabinet-mlas/minister-letter/mandate_letter_lynne_block.pdf",
-    "title": "B.C. mandate letter: letter grades Grades 4-9 and provincial exams",
-    "date": "2026-11-26"
-  },
-  {
-    "url": "https://news.gov.bc.ca/releases/2026PREM0039-001148",
-    "title": "B.C. removes SOGI 123 from government resources and schools",
-    "date": "2026-11-26"
-  },
-  {
-    "url": "https://ca.news.yahoo.com/ontario-high-school-teachers-speak-160332692.html",
-    "title": "Brock/OSSTF survey: 90.7% see student AI use, 15.9% of teachers advanced",
-    "date": "2026-11-27"
-  },
-  {
-    "url": "https://ca.news.yahoo.com/bell-bell-ban-cellphones-schools-210734637.html",
-    "title": "P.E.I. bell-to-bell phone ban coming",
-    "date": "2026-11-27"
-  },
-  {
     "url": "https://ca.news.yahoo.com/supreme-court-upholds-quebecs-bill-153424357.html",
     "title": "Supreme Court upholds Bill 21 by one vote; teachers' religious-symbol ban stands",
     "date": "2026-11-30"
@@ -198,5 +163,15 @@
     "url": "https://www.freshetnews.ca/new-westminster-schools-to-advocate-for-provincewide-school-ai-policy/",
     "title": "New Westminster Schools to advocate for provincewide school AI policy",
     "date": "2026-12-25"
+  },
+  {
+    "url": "https://www.opb.org/article/2026/12/23/ai-toys-concerns/",
+    "title": "AI toys: all five tested fail Common Sense safety check; 3-question test (reel)",
+    "date": "2026-12-28"
+  },
+  {
+    "url": "https://www.cfib-fcei.ca/en/media/most-small-business-owners-plan-to-exit-their-business-over-the-next-decade-putting-over-2-trillion-at-risk",
+    "title": "CFIB succession: 28% plan to sell to employees, 6% have a formal plan (Matt, Bluesky)",
+    "date": "2026-12-28"
   }
 ]
