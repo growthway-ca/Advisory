@@ -1,0 +1,9 @@
+sources/*
+edit/*
+!.gitkeep
+!edit/*/
+edit/*/*
+!edit/*/script.md
+!edit/*/plan.json
+__pycache__/
+video-factory.zip
