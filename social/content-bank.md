@@ -27,7 +27,7 @@ in the accent colour. Reels: the same ideas as `item` scenes, or the matching na
 - `cb-prompt-to-lesson`: How a teacher turns one prompt into a finished lesson plan, step by step (reel)
 
 ## 3. Before and after: "Show the change." (slide 1 is the before, the last slide the after)
-- `cb-assignment-redesign`: The same assignment, before and after it was made AI-resistant (carousel, `versus`)
+- `cb-assignment-redesign`: The same assignment, before and after it was made AI-resistant (**used**, Dec. 29)
 - `cb-prompt-before-after`: A weak homework prompt vs a strong one, and the different answers (reel)
 - `cb-policy-before-after`: A school AI policy before and after students helped write it (carousel)
 - **Matt** `cb-matt-then-now`: What Matt believed about AI in schools two years ago vs now
