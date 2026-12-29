@@ -1,0 +1,15 @@
+{
+ "slug":"cb-assignment-redesign",
+ "caption":"The same essay assignment, before and after it was made AI-resistant. Save this for your January planning. ✏️\n\nThe topic doesn't change. What changes is where the thinking happens: some of it in the room, some of it out loud, all of it easier to see.\n\nYou don't have to redo your whole course. Pick one assignment and make one of these four changes.\n\nIt won't make AI use impossible, and it isn't meant to. It makes the student's own thinking the part that counts.\n\nWant ready-made ones? Our free AI-resistant lessons are at growthway.ca/projects (link in bio).\n\nSend this to a teacher who's planning for January. 💬\n\nThe assignment shown is an example we wrote.",
+ "hashtags":["#Teachers","#LessonPlanning","#AIliteracy","#AssessmentDesign","#CanadianTeachers","#EnglishTeacher","#Growthway"],
+ "slides":[
+  {"type":"title","theme":"cream","kicker":"Save for January","text":"One essay, before and after [[AI-resistant]]","sub":"Same topic. Four small changes."},
+  {"type":"item","n":1,"of":6,"kicker":"Before · Example","text":"Write 800 words on [[courage]] in the novel.","body":"Due Friday. Done at home. One final copy, one mark. A chatbot can finish it before dinner, and you'd never see how."},
+  {"type":"item","n":2,"of":6,"kicker":"Change 1","text":"Start it [[in class.]]","body":"Ten minutes, on paper: your claim and the two scenes you'd use. It gets handed in, then handed back.","tipLabel":"Why","tip":"You see the first idea, in their words."},
+  {"type":"item","n":3,"of":6,"kicker":"Change 2","text":"Make it [[theirs.]]","body":"“Which scene did our class disagree about, and where do you stand now?” A chatbot wasn't in that discussion."},
+  {"type":"item","n":4,"of":6,"kicker":"Change 3","text":"Ask for [[one change of mind.]]","body":"Two sentences with the final copy: what did you cut or change from your first plan, and why?","tipLabel":"Why","tip":"Thinking leaves a trail."},
+  {"type":"item","n":5,"of":6,"kicker":"Change 4","text":"Talk for [[two minutes.]]","body":"Pick one sentence from their essay and ask, “Tell me more about this.” Do a few students a day while others work."},
+  {"type":"item","n":6,"of":6,"kicker":"After · Example","text":"Same topic. Now you can [[see the thinking.]]","body":"A plan from class, a stance from your discussion, one change of mind and a short chat. Give the process part of the mark."},
+  {"type":"outro","tagline":"Send this to a teacher planning for January."}
+ ]
+}
