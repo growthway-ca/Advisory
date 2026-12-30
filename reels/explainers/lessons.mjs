@@ -85,6 +85,41 @@ const ROBOT_FIX = {
 };
 
 export const LESSONS = {
+  'the-toughest-customer': {
+    tier: 'build', glyph: 'business', mood: 'bright',
+    vhook: "The AI plays a customer who <em>hates your idea.</em>", shareTo: 'business teacher',
+    vsteps: ['AI plays a picky customer.', 'Then pitch a real person.', 'Compare. Change one thing.'],
+    title: 'The Toughest Customer',
+    gradeText: 'Grade 10', subject: 'Business',
+    hook: 'Grade 10s ask an AI to play their pickiest customer. Then they pitch a real person and find out what the AI missed.',
+    facts: ['2 to 3 classes', 'AI + disclosure', 'AI-productive'],
+    courseLine: 'Ontario BEP2O · Launching and Leading a Business',
+    expectations: [
+      { code: 'C1.3', course: 'BEP2O Launching and Leading a Business', quote: 'use a problem solving process to [[assess and refine their entrepreneurial idea]] and prototype, considering social, economic, environmental, and ethical impacts' },
+      { code: 'C1.4', course: 'BEP2O Launching and Leading a Business', quote: 'use a pitch process to [[effectively communicate their entrepreneurial idea to various audiences]] for the purpose of gathering support for a potential entrepreneurial venture' },
+    ],
+    goal: ['Students use AI to pressure-test a business idea,', 'then [[compare its objections with a real customer’s]] and refine the idea.'],
+    time: '2 to 3 classes', stepsTitle: 'Practise on the AI. Learn from a person.',
+    steps: ['Write a one-minute pitch, without AI.', 'The AI plays a picky customer. Log its objections.', 'Pitch a real person. Write down what they say.', 'Compare: both, only the AI, only the person.', 'Change one thing and say why.'],
+    demo: {
+      seconds: 16,
+      html: ({ P, V, hook }) => demoShell({ P, V, hook },
+        cap('The objection log', 'Two customers. One idea.', 'What did the real person say that the AI never thought of?', 8),
+        `${exampleTag(P)}
+        <div class="paper up" style="--d:.5s;padding:14px 20px;font-size:${P ? 30 : 26}px"><b>The pitch:</b> “We pack a week of school lunches for busy parents.”</div>
+        <div class="tbl">${[['“It costs too much.”', 'The AI said it. So did the parent.', 'y', '✓'], ['“Is the box recyclable?”', 'Only the AI asked.', 'q', '?'], ['“My kid would trade it for chips.”', 'Only the real parent knew.', 'y', '!']].map(([c, s, m, g], i) => `<div class="tr up" style="--d:${2.4 + i * 1.6}s"><span>${c}<small>${s}</small></span><div class="mark ${m} pop" style="--d:${3 + i * 1.6}s">${g}</div></div>`).join('')}</div>
+        <div class="bubble tail up" style="--d:9s">“So we let the kids pick one snack.”</div>`),
+    },
+    human: 'The first idea, the conversation with a real customer, and [[deciding which feedback is worth a change]].',
+    skills: ['Pitching an idea', 'Writing a specific prompt', 'Interviewing a customer', 'Weighing feedback', 'Disclosing AI use'],
+    why: [
+      { b: 'Safe practice', s: 'Students hear the obvious objections from an AI first, before they face a real person.' },
+      { b: 'Honest AI use', s: 'Their idea comes first. The prompt and every AI objection go in the log.' },
+      { b: 'Real evidence', s: 'The AI is guessing. A real customer isn’t. Students see the difference side by side.' },
+    ],
+    evidence: { lead: 'The objection log, the disclosure log, and a second pitch:', frame: 'We changed <span class="fill">___</span> because a real customer said <span class="fill">___</span>.' },
+    css: (ctx) => DEMO_CSS(ctx),
+  },
   'catch-the-bots-sales-pitch': {
     vertical: salesPitchVertical,
     vhook: "Grade 5s catch an AI's <em>sales pitch</em>", shareTo: "Grade 5 teacher",
