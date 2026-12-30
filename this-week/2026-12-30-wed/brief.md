@@ -53,6 +53,9 @@ Price that work in now. It's a hard number to look at, but a buyer will find it 
 ## Today on Instagram
 **The AI toy reel** is set for 11:30. If you filmed the three-question video, post that instead and unschedule the reel. No other reel today, to stay at one a day.
 
+## Thursday's project (lesson live; carousel not queued)
+**The Toughest Customer**, Grade 10 Business (BEP2O, C1.3 and C1.4). Students pitch an AI playing a picky customer, then pitch a real person, compare the objections and change one thing. [Live lesson with a video](https://growthway.ca/projects/project/the-toughest-customer). The Instagram carousel is finished and saved in `projects/2026-12-31-the-toughest-customer/`, but it couldn't be queued for Thursday (see "The poster's database"). Once I'm reconnected, queuing it is quick.
+
 ## The poster's database
 - **What happened:** my usual morning check was refused with "You do not have permission to perform this action." I tried the same request once more, then stopped.
 - **What it affects:** I can't queue posts, read new Instagram comments, or see what you've approved. I also couldn't refresh "Hooks and formats to borrow", so that section is skipped.
