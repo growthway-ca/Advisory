@@ -1,0 +1,17 @@
+{
+  "slug": "2026-12-31-project-the-toughest-customer",
+  "caption": "Free lesson: The Toughest Customer (Grade 10 Business). 🎤\n\nBefore students pitch a real person, they practise on an AI that's been told not to be polite. It plays one picky customer and raises three objections, one at a time. Then students pitch someone real who fits the same description, and put the two lists side by side.\n\nWhat did both say? What did only the AI say? And what did the real person know that the AI never thought of?\n\nTry this prompt (Example): \"You are a parent of two who watches every dollar. I'm going to pitch you a lunch-kit service. Don't be polite. Give me one objection at a time.\"\n\nWhy it works for AI literacy: the student's idea comes first, the AI is practice, and a real conversation decides what changes. Everything the AI did goes in the log.\n\nOntario BEP2O C1.3 and C1.4. Teaching elsewhere? It fits a Grade 9 to 12 entrepreneurship, marketing or career course.\n\nFull lesson, free: growthway.ca/projects (link in bio).\n\n👇 Send this to a business teacher planning for January.",
+  "hashtags": ["#Grade10", "#BusinessTeacher", "#Entrepreneurship", "#AIliteracy", "#OntarioEducation", "#Teachers", "#Growthway"],
+  "slides": [
+    { "type": "title", "theme": "deep", "kicker": "Free lesson · Grade 10 Business", "text": "The toughest [[customer]]", "sub": "First an AI says no. Then a real person does." },
+    { "type": "list", "title": "How it runs", "items": ["Write the pitch, no AI", "AI plays a picky customer", "Pitch a real person", "Compare, change one thing"] },
+    { "type": "item", "n": 1, "of": 2, "kicker": "Try this prompt · Example", "text": "“Don't be polite. Give me [[one objection]] at a time.”", "body": "“You are a parent of two who watches every dollar. I'm going to pitch you a lunch-kit service.”", "tipLabel": "Tip", "tip": "The more specific the customer, the better the pushback." },
+    { "type": "item", "n": 2, "of": 2, "kicker": "Then ask a real person", "text": "What did they know that [[the AI didn't?]]", "body": "Mark every objection: both said it, only the AI said it, or only the person said it. The last pile is the one to learn from." },
+    { "type": "point", "theme": "sage", "lead": "What must stay human:", "text": "The idea, the real conversation, and [[deciding what to change]]" },
+    { "type": "scorecard", "title": "Ontario curriculum", "rows": [
+      { "label": "C1.3 Assess and refine an idea", "status": "yes", "note": "BEP2O" },
+      { "label": "C1.4 Pitch to various audiences", "status": "yes", "note": "BEP2O" }
+    ], "source": "BEP2O Launching and Leading a Business, Strand C" },
+    { "type": "outro" }
+  ]
+}
