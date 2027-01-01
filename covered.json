@@ -1,10 +1,5 @@
 [
   {
-    "url": "https://ca.news.yahoo.com/pq-governments-1st-parliamentary-session-090000660.html",
-    "title": "PQ first session: extend Bill 21 to elementary students",
-    "date": "2026-12-01"
-  },
-  {
     "url": "https://blog.google/products-and-platforms/products/education/ai-learning-era-updates-2026/",
     "title": "Google K-12 AI switch: AI or no Search; US parents' Gemini lawsuit (unconfirmed)",
     "date": "2026-12-02"
@@ -193,5 +188,10 @@
     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260505/dq260505b-eng.htm",
     "title": "StatCan: college full-time international students -42% since 2023/24 (episode pitch)",
     "date": "2026-12-31"
+  },
+  {
+    "url": "https://forms.mgcs.gov.on.ca/en/dataset/5c12d821-9079-4b20-a091-c9a946cf12a7/resource/494ef03e-02ae-4970-aa20-82eb0cd0afcc/download/implementation-guidance-for-school-boards.pdf",
+    "title": "Ontario guidance: plain-language notice to families of apps receiving student info (reel, Jan 1)",
+    "date": "2027-01-01"
   }
 ]

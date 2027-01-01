@@ -1,0 +1,85 @@
+{
+ "slug": "2027-01-01-app-list",
+ "title": "Which apps have your kid's data?",
+ "style": "classic",
+ "music": "focus",
+ "scenes": [
+  {
+   "type": "title",
+   "theme": "paper",
+   "kicker": "Ontario parents",
+   "text": "[[Which apps]] have your kid's data?",
+   "sub": "You're supposed to get a list.",
+   "seconds": 4.5
+  },
+  {
+   "type": "fineprint",
+   "doc": "Ontario's guidance for school boards, updated June 9, 2026",
+   "quote": "the school board must provide a plain language notice to parents/caregivers or the student (depending on their age)",
+   "note": "When a student's personal information is shared with an outside app.",
+   "source": "O. Reg. 52/26 implementation guidance",
+   "seconds": 9.5
+  },
+  {
+   "type": "notes",
+   "title": "It should tell you",
+   "notes": [
+    "The app and the company",
+    {
+     "text": "What information is shared",
+     "hot": true
+    },
+    "Why they need it",
+    "Who can answer questions"
+   ],
+   "source": "Ontario guidance for school boards",
+   "seconds": 8
+  },
+  {
+   "type": "point",
+   "theme": "cream",
+   "lead": "Look here first:",
+   "text": "[[Check]] your email, the parent portal or the board's website.",
+   "seconds": 5.5
+  },
+  {
+   "type": "point",
+   "theme": "deep",
+   "lead": "Good to know:",
+   "text": "[[Ask anything]] you like. Boards don't have to offer an opt-out, though.",
+   "seconds": 6.5
+  },
+  {
+   "type": "index",
+   "kicker": "Your rights",
+   "title": "You [[also can]]",
+   "items": [
+    "Ask for a copy of the information",
+    "Ask for mistakes to be fixed",
+    "Report misuse to the privacy commissioner"
+   ],
+   "seconds": 8,
+   "theme": "cream"
+  },
+  {
+   "type": "point",
+   "theme": "forest",
+   "lead": "Copy this line:",
+   "text": "“Could you send me the [[list of apps]] that get my child's information?”",
+   "seconds": 7.5
+  },
+  {
+   "type": "point",
+   "theme": "sage",
+   "lead": "Our take:",
+   "text": "A list only builds trust if [[a tired parent]] can read it in two minutes.",
+   "seconds": 6.5
+  },
+  {
+   "type": "outro",
+   "tagline": "Send this to an Ontario parent.",
+   "seconds": 4
+  }
+ ],
+ "caption": "Ontario parents: you're supposed to get a list of the apps that receive your kid's personal information. Here's how to find it. 📋\n\nSince July 2026, school boards must give families a plain-language notice when a student's personal information is shared with an outside app. If your child is under 16, it goes to you. Students aged 16 and 17 get it themselves.\n\nIt should say which app, what information, why, and who can answer questions.\n\nCheck your email, the parent portal and your board's website first. Can't find it? Copy and send this:\n\n\"Could you send me the list of apps that get my child's information?\"\n\nBe kind about it. Boards are still phasing this in, and the province expects it to be fully running for the 2027-28 school year.\n\nBoards don't have to offer an opt-out, but you can ask for a copy of the information, ask for mistakes to be fixed, and report misuse to Ontario's privacy commissioner.\n\nNot in Ontario? It's still a fair question to ask.\n\nSend this to an Ontario parent. 💬\n\nSource: Ontario Ministry of Public and Business Service Delivery and Procurement, Implementation Guidance for School Boards, O. Reg. 52/26 (updated June 9, 2026).\n\n#OntarioParents #StudentPrivacy #OntarioSchools #CanadianParents #DigitalLiteracy #Growthway"
+}
