@@ -82,11 +82,11 @@ const get = async (method, params) => {
   return r.json();
 };
 
-// 1. Inbox first: replies to Matt's own posts from the last 3 days that he hasn't answered.
+// 1. Inbox first: replies to Matt's posts, and to his replies in other threads, from the last 3 days that he hasn't answered.
 const ME = 'mattparreira.bsky.social';
 const inbox = [];
 try {
-  const { feed = [] } = await get('app.bsky.feed.getAuthorFeed', { actor: ME, limit: 40, filter: 'posts_and_author_threads' });
+  const { feed = [] } = await get('app.bsky.feed.getAuthorFeed', { actor: ME, limit: 80, filter: 'posts_with_replies' });
   const mine = feed.map((f) => f.post).filter((p) => p.author.handle === ME && (p.replyCount ?? 0) > 0
     && Date.now() - Date.parse(p.record?.createdAt ?? p.indexedAt) < 3 * 864e5);
   for (const post of mine) {
